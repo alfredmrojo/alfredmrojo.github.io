@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding individual pens in a pile | Alfred Rojo</title><meta name="description" content="A data and vision pipeline for separating overlapping objects before a robot attempts a pick.">
+<meta property="og:title" content="Finding individual pens in a pile | Alfred Rojo"><meta property="og:description" content="A data and vision pipeline for separating overlapping objects before a robot attempts a pick.">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css"><script defer src="../../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="top wrap"><a class="wordmark" href="../../index.html"><img src="../../assets/mark.svg" width="32" height="32" alt=""> <span>Alfred Rojo</span></a>
+<nav aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../projects/" aria-current="page">Projects</a><a href="../../experience/">Experience &amp; awards</a><a href="../../contact/">CV / Contact</a></nav></header>
+<main id="main" class="wrap"><article class="case"><header class="intro"><a class="back" href="../">All projects</a>
+<p class="eyebrow">Master’s project · Robotic perception</p><h1>Finding individual pens in a pile</h1><p class="lede">A data and vision pipeline for separating overlapping objects before a robot attempts a pick.</p>
+<span class="status">Perception prototype</span></header>
+<figure class="art"><img src="../../assets/pens.svg" alt="Three crossing pens are drawn with separate green, coral and blue outlines." width="640" height="360"><figcaption>Illustration: each object needs its own outline even where the objects overlap. No model result is shown.</figcaption></figure><div class="narrative">
+<section><h2>The problem</h2><p>A bounding box can cover more than one pen when the objects overlap. To get a useful target for a gripper, the system needs to distinguish each visible object from the ones around it.</p></section><section><h2>What I worked on</h2><p>I built review tools for correcting boxes and masks and used them to prepare and inspect training data. The workflow separates object detection from outline review, so a missed object and a poor outline can be corrected independently. I compared model outputs and looked at examples where objects touch or are partly hidden.</p></section><section><h2>What is demonstrated</h2><p>The project documents examples and comparisons for detection and segmentation. It does not claim a validated end-to-end grasp success rate. The drawing shows why two boxes alone cannot describe the overlap.</p></section>
+</div><aside class="section"><p class="eyebrow">Related work</p><ul class="related"><li><a href="../wrist-camera-mount/">Correcting a wrist-camera mount before printing</a></li><li><a href="../monocular-robot-depth/">How far away is the object?</a></li><li><a href="../erasmus-mobile-robot/">Programming an autonomous mobile robot</a></li></ul></aside></article></main>
+<footer class="wrap footer"><div><strong>Alfred Rojo</strong><br>Besançon, France</div>
+<div><a href="https://www.linkedin.com/in/alfredmrojo/">LinkedIn</a><a href="https://github.com/alfredmrojo">GitHub</a></div></footer>
+</body></html>
