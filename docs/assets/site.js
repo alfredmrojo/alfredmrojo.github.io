@@ -40,3 +40,8 @@ if (finder) {
   window.addEventListener("pageshow", show);
   show();
 }
+const print = document.querySelector(".print");
+if (print) {
+  print.hidden = false;
+  print.addEventListener("click", () => window.print());
+}
