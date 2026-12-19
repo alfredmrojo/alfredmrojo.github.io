@@ -1,0 +1,466 @@
+{
+  "machine-vision-safeguard": {
+    "title": "Détecter les situations à risque sur les machines",
+    "short": "Sur des équipements anciens, j’ai ajouté un contrôle par caméra pour repérer les anomalies et les intrusions dans la zone de travail.",
+    "context": "ASE · Semi-conducteurs",
+    "skills": "Vision industrielle · Sécurité",
+    "status": "Projet industriel",
+    "story": [
+      [
+        "Le problème",
+        "Certains capteurs ne donnaient plus une information fiable. Une caméra permettait d’observer directement la zone concernée."
+      ],
+      [
+        "Mon travail",
+        "J’ai développé un logiciel de vision pour détecter des anomalies de fonctionnement, mais aussi l’entrée d’une personne ou le passage d’un bras à l’intérieur de la machine. L’enjeu était de donner aux ingénieurs un signal complémentaire à celui des capteurs existants."
+      ],
+      [
+        "Distinction",
+        "Ce travail sur la sécurité des personnes m’a valu le prix « Outstanding Equipment Engineer in Safety » décerné par ASE en 2024."
+      ]
+    ]
+  },
+  "monocular-robot-depth": {
+    "title": "À quelle distance se trouve l’objet à saisir ?",
+    "short": "La caméra au poignet repère un feutre dans un bac. Comment savoir jusqu’où descendre la pince à partir d’une seule image couleur ?",
+    "context": "FEMTO-ST · Stage de recherche",
+    "skills": "Étalonnage · MoGe-2 · RealSense · Niryo Ned2",
+    "status": "Recherche en binôme · Essais sur banc",
+    "story": [
+      [
+        "Du tri au geste du robot",
+        "Pour étudier le tri de dispositifs médicaux usagés, nous avons utilisé des feutres comme objets de géométrie comparable. Plus la pince s’approche, plus une erreur de distance risque de compromettre la prise. Pouvait-on estimer cette distance à partir d’une seule image couleur ?"
+      ],
+      [
+        "Ma contribution",
+        "J’ai travaillé sur l’étalonnage entre la caméra et le robot, l’évaluation des distances et le lien entre perception et mouvement. Nous avons comparé, sur les mêmes images, la profondeur médiane estimée par MoGe-2 dans le contour de chaque feutre et celle mesurée par RealSense."
+      ],
+      [
+        "Une mesure au moment de la décision",
+        "Nous avons ajusté une correction sur des enregistrements antérieurs à partir des caractéristiques de l’image et de la géométrie du robot. Nous l’avons ensuite figée pour trois séances d’essais. Nous avons isolé les 223 instants où le robot avait besoin de connaître la distance au feutre choisi. Par rapport à la mesure RealSense, l’erreur absolue moyenne est passée de 9,82 cm avant correction à 1,10 cm après correction."
+      ],
+      [
+        "Les essais physiques",
+        "La caméra RealSense guidait la descente. Sur 178 essais lancés, le robot a effectué 100 cycles complets de prise et de dépose. Pour tester un guidage par image couleur seule, il faudrait encore vérifier que la pince peut descendre sans heurter les objets voisins."
+      ]
+    ]
+  },
+  "equipment-monitoring": {
+    "title": "Centraliser les alarmes des machines",
+    "short": "J’ai contribué à réunir dans une même interface les événements d’équipements de générations différentes.",
+    "context": "ASE · Logiciels industriels",
+    "skills": "Intégration de données · Alertes",
+    "status": "Projet industriel",
+    "story": [
+      [
+        "Sur le terrain",
+        "Lors d’une panne, les ingénieurs devaient consulter plusieurs interfaces pour reconstituer la séquence des événements."
+      ],
+      [
+        "Mon travail",
+        "J’ai participé à la collecte des données et à la centralisation des alarmes. Des notifications programmées ou déclenchées par un événement signalaient les alarmes et les valeurs de fonctionnement hors plage."
+      ],
+      [
+        "En pratique",
+        "Les ingénieurs pouvaient partir d’un historique commun pour repérer la machine concernée et les événements précédant l’alarme. Ils passaient moins de temps à vérifier les équipements un par un."
+      ]
+    ]
+  },
+  "overlapping-object-detection": {
+    "title": "Distinguer des stylos qui se chevauchent",
+    "short": "Quand deux stylos se croisent, un rectangle peut contenir une partie des deux. J’ai conçu des outils pour vérifier le contour de chacun avant la prise.",
+    "context": "Master · Perception robotique",
+    "skills": "Segmentation d’instances · Annotation",
+    "status": "Prototype de vision",
+    "story": [
+      [
+        "Pourquoi tracer les contours ?",
+        "Pour préparer la prise, il faut savoir quelle partie visible appartient à quel stylo. Compter les objets ne suffit pas."
+      ],
+      [
+        "Mes outils",
+        "J’ai développé des outils de correction des rectangles de détection et des masques, puis comparé les sorties des modèles sur des objets en contact ou partiellement cachés."
+      ],
+      [
+        "Ce que la revue révèle",
+        "Le modèle peut détecter les deux stylos tout en attribuant une partie de l’un à l’autre. La revue séparée des masques permet de distinguer cette erreur d’un oubli de détection."
+      ]
+    ]
+  },
+  "wafer-retraction": {
+    "title": "Vérifier le retrait d’une plaque de silicium",
+    "short": "J’ai développé un contrôle visuel complémentaire pour limiter les risques de casse pendant le nettoyage.",
+    "context": "ASE · Équipements",
+    "skills": "Vision industrielle · Manutention",
+    "status": "Projet primé",
+    "story": [
+      [
+        "Le risque",
+        "Une plaque de silicium, ou wafer, est un disque fragile sur lequel sont fabriquées les puces. Une commande de retrait ne garantit pas que la plaque est effectivement dégagée."
+      ],
+      [
+        "Mon travail",
+        "Sur d’anciennes machines de nettoyage des résidus de flux, j’ai développé un contrôle par caméra pour aider les ingénieurs à détecter un problème de retrait."
+      ],
+      [
+        "Distinction",
+        "Le département Bumping d’ASE m’a décerné le prix « Outstanding Engineer Award » au quatrième trimestre 2023 pour ce travail."
+      ]
+    ]
+  },
+  "wafer-marking-ocr": {
+    "title": "Contrôler le marquage des wafers",
+    "short": "L’identifiant gravé sur la plaque correspond-il à celui du dossier de production ?",
+    "context": "ASE · Inspection industrielle",
+    "skills": "OCR · Vision industrielle",
+    "status": "Projet industriel",
+    "story": [
+      [
+        "Le problème",
+        "Une caméra peut lire tous les caractères correctement alors que la plaque n’est pas celle attendue."
+      ],
+      [
+        "Mon travail",
+        "J’ai utilisé la reconnaissance optique de caractères pour lire le marquage et le comparer à l’identifiant du système de production. Le contrôle portait donc sur la correspondance entre la pièce physique et son dossier."
+      ]
+    ]
+  },
+  "vision-teaching": {
+    "title": "Automatiser le réglage de la vision pour la prise de puces",
+    "short": "J’ai automatisé une partie des réglages et vérifications nécessaires pour localiser les puces avant leur transfert.",
+    "context": "ASE · Prise et dépose de puces",
+    "skills": "Vision industrielle · Automatisation",
+    "status": "Projet industriel",
+    "story": [
+      [
+        "Le réglage",
+        "Après découpe du wafer, la machine doit reconnaître chaque puce. Les ingénieurs lui indiquent les paramètres de référence et vérifient que la reconnaissance fonctionne."
+      ],
+      [
+        "Mon travail",
+        "J’ai automatisé des étapes de cette procédure en m’appuyant sur les contrôles intégrés à la machine. Les ingénieurs avaient ainsi moins de réglages répétitifs à effectuer à la main."
+      ]
+    ]
+  },
+  "engineering-reporting": {
+    "title": "Automatiser les rapports quotidiens",
+    "short": "Un traitement programmé rassemble les fichiers des machines et signale les données manquantes avant la revue.",
+    "context": "ASE · Logiciels industriels",
+    "skills": "Traitement de données · Rapports",
+    "status": "Projet industriel",
+    "story": [
+      [
+        "Le problème",
+        "Un fichier absent et une inspection sans anomalie peuvent tous deux laisser une case vide. Pour l’ingénieur, les suites à donner sont très différentes."
+      ],
+      [
+        "Mon travail",
+        "J’ai automatisé la collecte, la lecture et la mise en forme des données. Le rapport modifiable fait ressortir les exceptions et les pièces manquantes. L’équipe peut consacrer la revue à ces cas plutôt qu’à la préparation des fichiers."
+      ]
+    ]
+  },
+  "setup-verification": {
+    "title": "Vérifier la configuration d’une machine",
+    "short": "Un outil guidé indique les prérequis manquants avant la rédaction du compte rendu.",
+    "context": "ASE · Logiciels industriels",
+    "skills": "Automatisation · Vérification",
+    "status": "Projet industriel",
+    "story": [
+      [
+        "Le problème",
+        "Un formulaire rempli ne garantit pas que toutes les vérifications ont eu lieu. Il faut voir les conditions non remplies pendant la configuration."
+      ],
+      [
+        "Mon travail",
+        "J’ai regroupé les informations et les contrôles dans une interface qui guide l’ingénieur, signale les éléments manquants et produit un compte rendu modifiable."
+      ]
+    ]
+  },
+  "repair-context": {
+    "title": "Rapprocher les alarmes des comptes rendus de réparation",
+    "short": "L’ingénieur peut consulter les derniers événements au moment de documenter son intervention.",
+    "context": "ASE · Maintenance",
+    "skills": "Historique · Diagnostic",
+    "status": "Projet industriel",
+    "story": [
+      [
+        "Le besoin",
+        "Une fiche de réparation décrit ce qui a été remplacé. Les alarmes précédentes permettent aussi de comprendre pourquoi l’équipe a examiné cette pièce."
+      ],
+      [
+        "Mon travail",
+        "J’ai contribué à un outil qui rassemble les événements pertinents et facilite la rédaction des remarques de dépannage. L’ingénieur dispose du contexte pour établir son diagnostic."
+      ]
+    ]
+  },
+  "tool-requests": {
+    "title": "Suivre les demandes d’outillage",
+    "short": "Un historique commun permet de connaître l’état d’une demande sans multiplier les relances.",
+    "context": "ASE · Applications internes",
+    "skills": "Automatisation · Notifications",
+    "status": "Projet industriel",
+    "story": [
+      [
+        "Le besoin",
+        "Quand la commande et ses mises à jour se trouvent dans des messages différents, chacun doit reconstituer l’avancement."
+      ],
+      [
+        "Mon travail",
+        "J’ai développé un outil interne pour enregistrer les demandes, leurs changements de statut et les notifications. Les collègues retrouvent ainsi les étapes de la commande dans un même dossier."
+      ]
+    ]
+  },
+  "equipment-data-history": {
+    "title": "Reconstituer l’historique d’une machine",
+    "short": "J’ai structuré les journaux et les données d’inspection pour faciliter l’étude des pannes récurrentes.",
+    "context": "ASE · Données industrielles",
+    "skills": "Préparation de données · Journaux machine",
+    "status": "Projet industriel",
+    "story": [
+      [
+        "Le besoin",
+        "Une alarme décrit un instant. Pour comprendre une panne récurrente, il faut retrouver les événements similaires et les rapprocher des inspections."
+      ],
+      [
+        "Ma contribution",
+        "J’ai extrait et organisé les historiques pour permettre à l’équipe d’étudier les tendances, d’analyser les défaillances et de préparer les données pour des travaux d’analyse prédictive."
+      ]
+    ]
+  },
+  "erasmus-mobile-robot": {
+    "title": "Du trajet prévu à la commande des roues",
+    "short": "Notre équipe internationale a relié les mesures des capteurs aux décisions de déplacement d’un robot mobile.",
+    "context": "Erasmus+ · Équipe internationale",
+    "skills": "MicroPython · Planification",
+    "status": "Projet en équipe",
+    "story": [
+      [
+        "Le défi",
+        "Sur un plan, on connaît la position du robot. Au sol, il faut décider du prochain mouvement à partir de ce que mesurent les capteurs."
+      ],
+      [
+        "Ma contribution",
+        "J’ai participé au montage du robot autonome et à sa programmation en MicroPython. Nous avons relié les capteurs et les actionneurs pour réaliser des exercices de planification et d’exécution de tâches."
+      ]
+    ]
+  },
+  "colonyafis": {
+    "title": "Relier le robot à son poste de supervision",
+    "short": "Pour ROBAFIS, j’ai travaillé sur les interfaces entre les capteurs, la carte MegaPi et le poste de supervision.",
+    "context": "ROBAFIS · ColonyAFIS",
+    "skills": "Webots · MegaPi · Interfaces",
+    "status": "Projet en équipe · Simulation",
+    "story": [
+      [
+        "La mission",
+        "Le robot ColonyAFIS doit collecter des ressources et les déposer dans des zones de construction sur un terrain partagé. Il navigue en autonomie pendant que l’opérateur suit la mission."
+      ],
+      [
+        "Ma contribution",
+        "En plus du plan de l’arène, j’ai travaillé sur une proposition d’affectation des ports de la carte MegaPi et de format des messages Bluetooth. L’équipe devait pouvoir identifier le capteur, la commande et l’état attendu de chaque côté de la liaison."
+      ],
+      [
+        "Un cas d’essai",
+        "Si l’opérateur demande l’arrêt du robot, quel état doit afficher le poste ? Quelle commande autorise la reprise ? L’environnement Webots de l’équipe permet de répéter cette séquence avant de tester la liaison sur le matériel."
+      ]
+    ]
+  },
+  "scara-characterization": {
+    "title": "Comment la pression déplace-t-elle un bras SCARA ?",
+    "short": "Nous avons mesuré l’angle d’une articulation pneumatique en augmentant puis en diminuant la pression.",
+    "context": "Master ARMAC · Travaux pratiques",
+    "skills": "Pneumatique · Suivi de mouvement",
+    "status": "Expérience en équipe",
+    "story": [
+      [
+        "La question",
+        "À pression identique, l’articulation reprend-elle le même angle quel que soit le sens de variation ?"
+      ],
+      [
+        "Les mesures",
+        "Le suivi par caméra a mis en évidence deux courbes distinctes à la montée et à la descente. Une valeur nominale unique par pression masquerait cet effet."
+      ],
+      [
+        "Ma contribution",
+        "J’ai étalonné la caméra, recueilli les données des articulations et documenté l’expérience. La mire utilisée avait des cases de 10 mm. Une dimension erronée aurait faussé l’échelle des déplacements estimés."
+      ],
+      [
+        "Ce que nous avons retenu",
+        "Les angles mesurés par caméra étaient plus répétables que les déplacements en profondeur. Nous avons donc utilisé une règle pour estimer le déplacement axial et la caméra pour la rotation."
+      ]
+    ]
+  },
+  "emio-soft-robot": {
+    "title": "Quel modèle décrit la flexion d’une patte souple ?",
+    "short": "Un modèle peut prévoir la position de l’extrémité tout en se trompant au milieu de la patte.",
+    "context": "Master ARMAC · Travaux pratiques",
+    "skills": "Robotique souple · Éléments finis",
+    "status": "Expérience en équipe",
+    "story": [
+      [
+        "Le défi",
+        "Nous avons suivi par caméra plusieurs repères sur une patte du robot Emio pour mesurer sa déformation sur toute sa longueur."
+      ],
+      [
+        "Les modèles",
+        "Nous avons comparé des modèles de poutre, de tige de Cosserat et de solide par éléments finis. Un réglage pouvait améliorer la prédiction en bout de patte tout en dégradant celle du milieu. Sur la patte bleue, augmenter le module d’élasticité du modèle de poutre a produit cet effet aux trois angles comparés."
+      ],
+      [
+        "Ma contribution",
+        "J’ai participé à l’interprétation des écarts et à la rédaction des comparaisons pour les configurations étudiées."
+      ]
+    ]
+  },
+  "soft-manipulator": {
+    "title": "Planifier le mouvement d’un bras souple",
+    "short": "J’ai cartographié les positions accessibles avant de définir le trajet de l’extrémité du bras.",
+    "context": "Master ARMAC · Travail individuel",
+    "skills": "Cinématique · Trajectoires",
+    "status": "Étude numérique",
+    "story": [
+      [
+        "Le défi",
+        "Deux points accessibles ne garantissent pas que le segment qui les relie reste dans l’espace de travail."
+      ],
+      [
+        "Ma démarche",
+        "J’ai modélisé le lien entre la forme du bras et la position de son extrémité, étudié les positions atteignables puis généré des trajectoires dans cet espace."
+      ]
+    ]
+  },
+  "wrist-camera-mount": {
+    "title": "Corriger le support de caméra du robot",
+    "short": "Un passage de vis semblait libre en CAO mais était obstrué dans la pièce à imprimer. Je l’ai dégagé sans déplacer la caméra.",
+    "context": "Outillage robotique · Conception mécanique",
+    "skills": "CAO · Impression 3D · Niryo Ned2",
+    "status": "Vérification du maillage",
+    "story": [
+      [
+        "La cause",
+        "La fusion de deux volumes après le perçage avait rebouché une partie du passage de vis."
+      ],
+      [
+        "La correction",
+        "J’ai placé l’opération de perçage après la dernière fusion, puis vérifié le maillage exporté. Le passage est libre et la position de référence de la caméra reste inchangée."
+      ],
+      [
+        "À vérifier sur le montage",
+        "Les contrôles géométriques portent sur le fichier imprimable. Le vissage, le passage du câble et les jeux réels se vérifient sur la pièce montée."
+      ]
+    ]
+  },
+  "printed-gears": {
+    "title": "Concevoir un train d’engrenages imprimable",
+    "short": "J’ai conçu et imprimé deux réducteurs : un engrenage simple de rapport 2:1 et un train composé de rapport 9:1.",
+    "context": "Master ARMAC · Mécatronique",
+    "skills": "Fusion 360 · Impression 3D",
+    "status": "Prototypes pédagogiques",
+    "story": [
+      [
+        "Une paire de roues",
+        "Le pignon de 16 dents entraîne une roue de 32 dents. Pour deux tours du pignon, la roue fait un tour en sens inverse."
+      ],
+      [
+        "Deux étages sur trois arbres",
+        "Chaque étage associe 18 et 54 dents. La grande roue du premier étage et le petit pignon du second partagent un arbre. Les deux réductions se multiplient : neuf tours en entrée donnent un tour en sortie."
+      ],
+      [
+        "Du modèle à la pièce",
+        "J’ai vérifié les rapports par animation sous Fusion 360, puis préparé les fichiers pour l’impression sur Raise3D Pro2. L’orientation et la hauteur de couche influent sur la finesse du profil des dents."
+      ]
+    ]
+  },
+  "topology-optimization": {
+    "title": "Où conserver la matière dans une poutre ?",
+    "short": "Avec une quantité de matière limitée, quelles zones faut-il préserver pour résister à une charge ?",
+    "context": "Master ARMAC · Étude numérique",
+    "skills": "MATLAB · Éléments finis",
+    "status": "Simulation",
+    "story": [
+      [
+        "Le problème",
+        "Une poutre en porte-à-faux est fixée à une extrémité et libre à l’autre. Retirer de la matière réduit la masse, mais son emplacement détermine aussi la déformation."
+      ],
+      [
+        "Mon travail",
+        "J’ai comparé sous MATLAB plusieurs répartitions de matière obtenues par optimisation topologique. J’ai étudié les chemins de transmission des efforts et l’effet des contraintes sur les géométries proposées."
+      ]
+    ]
+  },
+  "shape-memory-wire": {
+    "title": "À quelle vitesse un fil à mémoire de forme peut-il agir ?",
+    "short": "J’ai comparé déplacement, température et résistance sur des cycles de chauffe de plus en plus rapides.",
+    "context": "Master ARMAC · Banc d’essai",
+    "skills": "Actionneurs · Réponse thermique",
+    "status": "Essais sur banc",
+    "story": [
+      [
+        "Le phénomène",
+        "Le fil se contracte à chaud et doit refroidir entre deux cycles. Sous charge, c’est la course qu’il peut répéter à une fréquence donnée qui importe."
+      ],
+      [
+        "Mon analyse",
+        "J’ai rapproché les mesures électriques et thermiques du déplacement de la charge, puis suivi l’évolution de la course sur la plage de fréquences étudiée."
+      ]
+    ]
+  },
+  "piezo-unimorph": {
+    "title": "Mesurer la flexion d’une poutre piézoélectrique",
+    "short": "À tension égale, la position de l’extrémité peut varier selon que la tension augmente ou diminue.",
+    "context": "Master ARMAC · Banc d’essai",
+    "skills": "Actionneurs · Hystérésis",
+    "status": "Essais sur banc",
+    "story": [
+      [
+        "Le phénomène",
+        "Sous tension, la couche piézoélectrique change de longueur. Collée à une couche passive, elle provoque la flexion de l’ensemble."
+      ],
+      [
+        "Mon analyse",
+        "J’ai étudié le déplacement de l’extrémité libre en fonction de la tension, en distinguant la boucle principale d’hystérésis des boucles mineures produites par une inversion en cours de balayage."
+      ]
+    ]
+  },
+  "travel-history": {
+    "title": "Travel History : retrouver ses voyages à partir de photos",
+    "short": "L’application reconstitue un itinéraire hors ligne sur iPhone à partir des dates et des lieux des photos.",
+    "context": "Application personnelle · iOS",
+    "skills": "SwiftUI · PhotoKit",
+    "status": "Version bêta",
+    "story": [
+      [
+        "Le problème",
+        "Deux photos prises lundi et jeudi dans des villes différentes ne donnent pas la date exacte du départ."
+      ],
+      [
+        "Mon application",
+        "Travel History regroupe les métadonnées disponibles par lieu et par voyage. Les informations restent sur le téléphone et l’application n’a pas besoin de lire les pixels des photos."
+      ],
+      [
+        "Le choix d’interface",
+        "La chronologie distingue les dates attestées par une photo des périodes déduites entre deux observations."
+      ]
+    ]
+  },
+  "smart-intake": {
+    "title": "SmartIntake : corriger une estimation nutritionnelle",
+    "short": "Une application iOS transforme un texte ou une photo en estimation modifiable avant enregistrement.",
+    "context": "Application personnelle · iOS",
+    "skills": "SwiftUI · Inférence locale",
+    "status": "Prototype",
+    "story": [
+      [
+        "Le problème",
+        "Une photo montre souvent le contenu de l’assiette, mais laisse un doute sur la taille de la portion."
+      ],
+      [
+        "Mon application",
+        "J’ai développé un prototype qui estime les calories et les macronutriments à partir d’une description ou d’une photo. Par défaut, le calcul est effectué sur le téléphone."
+      ],
+      [
+        "Le choix d’interface",
+        "La personne peut ajuster le résultat avant de l’enregistrer, sans reprendre une photo ni réécrire sa description."
+      ]
+    ]
+  }
+}

@@ -44,8 +44,15 @@ for file in sorted(site.rglob("*.html")):
 
 assert len({p["id"] for p in projects}) == len(projects)
 assert sorted(p["feature"] for p in projects if p.get("feature")) == [1, 2, 3, 4]
-assert len(pages) == len(projects) + 6
-assert (site / "projects/index.html").read_text().count('class="card"') == len(projects)
+assert len(pages) == 2 * (len(projects) + 5)
+for lang in ["en","fr"]:
+    directory = site / ("fr" if lang == "fr" else "")
+    index = (directory / "projects/index.html").read_text()
+    assert index.count('class="card"') == 9
+    for project in projects:
+        path = directory / "projects" / project["id"] / "index.html"
+        assert pages[path].lang == lang
+        assert ('content="noindex"' in path.read_text()) == (f'projects/{project["id"]}/' not in index)
 local = 0
 for source,p in pages.items():
     for ref in p.refs:
@@ -67,5 +74,6 @@ for f in site.rglob("*"):
     assert not f.is_symlink()
     if f.is_file():
         assert f.suffix in {".html",".svg",".js",".css"} or f.name == ".nojekyll" or f.relative_to(site).as_posix() in {
+            "assets/portrait.webp","assets/ned2.webp","assets/wrist.webp",
             "contact/cv-en/Alfred_Rojo_CV_EN.pdf", "contact/cv-fr/Alfred_Rojo_CV_FR.pdf"}, f
 print(f"{len(projects)} projects; {len(pages)} HTML pages; {local} local links/assets verified.")

@@ -4,7 +4,7 @@
     "category": "Industrial automation",
     "context": "ASE · Semiconductor equipment",
     "title": "Detecting risks around semiconductor equipment",
-    "short": "When a sensor misses a person reaching into a machine, what can a camera see?",
+    "short": "I built a camera-based check for equipment faults and people reaching inside older machines. ASE recognised the work with its 2024 safety award.",
     "kind": "safeguard",
     "status": "Industrial project",
     "feature": 1,
@@ -28,33 +28,37 @@
     "id": "monocular-robot-depth",
     "category": "Robotics & vision",
     "context": "FEMTO-ST · Research internship",
-    "title": "Measuring grasp distance with a wrist camera",
-    "short": "A robot needs a distance before it can reach for an object. We tested how much a single colour camera could tell us.",
+    "title": "How far should the gripper descend?",
+    "short": "A camera on the wrist sees a marker in a bin. How can the robot tell how far to lower the gripper from a single colour image?",
     "kind": "depth",
     "status": "Team research · Bench evaluation",
     "feature": 2,
     "story": [
       [
-        "The question",
-        "Could a robot estimate its distance to a small object from a wrist-mounted RGB camera? We used a Niryo Ned2 and recorded aligned RealSense measurements so we could compare estimates for the same object and view."
+        "From recycling to robot picking",
+        "We were studying how a robot could sort returned medical devices. Whiteboard markers gave us repeatable, pen-shaped targets. Could one colour image tell the gripper how far to descend?"
       ],
       [
-        "What I worked on",
-        "In a two-person project I worked on camera-to-robot calibration, the depth evaluation and the integration between perception and robot motion. Rather than reading an arbitrary point in each frame, we compared depth within the detected object region and separately examined the moments when the planner requested a target distance."
+        "My contribution",
+        "I worked on camera-to-robot calibration, depth evaluation and the link between perception and motion. We compared the median depth inside each marker’s outline from two sources: a MoGe-2 estimate from the colour image and a RealSense measurement from the same view."
       ],
       [
-        "Why the comparison matters",
-        "The estimates varied with distance and viewpoint. We tested a correction using the geometry of the camera and arm. For physical picks we used RealSense depth, keeping the test of the single camera separate from the robot’s grasp performance."
+        "Testing at the moment of a pick",
+        "We fitted a correction using earlier recordings, combining image features with known camera and robot geometry. We then kept it fixed for three later sessions. We checked the 223 moments when the robot needed a distance to its chosen marker. Compared with RealSense, the average absolute error fell from 9.82 cm before correction to 1.10 cm afterwards."
+      ],
+      [
+        "What guided the arm",
+        "The physical trials used RealSense depth. The robot completed 100 pick-and-place cycles out of 178 trials started. Before relying on colour images alone, I’d test whether the nearest surface leaves enough clearance for the jaws."
       ]
     ],
-    "skills": "Camera calibration · RealSense · Niryo Ned2"
+    "skills": "Calibration · MoGe-2 · RealSense · Niryo Ned2"
   },
   {
     "id": "equipment-monitoring",
     "category": "Industrial automation",
     "context": "ASE · Industrial software",
     "title": "Tracking equipment alarms across a factory",
-    "short": "A shared alarm history gave engineers a way to investigate an event across different generations of machines.",
+    "short": "I helped engineers trace alarms across different generations of equipment without checking each machine in turn.",
     "kind": "monitor",
     "status": "Industrial project",
     "feature": 3,
@@ -65,7 +69,7 @@
       ],
       [
         "What I built",
-        "I helped bring equipment data and alarms into a common service and made recent information available in engineering tools. The work connected data collection, shared records and targeted notifications, so engineers could follow up without starting from individual machine screens."
+        "I helped bring machine readings and alarm histories into one service. Scheduled checks and event-triggered notifications flagged values outside their operating range and equipment alarms. Engineers could start with the event and work back through the machine’s recent history."
       ],
       [
         "What it changed",
@@ -79,7 +83,7 @@
     "category": "Robotics & vision",
     "context": "Master’s project · Robotic perception",
     "title": "Separating overlapping pens for robotic picking",
-    "short": "Two pens can share the same bounding box. I built tools to check whether a model could trace each pen separately.",
+    "short": "When two pens cross, one detection box can contain parts of both. I built tools to check the outline of each pen before grasp planning.",
     "kind": "pens",
     "status": "Perception prototype",
     "feature": 4,
@@ -104,7 +108,7 @@
     "category": "Industrial automation",
     "context": "ASE · Equipment engineering",
     "title": "Checking wafer retraction during cleaning",
-    "short": "A wafer can be damaged if it fails to move back as expected. I added a camera check to watch that step.",
+    "short": "A camera check for wafer handling on cleaning equipment earned me ASE Bumping’s Q4 2023 Outstanding Engineer Award.",
     "status": "Recognized industrial work",
     "story": [
       [
@@ -113,7 +117,7 @@
       ],
       [
         "What I worked on",
-        "I developed a vision check for a wafer-handling issue on older flux-cleaning equipment. The goal was to help engineers catch retraction problems that could damage the wafer."
+        "I developed a second check using a camera on older flux-cleaning equipment. It helped engineers spot retraction problems and contributed to fewer broken wafers."
       ],
       [
         "Recognition",
@@ -278,24 +282,24 @@
     "id": "colonyafis",
     "category": "Robotics & vision",
     "context": "ROBAFIS · Student competition team",
-    "title": "Rehearsing a robot mission in Webots",
-    "short": "We used a virtual arena to rehearse navigation and operator commands for the ROBAFIS competition.",
+    "title": "Connecting a competition robot to its operator",
+    "short": "For ROBAFIS, I worked on the interfaces between the sensors, the MegaPi controller and the operator console.",
     "status": "Team project · Simulation and integration",
     "story": [
       [
-        "The challenge",
-        "A route can look right in isolation and still fail when an operator pauses the mission. The team needed a common arena and a way to examine those transitions."
+        "The mission",
+        "ColonyAFIS must collect resources and deliver them to construction zones in a shared arena. The robot navigates autonomously while an operator supervises the mission."
       ],
       [
-        "My work",
-        "I contributed to the arena drawing and integration documentation for ColonyAFIS. The team’s simulation puts navigation and supervisory controls in the same workflow so that competitors can rehearse what happens after a start, pause or recovery."
+        "My contribution",
+        "Alongside the arena drawing, I worked on a proposed MegaPi port map and Bluetooth message format. The hardware and software teams needed a shared definition of which sensor went where, what command to send and which state to expect back."
       ],
       [
-        "Status",
-        "We could explore how the simulated robot responded to a pause and restart. Testing communication with the physical robot was a separate integration step."
+        "A test case",
+        "If the operator requests a stop, what should the console display? Which command lets the robot resume? The team’s Webots environment lets us rehearse this sequence before checking the physical link."
       ]
     ],
-    "skills": "Webots · Systems integration"
+    "skills": "Webots · MegaPi · Interfaces"
   },
   {
     "id": "scara-characterization",
@@ -315,7 +319,11 @@
       ],
       [
         "My contribution",
-        "I contributed to the analysis and documentation of the measured response, including repeatability and the limits of interpreting the displacement measurements."
+        "I calibrated the camera, collected joint measurements and documented the experiment. The calibration board used 10 mm squares. A wrong square size would have scaled the estimated displacement incorrectly."
+      ],
+      [
+        "Choosing the measurement",
+        "The camera measured rotation more consistently than changes in depth. We used the camera for angle and separate ruler readings to approximate axial travel."
       ]
     ],
     "skills": "Pneumatics · Motion tracking"
@@ -334,7 +342,7 @@
       ],
       [
         "What we compared",
-        "We compared beam, Cosserat-rod and solid finite-element models against measurements on flexible legs. Changing a model parameter could improve near-tip agreement while worsening the middle of the leg."
+        "We compared beam, Cosserat-rod and solid finite-element models against measurements on flexible legs. Changing a model parameter could improve near-tip agreement while worsening the middle of the leg. We saw this when we increased the beam model’s stiffness for the blue leg across three matched angles."
       ],
       [
         "My contribution",
@@ -391,16 +399,20 @@
     "category": "Mechatronics & experiments",
     "context": "Master ARMAC · Mechatronics",
     "title": "Designing a printable gear train",
-    "short": "I worked from gear ratios and shaft spacing to printed mechanisms with single and compound gear trains.",
+    "short": "I designed and printed two reductions: a 2:1 gear pair and a 9:1 compound train.",
     "status": "Course prototypes",
     "story": [
       [
-        "The challenge",
-        "To make two gears mesh, their shafts must sit the right distance apart. In a compound train, two gears share a shaft, linking the speed change of one pair to the next."
+        "One pair of gears",
+        "A 16-tooth pinion drives a 32-tooth wheel. Two turns of the pinion produce one turn in the opposite direction."
       ],
       [
-        "What I worked on",
-        "I worked through gear geometry and motion relationships, built assemblies in Fusion 360 and documented the path from CAD to printed prototypes. A moving assembly and a part that prints well are different checkpoints."
+        "Two stages, three shafts",
+        "Each stage pairs 18 teeth with 54. The first large wheel shares a shaft with the second small pinion, so the reductions multiply. Nine turns in give one turn out."
+      ],
+      [
+        "From model to part",
+        "I checked the ratios by animating the assemblies in Fusion 360, then prepared them for printing on a Raise3D Pro2. Layer height and orientation affect how closely the printed teeth follow the designed profile."
       ]
     ],
     "skills": "Fusion 360 · 3D printing"

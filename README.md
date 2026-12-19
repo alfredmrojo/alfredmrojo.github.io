@@ -4,8 +4,8 @@ A static, framework-free portfolio. GitHub Pages serves the checked-in `docs/` f
 
 ## Maintain and preview
 
-1. Edit project entries in `projects.json` and the shared pages in `build.py`.
-2. From this directory run `python3 build.py`. If you change a diagram, edit `art.py` and run `python3 art.py` as well.
+1. Edit `projects.json` (English), `projects.fr.json` (French by ID), and `build.py` (shared pages and the curated groups). Both languages use the same project slugs. Unlisted pages retain their existing URLs and are marked noindex.
+2. From this directory run `python3 build.py`. For diagram changes, edit `art.py` and `diagrams.fr.json`, then run `python3 art.py` before building. The three WebP images are optimised exports of the CV portrait and the public FEMTO-ST project photos.
 3. Run `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8765/`.
 4. Run `python3 check.py`, inspect the affected pages, and review all staged files before pushing. Generated HTML is committed so hosting does not depend on a remote build.
 

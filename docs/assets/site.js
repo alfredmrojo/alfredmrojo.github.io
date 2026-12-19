@@ -1,12 +1,19 @@
+const fr = document.documentElement.lang === "fr";
 const finder = document.querySelector(".finder");
 if (finder) {
   const buttons = [...finder.querySelectorAll("button")];
   const groups = [...document.querySelectorAll("[data-group]")];
+  const switcher = document.querySelector(".language");
+  const alternate = switcher.href;
   const query = finder.querySelector("input");
   const normalize = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const cards = [...document.querySelectorAll(".card")].map(card =>
-    [card, normalize(card.dataset.category + " " + card.textContent)]);
+    [card, normalize(card.closest(".category").querySelector("h2").textContent + " " + card.textContent)]);
+  query.value = new URLSearchParams(location.search).get("q") || "";
   function show() {
+    const state = (query.value ? "?q=" + encodeURIComponent(query.value) : "") + location.hash;
+    switcher.href = alternate + state;
+    if (state !== location.search + location.hash) history.replaceState(null, "", location.pathname + state);
     const active = groups.find(g => g.id === location.hash.slice(1));
     const category = active?.dataset.group || "all";
     const words = normalize(query.value.trim()).split(/\s+/);
@@ -19,8 +26,8 @@ if (finder) {
     }
     for (const group of groups) group.hidden = !group.querySelector(".card:not([hidden])");
     finder.querySelector("#filter-status").textContent = count
-      ? count + (count === 1 ? " project" : " projects")
-      : "No matches. Clear the search or choose another field.";
+      ? count + (fr ? " projet" : " project") + (count === 1 ? "" : "s")
+      : fr ? "Aucun résultat. Modifiez la recherche ou le domaine." : "No matches. Clear the search or choose another field.";
   }
   for (const button of buttons) button.addEventListener("click", () => {
     const id = groups.find(g => g.dataset.group === button.dataset.filter)?.id;
