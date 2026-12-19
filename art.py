@@ -95,3 +95,75 @@ svg("intake",t(28,38,"AN ESTIMATE YOU CAN CORRECT",lime,18) +
     path("M201 178h40m156 0h40",faint) +
     t(123,185,"DESCRIBE",cyan,19,"middle")+t(319,185,"ESTIMATE",lime,19,"middle")+t(515,185,"EDIT",pink,19,"middle") +
     t(28,327,"ILLUSTRATIVE WORKFLOW · NOT A SCREENSHOT",faint,15))
+
+# Small multiples: these sketches explain concepts, never measured values.
+def sketch(slug, title, drawing, caption):
+    svg(slug, t(33,46,title,lime,19)+path("M33 66H607M33 293H607")+drawing+t(33,332,caption,pale,17))
+
+def dot(x,y):
+    return circle(x,y,7,cyan,cyan)
+
+def label(x,y,s):
+    return t(x,y,s,pale,18,"middle")
+
+wafer = circle(164,177,83,cyan,"#203938")+circle(164,177,74,cyan)
+sketch("wafer-retraction","WAFER HANDLING",wafer+circle(475,177,82,lime)+
+       path("M273 177H365l-17 -14m17 14l-17 14",lime,4)+label(164,183,"Start")+label(475,183,"Retracted"),
+       "Has the disc reached the expected position?")
+sketch("wafer-marking-ocr","IDENTITY CHECK",wafer+box(108,155,112,44,cyan)+label(164,184,"A–037")+
+       path("M250 177H381",lime,3,"none","6 7")+box(383,115,180,127,lime)+label(473,156,"Record")+label(473,204,"A–037"),
+       "Read the marking, then compare it with the record.")
+sketch("vision-teaching","VISION SETUP",
+       "".join(box(x,y,56,56,cyan if x!=278 or y!=116 else lime,"#243d40",4) for x in range(138,503,70) for y in (116,186))+
+       path("M306 87V201M235 144H377",lime,2)+circle(306,144,43,lime),
+       "Teach a reference position and verify alignment.")
+
+def workflow(slug,title,steps,caption):
+    body = path("M70 166H558",cyan,2,"none","6 5")
+    for i,step in enumerate(steps):
+        x=119+i*201
+        body += box(x-86,117,172,116,cyan if i<2 else lime)+t(x,158,"0"+str(i+1),lime,18,"middle")+label(x,200,step)
+    sketch(slug,title,body,caption)
+
+workflow("engineering-reporting","DAILY REPORT",["Machine files","Parse & flag","Review"],"Missing data stays visible in the editable report.")
+workflow("setup-verification","SETUP CHECKLIST",["Collect","Check gaps","Setup record"],"Which prerequisites still need attention?")
+workflow("repair-context","REPAIR RECORD",["Alarm","Event history","Repair notes"],"Attach the sequence of events to the diagnosis.")
+workflow("tool-requests","REQUEST HISTORY",["Request","Update","Notify"],"One shared record follows each request.")
+workflow("equipment-data-history","FAULT INVESTIGATION",["Logs","Inspections","Trends"],"Compare recurring events across records.")
+
+sketch("erasmus-mobile-robot","MOBILE ROBOT",path("M132 220H291V128H515",lime,4,"none","7 8")+
+       box(79,184,95,72,cyan)+box(98,170,55,14)+box(98,256,55,14)+path("M176 220l60 -30v60Z",cyan)+
+       box(211,95,45,72,pink)+box(341,174,111,77,pink)+circle(515,128,23,lime)+dot(515,128),
+       "Connect sensor readings to the next turn.")
+sketch("colonyafis","MISSION REHEARSAL",box(68,94,311,173,cyan, r=0)+
+       path("M110 223V132H224V218H334V122",lime,4,"none","7 8")+dot(110,223)+dot(334,122)+
+       path("M441 125l22 12-22 12ZM441 179v20M455 179v20M440 239h25l-9 -10m9 10l-9 10",cyan,4)+
+       label(526,144,"Start")+label(526,196,"Pause")+label(526,246,"Resume"),
+       "Test operator commands in a virtual arena.")
+
+sketch("scara-characterization","PNEUMATIC JOINT",
+       path("M148 231L305 179L470 113",cyan,18)+path("M305 179L473 239",lime,5,"none","6 8")+
+       path("M408 139Q427 181 408 214",pink,3)+circle(148,231,28,lime,"#203938")+circle(305,179,22,lime,"#203938")+
+       label(511,119,"A")+label(511,245,"B"),"Compare joint angle as pressure rises and falls.")
+base=path("M95 107V257",pale,8)
+sketch("emio-soft-robot","FLEXIBLE LEG",base+path("M98 153Q364 98 511 250",cyan,8)+
+       path("M98 153Q318 229 511 250",lime,4,"none","6 8")+dot(98,153)+dot(252,140)+dot(393,170)+dot(511,250),
+       "Same endpoint, different shape along the leg.")
+sketch("soft-manipulator","REACHABLE SPACE",path("M227 263Q94 85 323 91Q517 90 493 265Z",cyan,2,"#203938")+
+       path("M308 263Q303 162 428 152",lime,12)+path("M208 162Q326 108 428 152",pink,3,"none","5 6")+
+       dot(208,162)+dot(428,152),"Plan a tip path inside the reachable region.")
+def gear(x,y,r,n,c):
+    return circle(x,y,r,c)+circle(x,y,r*.36,c)+"".join(
+        f'<g transform="translate({x} {y}) rotate({i*360/n})">'+path(f"M0 {-r}v-10",c,12)+"</g>" for i in range(n))
+sketch("printed-gears","GEAR TRAIN",gear(249,182,78,24,cyan)+gear(381,182,40,12,lime)+
+       path("M249 182H381",pale,2,"none","4 6"),"Tooth counts set the ratio. Shaft spacing sets fit.")
+sketch("topology-optimization","CANTILEVER",base+path("M99 113H494V245H99",faint,2,"none","5 6")+
+       path("M102 119L273 239L493 179L273 119L102 239M273 119V239",cyan,10)+
+       path("M493 92V162l-12 -14m12 14l12 -14",pink,4),"Where can material be removed under a given load?")
+sketch("shape-memory-wire","THERMAL ACTUATOR",path("M85 99H558",pale,5)+path("M173 100V214",cyan,4)+
+       path("M463 100V159",pink,4)+box(132,214,82,48,cyan)+box(422,159,82,48,pink)+
+       path("M314 235V178l-12 14m12 -14l12 14",lime,3)+label(239,151,"Cool")+label(391,151,"Hot"),
+       "Compare how far the load moves at different speeds.")
+sketch("piezo-unimorph","PIEZOELECTRIC BENDING",base+path("M98 178H533",faint,2,"none","6 5")+
+       path("M98 178Q331 178 527 106",cyan,8)+path("M98 189Q331 189 527 117",lime,7)+
+       path("M98 178Q331 178 527 254",pink,3,"none","7 5"),"Track the tip as the voltage changes direction.")

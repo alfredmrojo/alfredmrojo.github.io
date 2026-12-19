@@ -34,7 +34,7 @@ def page(title, description, body, tab="", prefix="", language="en"):
 <nav aria-label="Main navigation">{items}</nav></header>
 <main id="main" class="wrap">{body}</main>
 <footer class="wrap footer"><div><strong>Alfred Rojo</strong><br>Besançon, France</div>
-<div><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a></div></footer>
+<div><a href="{prefix}contact/">CV / Contact</a><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a></div></footer>
 </body></html>"""
 
 
@@ -51,39 +51,56 @@ DIAGRAMS = {
 
 def picture(p, prefix="", caption=False):
     k = p.get("kind")
-    if not k:
-        return ""
-    alt, cap = DIAGRAMS[k]
+    if k:
+        alt, cap = DIAGRAMS[k]
+    else:
+        k = p["id"]
+        alt, cap = p["short"], "Concept sketch · " + p["skills"]
     return f'<figure class="art"><img src="{prefix}assets/{k}.svg" alt="{e(alt)}" width="640" height="360"' + ('' if caption else ' loading="lazy"') + '>' + (f"<figcaption>{e(cap)}</figcaption>" if caption else "") + "</figure>"
 
 
 def card(p, prefix="", featured=False):
     label = e(p["context"])
     return f"""<article class="card{' featured' if featured else ''}" data-category="{e(p['category'])}">
-{picture(p, prefix) if featured else ''}<div class="card-inner"><p class="eyebrow">{label}</p>
+{picture(p, prefix)}<div class="card-inner"><p class="eyebrow">{label}</p>
 <h3><a href="{prefix}projects/{p['id']}/">{e(p['title'])}</a></h3><p>{e(p['short'])}</p>
-<span class="status">{e(p['status'])}</span></div></article>"""
+<span class="skills">{e(p['skills'])}</span></div></article>"""
 
 
 featured = sorted((p for p in PROJECTS if p.get("feature")), key=lambda p:p["feature"])
+fields = {
+    "Industrial automation": "Machine vision, reporting and equipment software",
+    "Robotics & vision": "Depth sensing, object recognition and motion",
+    "Mechatronics & experiments": "CAD, actuators and bench tests",
+    "Independent software": "Offline and on-device iOS applications",
+}
+def field_link(c):
+    count = sum(p["category"] == c for p in PROJECTS)
+    return f'<a href="projects/#{c.split()[0].lower()}"><small>{count:02} projects ↗</small><strong>{e(c)}</strong>{e(fields[c])}</a>'
+
 home = f"""<section class="hero"><div>
-<p class="eyebrow"><span class="signal"></span> Engineering portfolio · Besançon, France</p>
-<h1>From factory<br class="wide"> floors to<br class="wide"> <em>robot arms.</em></h1>
-<p class="lede">I’m Alfred Rojo. I spent three years building software for semiconductor equipment in Taiwan; now I work on robotic perception and mechatronics in France.</p>
-<div class="actions"><a class="button primary" href="projects/">Explore projects</a><a class="button" href="experience/">Experience &amp; awards</a></div>
-</div><figure class="hero-art"><img src="assets/hero.svg" width="640" height="550" alt="An engineering illustration connecting a wafer, a robot arm and an image of a target."><figcaption>Equipment signals · Camera measurements · Robot motion</figcaption></figure></section>
-<section class="section"><div class="section-head"><div><p class="eyebrow">Selected work</p><h2>Four engineering stories</h2></div><a href="projects/">Browse the full index</a></div>
+<p class="eyebrow"><span class="signal"></span> Besançon, France</p>
+<h1>Alfred Rojo</h1>
+<h2>Industrial automation<br> &amp; <em>robotic vision</em></h2>
+<p class="lede">I spent three years at ASE in Taiwan building software to monitor semiconductor equipment and spot problems on the factory floor. Now I study how robots see and handle objects as a second-year master’s student in Automation and Robotics in France.</p>
+<div class="actions"><a class="button primary" href="projects/">Explore {len(PROJECTS)} projects →</a><a class="button" href="contact/">CV &amp; contact</a></div>
+</div><figure class="hero-art"><img src="assets/hero.svg" width="640" height="550" alt="A wafer, a robot arm and its camera target."></figure></section>
+<section class="fields" aria-label="Browse by field">{''.join(field_link(c) for c in CATEGORIES)}</section>
+<section class="section"><div class="section-head"><div><p class="eyebrow">ASE · FEMTO-ST · Master’s projects</p><h2>Selected work</h2></div><a href="projects/">All projects →</a></div>
 <div class="featured-grid">{''.join(card(p,featured=True) for p in featured)}</div></section>
-<section class="browse section"><div><p class="eyebrow">Project index</p><h2>Explore by field</h2></div><div class="browse-links">
-{''.join(f'<a href="projects/#{p.split()[0].lower()}">{e(p)} <span>{sum(x["category"] == p for x in PROJECTS)}</span></a>' for p in CATEGORIES)}
-</div></section>"""
+<section class="section background"><div><p class="eyebrow">Taiwan → France</p><h2>Engineering background</h2>
+<a href="experience/">Experience, education &amp; awards →</a></div>
+<div><p><strong>2025–present · Besançon</strong><br>Master’s in Automation and Robotics at Université Marie et Louis Pasteur. At FEMTO-ST, I worked on calibrating a robot’s wrist camera and testing its distance estimates.</p>
+<p><strong>2022–2025 · Kaohsiung</strong><br>Equipment Engineer at ASE. My work on wafer handling and personnel safety earned engineering awards in 2023 and 2024.</p>
+<p><strong>2018–2022 · Kaohsiung</strong><br>BEng in Intelligent Systems and Automation Engineering at I-Shou University.</p></div></section>"""
 save("index.html", page("Engineering portfolio", "Industrial automation, computer vision, robotics and mechatronics projects by Alfred Rojo.", home, "Home"))
 
-index = f"""<section class="intro"><p class="eyebrow">Selected and supporting work</p><h1>Project index</h1>
-<p class="lede">Explore manufacturing tools, robotic perception, physical experiments and software I’ve built independently.</p></section>
-<div class="filters" hidden role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All {len(PROJECTS)}</button>
+index = f"""<section class="intro"><p class="eyebrow">Engineering portfolio</p><h1>Projects</h1>
+<p class="lede">Browse by field or search for a tool, technique or organisation.</p></section>
+<div class="finder" hidden><label for="query" class="sr">Search projects</label><input type="search" id="query" placeholder="Try MATLAB, ASE or camera">
+<div class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All {len(PROJECTS)}</button>
 {''.join(f'<button type="button" data-filter="{e(c)}" aria-pressed="false">{e(c)}</button>' for c in CATEGORIES)}</div>
-<p class="sr" id="filter-status" aria-live="polite"></p>
+<p id="filter-status" aria-live="polite"></p></div>
 {''.join(f'<section class="category section" id="{c.split()[0].lower()}" data-group="{e(c)}"><h2>{e(c)}</h2><div class="index-grid">' + ''.join(card(p, "../") for p in PROJECTS if p["category"] == c) + '</div></section>' for c in CATEGORIES)}"""
 save("projects/index.html", page("Project index", "Browse Alfred Rojo’s projects by engineering field.", index, "Projects", "../"))
 
@@ -91,33 +108,40 @@ for p in PROJECTS:
     related = [q for q in PROJECTS if q["id"] != p["id"] and q["category"] == p["category"]]
     if p["id"] == "overlapping-object-detection":
         related.insert(0, next(x for x in PROJECTS if x["id"] == "wrist-camera-mount"))
+    related.sort(key=lambda q: -len(set(q["skills"].split(" · ")) & set(p["skills"].split(" · "))))
     body = f"""<article class="case"><header class="intro"><a class="back" href="../">All projects</a>
 <p class="eyebrow">{e(p["context"])}</p><h1>{e(p["title"])}</h1><p class="lede">{e(p["short"])}</p>
-<span class="status">{e(p["status"])}</span></header>
-{picture(p, "../../", True)}<div class="narrative">
+<span class="status">{e(p["status"])}</span><span class="skills">{e(p["skills"])}</span></header>
+<div class="study">{picture(p, "../../", True)}<div class="narrative">
 {''.join(f'<section><h2>{e(h)}</h2><p>{e(t)}</p></section>' for h,t in p["story"])}
-</div><aside class="section"><p class="eyebrow">Related work</p><ul class="related">{''.join(f'<li><a href="../{q["id"]}/">{e(q["title"])}</a></li>' for q in related[:3])}</ul></aside></article>"""
+</div></div><aside class="section"><p class="eyebrow">Related work</p><ul class="related">{''.join(f'<li><a href="../{q["id"]}/">{e(q["title"])}</a></li>' for q in related[:3])}</ul></aside></article>"""
     save(f"projects/{p['id']}/index.html", page(p["title"], p["short"], body, "Projects", "../../"))
 
 experience = """<section class="intro"><p class="eyebrow">Where I’ve worked and studied</p><h1>Experience &amp; awards</h1>
 <p class="lede">Three years of semiconductor equipment engineering, followed by research and graduate work in robotics and perception.</p></section>
 <div class="timeline">
 <section><p class="eyebrow">2025–present · Besançon, France</p><h2>Université Marie et Louis Pasteur</h2>
-<p>Master Automatique et Robotique, parcours ARMAC. My project work covers robotic vision, mechatronics, control and experimental validation.</p></section>
+<p>I’m in the second year of the Automation and Robotics master’s programme (ARMAC), specialising in computer vision and mechatronics. My work ranges from <a href="../projects/overlapping-object-detection/">separating objects in a pile</a> to <a href="../projects/scara-characterization/">measuring the response of a pneumatic robot</a>.</p></section>
 <section><p class="eyebrow">2026 · Besançon, France</p><h2>FEMTO-ST Institute</h2>
 <p>Research internship in robotic perception. In a two-person project, I worked on <a href="../projects/monocular-robot-depth/">evaluating a single RGB camera for eye-in-hand perception</a>.</p></section>
 <section><p class="eyebrow">2022–2025 · Kaohsiung, Taiwan</p><h2>Advanced Semiconductor Engineering (ASE)</h2>
-<p>Equipment engineering with a focus on manufacturing software. I built vision and automation tools that helped engineers check equipment, investigate anomalies and handle recurring work. I also supported onboarding and technical training for incoming international engineers.</p>
+<p>As an Equipment Engineer, I combined hands-on machine work with software development for smart manufacturing. I built tools for <a href="../projects/equipment-monitoring/">monitoring alarms</a>, <a href="../projects/wafer-marking-ocr/">checking wafer IDs</a> and <a href="../projects/engineering-reporting/">automating daily reports</a>. I also supported onboarding and technical training for incoming international engineers.</p>
 <ul><li><strong>2024 Outstanding Equipment Engineer in Safety.</strong> Recognized for <a href="../projects/machine-vision-safeguard/">equipment and personnel-risk detection</a>.</li>
 <li><strong>Q4 2023 Outstanding Engineer Award.</strong> ASE Bumping Department; recognized for <a href="../projects/wafer-retraction/">wafer-retraction detection work</a>.</li></ul></section>
 <section><p class="eyebrow">2018–2022 · Kaohsiung, Taiwan</p><h2>I-Shou University</h2>
-<p>Bachelor of Engineering in Intelligent Systems and Automation Engineering. I coordinated TEDxIShouUniversity in 2021 and served as president of the International Student Union executive board in 2020.</p></section></div>"""
+<p>Bachelor of Engineering in Intelligent Systems and Automation Engineering. I coordinated TEDxIShouUniversity in 2021 and served as president of the International Student Union executive board in 2020.</p></section></div>
+<section class="section background"><div><p class="eyebrow">Technical skills</p><h2>Tools in practice</h2></div>
+<div><p><strong>Computer vision · Python, OpenCV, PyTorch</strong><br>From <a href="../projects/wafer-marking-ocr/">reading markings on wafers</a> to <a href="../projects/overlapping-object-detection/">reviewing object masks</a>, my focus is on what an image can reliably tell a machine.</p>
+<p><strong>Industrial software · SQL, data integration</strong><br>Connecting <a href="../projects/equipment-data-history/">equipment records</a> with the reports and troubleshooting tools engineers use.</p>
+<p><strong>Robotics · MicroPython, Webots, RealSense</strong><br>Programming <a href="../projects/erasmus-mobile-robot/">mobile robots</a>, rehearsing missions and comparing camera measurements.</p>
+<p><strong>Mechanical design · Fusion 360, MATLAB</strong><br>Modelling <a href="../projects/printed-gears/">gear trains</a>, analysing load paths and preparing parts for printing.</p>
+<p><strong>iOS · SwiftUI, PhotoKit</strong><br>Building <a href="../projects/travel-history/">offline travel timelines</a> and editable meal logs.</p></div></section>"""
 save("experience/index.html", page("Experience & awards", "Alfred Rojo’s industry, research and education experience.", experience, "Experience & awards", "../"))
 
-contact = f"""<section class="intro"><p class="eyebrow">CV / Contact</p><h1>Let’s talk engineering.</h1>
+contact = f"""<section class="intro"><p class="eyebrow">CV / Contact</p><h1>Get in touch</h1>
 <p class="lede">I’m based in Besançon, France. For an engineering opportunity or to discuss a project, you can reach me on LinkedIn.</p>
 <div class="actions"><a class="button primary" href="{LINKEDIN}">Connect on LinkedIn</a><a class="button" href="{GITHUB}">GitHub profile</a></div></section>
-<section class="section"><h2>Public CVs</h2><p>Short versions for browsing or printing. No private contact details.</p>
+<section class="section"><h2>Curriculum vitae</h2><p>Read online or download a PDF in English or French.</p>
 <div class="actions"><a class="button" href="cv-en/">English CV</a><a class="button" href="cv-fr/" lang="fr">CV en français</a></div></section>"""
 save("contact/index.html", page("CV / Contact", "Public CVs and contact links for Alfred Rojo.", contact, "CV / Contact", "../"))
 
