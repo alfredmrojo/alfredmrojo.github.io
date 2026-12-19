@@ -22,7 +22,7 @@
   },
   "monocular-robot-depth": {
     "title": "À quelle distance se trouve l’objet à saisir ?",
-    "short": "La caméra au poignet repère un feutre dans un bac. Comment savoir jusqu’où descendre la pince à partir d’une seule image couleur ?",
+    "short": "À FEMTO-ST, nous avons comparé deux méthodes de mesure de la distance à un feutre : un réseau de neurones exploitant une image couleur et une caméra de profondeur au poignet du robot.",
     "context": "FEMTO-ST · Stage de recherche",
     "skills": "Étalonnage · MoGe-2 · RealSense · Niryo Ned2",
     "status": "Recherche en binôme · Essais sur banc",

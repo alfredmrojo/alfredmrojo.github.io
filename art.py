@@ -4,7 +4,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 D = Path(__file__).resolve().parent / "docs" / "assets"
-lime, cyan, pink, pale, faint = "#d9fc91", "#83dcd4", "#ffa58e", "#eef4e6", "#9ab5ad"
+lime, cyan, pink, pale, faint = "#d6eeff", "#80c9ff", "#ffbf71", "#eef4e6", "#9ab5ad"
 
 def el(name, **attrs):
     return "<"+name+" "+" ".join(f'{k.replace("_","-")}="{v}"' for k,v in attrs.items())+"/>"
@@ -12,7 +12,7 @@ def el(name, **attrs):
 def path(d, stroke=faint, sw=2, fill="none", dash="none"):
     return el("path", d=d, fill=fill, stroke=stroke, stroke_width=sw, stroke_dasharray=dash, stroke_linecap="round", stroke_linejoin="round")
 
-def box(x,y,w,h, stroke=faint, fill="#192a2d", r=12):
+def box(x,y,w,h, stroke=faint, fill="#173054", r=12):
     return el("rect",x=x,y=y,width=w,height=h,rx=r,fill=fill,stroke=stroke,stroke_width=2)
 
 def circle(x,y,r,stroke,fill="none"):
@@ -22,12 +22,12 @@ def t(x,y,s,c=faint,size=17, anchor="start"):
     return f'<text x="{x}" y="{y}" text-anchor="{anchor}" fill="{c}" font-family="ui-monospace, monospace" font-size="{size}">{escape(s)}</text>'
 
 def svg(name, content, h=360):
-    (D / f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="{h}" viewBox="0 0 640 {h}"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#304544" stroke-width="1"/></pattern></defs><rect width="640" height="{h}" fill="#152225"/><rect width="640" height="{h}" fill="url(#grid)"/>{content}</svg>\n', encoding="utf-8")
+    (D / f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="{h}" viewBox="0 0 640 {h}"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#203956" stroke-width="1"/></pattern></defs><rect width="640" height="{h}" fill="#10213b"/><rect width="640" height="{h}" fill="url(#grid)"/>{content}</svg>\n', encoding="utf-8")
 
 svg("hero",
     t(32,46,"MANUFACTURING / ROBOTIC PERCEPTION", lime,18) +
     path("M32 65H608") + path("M32 469H608") +
-    circle(129,195,57,cyan,"#203938") + circle(129,195,45,cyan) +
+    circle(129,195,57,cyan,"#183463") + circle(129,195,45,cyan) +
     path("M90 172h78m-81 19h85m-84 19h83m-73 19h61m-58 -75v83m18 -85v87m19 -87v87m18 -81v78",cyan,1) +
     path("M202 195H243V297H273",cyan,2,dash="5 6") +
     path("M104 429H529",faint,2) + box(143,389,163,40,lime,"#293e31") +
@@ -45,7 +45,7 @@ svg("safeguard",
     t(28,38,"VISION SAFEGUARD",lime,18) + box(51,99,140,82,cyan) +
     t(120,147,"CAMERA",cyan,17,"middle") +
     path("M190 115L290 67M190 163L290 274",cyan,2,dash="5 6") +
-    box(290,64,302,215,faint,"#182e31") +
+    box(290,64,302,215,faint,"#173054") +
     path("M310 102h258m-258 136h258",faint,2) +
     box(314,139,112,72,lime,"#314535") + circle(371,176,16,lime) +
     path("M469 198v-41q11-20 23 0v17l11-13q12-9 16 4l-2 14 14-8q11-3 15 7l-6 28-22 23h-35Z",pink,3) +
@@ -65,13 +65,13 @@ svg("depth",
 svg("monitor",
     t(28,38,"EQUIPMENT EVENTS / ONE VIEW",lime,18) +
     "".join(box(34,y,137,51,cyan) + t(51,y+32,m,cyan,16) + path(f"M171 {y+25}H201V177H233",cyan) for y,m in [(72,"MACHINE A"),(146,"MACHINE B"),(220,"MACHINE C")]) +
-    box(234,72,370,208,faint,"#1c3031") + t(255,111,"EVENTS",lime,22) +
+    box(234,72,370,208,faint,"#173054") + t(255,111,"EVENTS",lime,22) +
     path("M253 125H582m-329 45h329m-329 43h329",faint,1) +
     t(255,155,"09:14   B   State changed",pale,16) + t(255,199,"09:16   C   Alert raised",pink,16) + t(255,242,"09:22   A   Check logged",pale,16) +
     t(29,329,"ILLUSTRATION · FICTIONAL EVENTS",faint,15))
 
 def pen(x,y,angle,c):
-    return f'<g transform="translate({x} {y}) rotate({angle})">' + box(-135,-17,270,34,c,"#233638",15) + path("M-91 -15v30m184 -30v30",c,2) + path("M-76 -7h156",c,2) + "</g>"
+    return f'<g transform="translate({x} {y}) rotate({angle})">' + box(-135,-17,270,34,c,"#214376",15) + path("M-91 -15v30m184 -30v30",c,2) + path("M-76 -7h156",c,2) + "</g>"
 
 svg("pens",t(28,38,"ONE OUTLINE PER OBJECT",lime,18) +
     pen(305,153,-19,pink)+pen(339,199,21,cyan)+pen(271,205,-41,lime) +
@@ -106,7 +106,7 @@ def dot(x,y):
 def label(x,y,s):
     return t(x,y,s,pale,18,"middle")
 
-wafer = circle(164,177,83,cyan,"#203938")+circle(164,177,74,cyan)
+wafer = circle(164,177,83,cyan,"#183463")+circle(164,177,74,cyan)
 sketch("wafer-retraction","WAFER HANDLING",wafer+circle(475,177,82,lime)+
        path("M273 177H365l-17 -14m17 14l-17 14",lime,4)+label(164,183,"Start")+label(475,183,"Retracted"),
        "Has the disc reached the expected position?")
@@ -143,13 +143,13 @@ sketch("colonyafis","MISSION REHEARSAL",box(68,94,311,173,cyan, r=0)+
 
 sketch("scara-characterization","PNEUMATIC JOINT",
        path("M148 231L305 179L470 113",cyan,18)+path("M305 179L473 239",lime,5,"none","6 8")+
-       path("M408 139Q427 181 408 214",pink,3)+circle(148,231,28,lime,"#203938")+circle(305,179,22,lime,"#203938")+
+       path("M408 139Q427 181 408 214",pink,3)+circle(148,231,28,lime,"#183463")+circle(305,179,22,lime,"#183463")+
        label(511,119,"A")+label(511,245,"B"),"Compare joint angle as pressure rises and falls.")
 base=path("M95 107V257",pale,8)
 sketch("emio-soft-robot","FLEXIBLE LEG",base+path("M98 153Q364 98 511 250",cyan,8)+
        path("M98 153Q318 229 511 250",lime,4,"none","6 8")+dot(98,153)+dot(252,140)+dot(393,170)+dot(511,250),
        "Same endpoint, different shape along the leg.")
-sketch("soft-manipulator","REACHABLE SPACE",path("M227 263Q94 85 323 91Q517 90 493 265Z",cyan,2,"#203938")+
+sketch("soft-manipulator","REACHABLE SPACE",path("M227 263Q94 85 323 91Q517 90 493 265Z",cyan,2,"#183463")+
        path("M308 263Q303 162 428 152",lime,12)+path("M208 162Q326 108 428 152",pink,3,"none","5 6")+
        dot(208,162)+dot(428,152),"Plan a tip path inside the reachable region.")
 def gear(x,y,r,n,c):
@@ -167,3 +167,76 @@ sketch("shape-memory-wire","THERMAL ACTUATOR",path("M85 99H558",pale,5)+path("M1
 sketch("piezo-unimorph","PIEZOELECTRIC BENDING",base+path("M98 178H533",faint,2,"none","6 5")+
        path("M98 178Q331 178 527 106",cyan,8)+path("M98 189Q331 189 527 117",lime,7)+
        path("M98 178Q331 178 527 254",pink,3,"none","7 5"),"Track the tip as the voltage changes direction.")
+
+# Text-free editorial covers. Geometry is illustrative; no factory data.
+navy, blue, ice, white, amber = "#10213b", "#205ad4", "#dbe9ff", "#ffffff", "#ffb758"
+
+def cover(name, bg, shapes):
+    base = el("rect",width=640,height=360,fill=bg)
+    (D / f"cover-{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">{base}{shapes}</svg>\n')
+
+def corners(x,y,w,h,c):
+    return path(f"M{x+28} {y}h-28v28m0 {h-56}v28h28m{w-56} 0h28v-28m0 -{h-56}v-28h-28",c,4)
+
+def grid(c):
+    return path("".join(f"M{x} 0v360" for x in range(0,641,32))+"".join(f"M0 {y}h640" for y in range(0,361,32)),c,1)
+
+# Access area: camera, field of view, and a reach across a machine boundary.
+cover("safeguard",navy,grid("#1b3150")+
+    path("M172 153L523 34V326L172 207Z","#588cef",2,"#1c4381")+
+    path("M171 180H504","#739fea",2,dash="5 8")+
+    box(68,140,97,80,ice,white,9)+box(147,148,35,64,navy,blue,5)+
+    path("M88 220v40h64",white,9)+circle(91,159,6,blue,blue)+
+    "".join(path(f"M{x} 189v14",navy,3) for x in range(89,130,9))+
+    path("M354 48V312",amber,3,dash="10 9")+
+    path("M641 147H494L449 118Q437 111 419 111H324C301 111 300 140 324 140H382L254 154C232 157 234 184 256 184L338 179L267 189C244 193 251 219 272 216L347 211L298 220C280 224 284 248 306 246L394 241L452 233L495 215H641",ice,3,"#dbe9ff")+
+    path("M517 134H640V228H517Z",white,3,blue)+
+    corners(211,83,276,194,amber)+circle(354,180,8,amber,amber))
+
+# Machine histories converge into one event stream.
+def machine(y):
+    return (box(60,y,128,68,navy,white,7)+box(73,y+11,65,45,navy,ice,3)+
+        circle(105,y+33,15,blue,white)+circle(158,y+20,5,blue,blue)+
+        path(f"M148 {y+39}h22m-22 8h22",navy,3))
+
+cover("monitor","#deebff",grid("#cfe0fd")+
+    path("M169 78H228V282H169M169 180H325",blue,4)+
+    "".join(machine(y) for y in [44,146,248])+circle(228,180,9,blue,white)+
+    box(286,58,303,245,navy,navy,14)+
+    "".join(circle(311+i*16,80,4,ice,ice) for i in range(3))+
+    path("M303 102H570",ice,1)+
+    "".join(circle(319,135+33*i,6,c,c)+path(f"M344 {135+33*i}h{length}M526 {135+33*i}h33",c,6) for i,(c,length) in enumerate([(ice,119),(amber,155),(ice,89),(ice,128),(ice,100)])))
+
+def rover():
+    return (box(370,84,163,192,white,navy,14)+
+        "".join(box(x,y,26,63,ice,blue,6) for x in [354,522] for y in [100,201])+
+        box(401,112,101,135,ice,"#224579",7)+
+        "".join(circle(x,y,5,white) for x in [415,487] for y in [126,233])+
+        box(430,154,44,52,white,navy,3)+
+        "".join(path(f"M422 {y}h8m44 0h8",white,3) for y in range(161,205,10))+
+        path("M411 84V39H428M491 84V39H474",white,8))
+cover("colonyafis","#1446a8",grid("#2354b2")+rover()+
+    box(55,111,163,114,white,navy,9)+path("M136 225v22m-40 0h80",white,7)+
+    path("M73 169h25l11 -21 18 49 17 -68 17 40h37",amber,4)+
+    path("M242 143H324l-13 -12m13 12l-13 12M324 196H242l13 12m-13 -12l13 -12",ice,4))
+
+# Two wafer use cases: physical motion and identity.
+def disc(x):
+    return (circle(x,180,125,ice,blue)+circle(x,180,116,white,navy)+
+        "".join(path(f"M{x-i} {180-j}v{2*j}M{x-j} {180+i}h{2*j}", "#6fa2ff",2)
+                for i in range(-96,97,24) for j in [int((114**2-i*i)**.5)]))
+cover("wafer-retraction",navy,grid("#1b3150")+circle(419,180,125,ice)+disc(208)+
+      path("M299 180H469l-29 -29m29 29l-29 29",amber,8))
+cover("wafer-marking-ocr","#e9f1ff",disc(214)+box(220,131,312,98,white,white,8)+
+      corners(208,120,336,119,blue)+t(372,197,"A–037",navy,48,"middle")+
+      path("M496 178l12 12 29 -33",blue,7))
+cover("pens",navy,grid("#1b3150")+pen(305,148,-19,amber)+pen(339,197,21,cyan)+pen(271,205,-41,white)+corners(153,77,337,222,cyan))
+cover("mount","#e9f1ff",
+    path("M78 96h74v153h-74zM190 96h74v153h-74zM152 180h38v38h-38z",navy,3,"#b2c9eb")+
+    path("M371 96h74v153h-74zM483 96h74v153h-74z",navy,3,"#b2c9eb")+
+    path("M171 61v107m293 -107v235m-12 -14l12 14 12 -14",blue,5)+
+    path("M153 181h36v36h-36z",navy,2,amber)+path("M298 172h42l-14 -14m14 14l-14 14",navy,4))
+cover("engineering-reporting",navy,grid("#1b3150")+
+    "".join(box(x,y,143,187,white,blue,6)+path(f"M{x+23} {y+35}h78m-78 25h90m-90 25h64",ice,5) for x,y in [(62,58),(93,89),(124,120)])+
+    path("M292 179h49l-14 -14m14 14l-14 14",white,4)+box(369,60,206,238,ice,white,9)+
+    "".join(box(394,y,18,18,blue,c,2)+path(f"M435 {y+9}h98",navy,6) for y,c in [(103,ice),(147,ice),(191,amber),(235,ice)]))

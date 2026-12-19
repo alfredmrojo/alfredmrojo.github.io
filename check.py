@@ -28,7 +28,7 @@ class Page(HTMLParser):
             self.lang = a.get("lang")
         if name == "img":
             assert "alt" in a
-        for key in ("href", "src"):
+        for key in ("href", "src", "poster"):
             if a.get(key):
                 self.refs.append(a[key])
 
@@ -74,6 +74,6 @@ for f in site.rglob("*"):
     assert not f.is_symlink()
     if f.is_file():
         assert f.suffix in {".html",".svg",".js",".css"} or f.name == ".nojekyll" or f.relative_to(site).as_posix() in {
-            "assets/portrait.webp","assets/ned2.webp","assets/wrist.webp",
+            "assets/grasp.webp","assets/grasp.mp4","assets/portrait.webp","assets/ned2.webp","assets/wrist.webp",
             "contact/cv-en/Alfred_Rojo_CV_EN.pdf", "contact/cv-fr/Alfred_Rojo_CV_FR.pdf"}, f
 print(f"{len(projects)} projects; {len(pages)} HTML pages; {local} local links/assets verified.")

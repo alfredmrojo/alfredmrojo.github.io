@@ -15,7 +15,7 @@
       ],
       [
         "What I contributed",
-        "I developed vision software that could detect equipment anomalies and recognize when someone entered or reached into the machine. The practical task was to turn a live image into a signal that engineers could interpret in the equipment context."
+        "I developed vision software that could detect equipment anomalies and recognize when someone entered or reached into the machine. A person did not have to step inside for the situation to matter. A single arm crossing into the machine was also a condition the software needed to recognise."
       ],
       [
         "What was recognized",
@@ -29,7 +29,7 @@
     "category": "Robotics & vision",
     "context": "FEMTO-ST · Research internship",
     "title": "How far should the gripper descend?",
-    "short": "A camera on the wrist sees a marker in a bin. How can the robot tell how far to lower the gripper from a single colour image?",
+    "short": "At FEMTO-ST, we compared two ways to measure the distance to a marker: a neural network working from a colour image and a depth camera on the robot’s wrist.",
     "kind": "depth",
     "status": "Team research · Bench evaluation",
     "feature": 2,

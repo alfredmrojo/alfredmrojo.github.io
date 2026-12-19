@@ -93,21 +93,22 @@ def render(lang):
 <body><a class="skip" href="#main">{tr("Skip to content","Aller au contenu")}</a>
 <header class="top wrap"><a class="wordmark" href="{prefix}index.html"><img src="{root}assets/mark.svg" width="32" height="32" alt="">Alfred Rojo</a>
 <nav aria-label="{tr('Main navigation','Navigation principale')}">{links}</nav>
-<a class="language" hreflang="{switch}" lang="{switch}" href="{root}{target or 'index.html'}">{tr("Français","English")} ↗</a></header>
+<a class="language" hreflang="{switch}" lang="{switch}" href="{root}{target or 'index.html'}">{tr("Français","English")}</a></header>
 <main id="main" class="wrap">{body}</main>
 <footer class="wrap footer"><div><strong>Alfred Rojo</strong><br>Besançon, France</div>
 <div><a href="{prefix}contact/">{menu['contact/']}</a><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a></div></footer>
 </body></html>""")
 
     def photo(name, alt, width, height, prefix=""):
-        return f'<img src="{prefix}{tr("", "../")}assets/{name}.webp" width="{width}" height="{height}" alt="{e(alt)}">'
+        loading = 'lazy' if name == 'portrait' or (not prefix and name == 'ned2') else 'eager'
+        return f'<img src="{prefix}{tr("", "../")}assets/{name}.webp" loading="{loading}" width="{width}" height="{height}" alt="{e(alt)}">'
 
     arm = tr("Niryo Ned2 and calibration board at FEMTO-ST","Niryo Ned2 et mire d’étalonnage à FEMTO-ST")
     def card(p, prefix=""):
         summary = p["short"]
         if p.get("kind") == "depth":
             summary = tr("We tested whether a single colour image could tell a robot how far to lower its gripper to pick up a marker.", "Nous avons testé si une seule image couleur permettait de déterminer jusqu’où descendre la pince pour saisir un feutre.")
-        img = photo("ned2",arm,1200,900,prefix) if p.get("kind")=="depth" else f'<img src="{prefix}assets/{diagram(p)}" loading="lazy" width="640" height="360" alt="">'
+        img = photo("ned2",arm,1200,900,prefix) if p.get("kind")=="depth" else f'<img src="{prefix}{tr("", "../")}assets/cover-{diagram(p)}" loading="lazy" width="640" height="360" alt="">'
         return f"""<article class="card" data-category="{buckets[p['id']]}">
 <figure class="art">{img}</figure><div class="card-inner"><p class="eyebrow">{e(p['context'])}</p>
 <h3><a href="{prefix}projects/{p['id']}/">{e(p['title'])}</a></h3>
@@ -117,30 +118,30 @@ def render(lang):
     def section_link(c):
         name, ids = groups[c]
         count = len(ids)
-        return f'<a href="projects/#{c}"><small>{count} {tr("projects","projets")} ↗</small><strong>{e(name)}</strong></a>'
+        return f'<a href="projects/#{c}"><small>{count} {tr("projects","projets")} →</small><strong>{e(name)}</strong></a>'
 
     role = tr("Industrial software & robotic vision","Logiciels industriels et vision robotique")
-    intro = tr("For three years at ASE in Taiwan, I maintained semiconductor equipment and wrote software for my team. When sensors on older machines proved unreliable, I built camera checks to spot faults and detect people reaching inside.",
-               "Pendant trois ans chez ASE à Taïwan, j’ai assuré la maintenance de machines de production de semi-conducteurs et développé des logiciels pour mon équipe. Sur des machines aux capteurs peu fiables, j’ai conçu un contrôle par caméra pour repérer les anomalies et détecter le passage d’un bras en zone à risque.")
-    now = tr("I’m now a second-year master’s student in Automation and Robotics in France, specialising in computer vision and mechatronics. At FEMTO-ST, I worked on a robot that uses a wrist camera to pick objects from a bin.",
-             "En M2 Automatique et robotique à Besançon, je me spécialise en vision et mécatronique. À FEMTO-ST, j’ai travaillé sur un robot qui saisit des objets en vrac grâce à une caméra au poignet.")
+    intro = tr("For three years at ASE in Taiwan, I maintained semiconductor equipment and built software for the engineers working alongside me. I earned two engineering awards for using cameras to protect silicon wafers and detect people reaching inside machines.",
+               "Pendant trois ans chez ASE à Taïwan, j’ai entretenu des équipements de fabrication de semi-conducteurs et développé des logiciels pour mon équipe. Mes travaux de vision sur la manutention des plaques de silicium et la sécurité des personnes m’ont valu deux prix d’ingénierie.")
+    now = tr("I’m now completing a master’s in Automation and Robotics in France. At FEMTO-ST, I studied how a robot can judge the distance to an object before picking it up.",
+             "Je termine mon master en automatique et robotique en France. À FEMTO-ST, j’ai étudié comment un robot peut estimer la distance à un objet avant de le saisir.")
+    camera = tr("Wrist camera and gripper on the Niryo Ned2","Caméra au poignet et pince du Niryo Ned2")
     home = f"""<section class="hero"><div>
-<p class="eyebrow">Kaohsiung, {tr('Taiwan','Taïwan')} → Besançon, France</p>
-<h1>Alfred Rojo</h1><h2>{role}</h2>
+<p class="eyebrow">Besançon, France</p>
+<h1>Alfred Rojo</h1><p class="role">{role}</p>
 <p class="lede">{intro}</p><p class="lede">{now}</p>
-<div class="actions"><a class="button primary" href="#work">{tr('Selected work','Projets phares')} ↓</a><a class="button" href="{tr('', '../')}{cv_path}">{tr('View CV','Voir mon CV')}</a>
-<a href="{LINKEDIN}">LinkedIn ↗</a></div></div>
-<figure class="portrait">{photo('portrait','Alfred Rojo',634,684)}</figure></section>
-<section class="highlights">
-<a href="experience/"><strong>3 {tr('years','ans')}</strong>{tr('Semiconductor equipment · ASE','Équipements de production · ASE')}</a>
-<a href="projects/machine-vision-safeguard/"><strong>{tr("2 engineering awards","2 prix d’ingénierie")}</strong>{tr('Wafer handling and personnel safety','Manutention des wafers et sécurité')}</a>
-<a href="projects/monocular-robot-depth/"><strong>FEMTO-ST</strong>{tr('Robotics research internship','Stage de recherche en robotique')}</a>
-</section>
+<div class="actions"><a class="button primary" href="#work">{tr('Explore my work','Voir mes projets')} ↓</a><a class="button" href="{tr('', '../')}{cv_path}">{tr('View CV','Voir mon CV')}</a></div></div>
+<a class="cover" href="projects/monocular-robot-depth/">
+{photo("wrist",camera,920,809)}
+<span>FEMTO-ST · {tr("Vision-guided picking","Préhension guidée par vision")} <b>→</b></span></a></section>
 <section class="section" id="work"><div class="section-head"><h2>{tr("Selected work","Projets phares")}</h2><a href="projects/">{all_projects} ({len(selected)}) →</a></div>
-<div class="featured-grid">{''.join(card(projects[k]) for k in ["machine-vision-safeguard","monocular-robot-depth","equipment-monitoring","colonyafis"])}</div></section>
-<section class="fields" aria-label="{tr('Browse by field','Explorer par domaine')}">{''.join(section_link(c) for c in groups)}</section>
-<section class="background section"><div><h2>{tr("Working across languages","Travailler en plusieurs langues")}</h2><a href="experience/">{tr('Experience, education and awards','Parcours, formation et distinctions')} →</a></div>
-<p class="lede">{tr("At ASE, I helped more than 50 incoming international engineers settle into their roles, coordinating technical training across Mandarin- and English-speaking teams. I also work in French and speak fluent Filipino.","Chez ASE, j’ai accompagné plus de 50 ingénieurs internationaux à leur arrivée et coordonné leur formation technique avec des équipes anglophones et sinophones. Je travaille aussi en français et je parle couramment le filipino.")}</p></section>"""
+<div class="featured-grid">{''.join(card(projects[k]) for k in ["machine-vision-safeguard","monocular-robot-depth","equipment-monitoring","colonyafis"])}</div>
+<div class="fields">{''.join(section_link(c) for c in groups)}</div></section>
+<section class="profile section" id="about"><figure class="portrait">{photo('portrait','Alfred Rojo',634,684)}</figure><div>
+<p class="eyebrow">Kaohsiung → Besançon</p><h2>{tr("From Taiwan to France","De Taïwan à la France")}</h2>
+<p>{tr("I studied Intelligent Systems and Automation Engineering at I-Shou University before joining ASE. In the cleanroom, I learned to troubleshoot machines. Training new engineers taught me how to explain what I’d found.", "Après mes études en systèmes intelligents et automatisation à l’université I-Shou, j’ai rejoint ASE. En salle blanche, j’ai appris à dépanner les machines. En formant les nouveaux ingénieurs, j’ai aussi appris à expliquer mes diagnostics.")}</p>
+<p>{tr("I helped more than 50 international engineers join teams working in Mandarin and English. I also speak Filipino and French. In Besançon, I specialise in computer vision and mechatronics at Université Marie et Louis Pasteur.","J’ai accompagné plus de 50 ingénieurs internationaux au sein d’équipes travaillant en mandarin et en anglais. Je parle également le filipino et le français. À Besançon, je me spécialise en vision par ordinateur et en mécatronique à l’Université Marie et Louis Pasteur.")}</p>
+<div class="actions"><a href="experience/">{tr("Experience & awards","Parcours et distinctions")} →</a><a href="{LINKEDIN}">LinkedIn ↗</a></div></div></section>"""
     page("",role,intro,home)
 
     search = tr("Search projects","Rechercher un projet")
@@ -169,10 +170,14 @@ def render(lang):
         visual = f'<figure class="art"><img src="../../assets/{diagram(p)}" alt="{e(p["short"])}" width="640" height="360"><figcaption>{e(cap)}</figcaption></figure>'
         extra = ""
         if key == "monocular-robot-depth":
-            closeup = tr("The RealSense camera moves with the gripper.","La caméra RealSense se déplace avec la pince.")
-            visual = f"""<div class="photos"><figure class="art">{photo('ned2',arm,1200,900,'../../')}<figcaption>{arm}</figcaption></figure>
-<figure class="art">{photo('wrist',closeup,920,809,'../../')}<figcaption>{closeup}</figcaption></figure></div>"""
-            extra = f"""<p><a class="button primary" href="{RESEARCH}">{tr("Full study and robot demo","Étude et démonstration en anglais")} ↗</a></p>
+            demo = tr("Early fixed-object trial: the arm approaches an upright marker, closes the jaws around it and lifts it from the table. Silent video.",
+                      "Essai préliminaire sur objet fixe : le robot s’approche d’un feutre posé debout, referme la pince et soulève le feutre. Vidéo sans son.")
+            media = tr("../../assets/","../../../assets/")
+            visual = f"""<div class="photos"><figure class="art">
+<video controls playsinline muted preload="none" width="568" height="464" poster="{media}grasp.webp" aria-label="{tr('Marker grasp','Prise du feutre')}" aria-describedby="demo" src="{media}grasp.mp4"></video>
+<figcaption id="demo">{demo}</figcaption></figure>
+<figure class="art">{photo('ned2',arm,1200,900,'../../')}<figcaption>{arm}</figcaption></figure></div>"""
+            extra = f"""<p><a class="button primary" href="{RESEARCH}">{tr("Full study on GitHub","Étude complète sur GitHub (anglais)")} ↗</a></p>
 <p>{tr("Joint research by Sara El Oumami and Alfred Marro Rojo, supervised by Prof. Sounkalo Dembele at FEMTO-ST.","Travail de Sara El Oumami et Alfred Marro Rojo, sous la direction du Pr Sounkalo Dembele à FEMTO-ST.")}</p>"""
         story = "".join(f'<section><h2>{e(h)}</h2><p>{e(t)}</p></section>' for h,t in p["story"])
         more = "".join(f'<li><a href="../{k}/">{e(projects[k]["title"])}</a></li>' for k in related[:2])
@@ -180,7 +185,7 @@ def render(lang):
 <p class="eyebrow">{e(p["context"])}</p><h1>{e(p["title"])}</h1><p class="lede">{e(p["short"])}</p>
 <span class="status">{e(p["status"])}</span><span class="skills">{e(p["skills"])}</span></header>
 <div class="study">{visual}<div class="narrative">{story}{extra}</div></div>
-<aside class="section"><p class="eyebrow">{tr('Related work','À découvrir aussi')}</p><ul class="related">{more}</ul></aside></article>"""
+<section class="section"><h2 class="eyebrow">{tr('Related work','À découvrir aussi')}</h2><ul class="related">{more}</ul></section></article>"""
         page("projects/" + key + "/",p["title"],p["short"],body,archive=key not in selected)
 
     def entry(date, heading, copy, links=()):
@@ -216,7 +221,7 @@ def render(lang):
         tr("Fluent English (IELTS 8.0/9) and Filipino. Professional French and Mandarin. At ASE I supported onboarding and technical training for international engineers across English- and Mandarin-speaking teams.",
            "Anglais courant (IELTS 8/9) et filipino courant. Français et mandarin professionnels. Chez ASE, j’ai participé à l’intégration et à la formation technique des ingénieurs internationaux au sein d’équipes anglophones et sinophones."))
     sections = [(tr("Industry & research","Industrie et recherche"),work),(tr("Awards","Distinctions"),awards),(tr("Education","Formation"),school),(tr("Skills","Compétences"),skills)]
-    experience = f'<section class="intro"><p class="eyebrow">Alfred Rojo</p><h1>{menu["experience/"]}</h1></section>'
+    experience = f'<section class="intro identity"><figure class="portrait">{photo("portrait","Alfred Rojo",634,684,"../")}</figure><div><p class="eyebrow">Alfred Rojo</p><h1>{menu["experience/"]}</h1><a href="{tr("../","../../")}{cv_path}">{tr("View CV","Voir mon CV")} →</a></div></section>'
     for title, text in sections:
         experience += f'<section class="section background"><h2>{title}</h2><div class="timeline">{text}</div></section>'
     page("experience/",menu["experience/"],role,experience)
