@@ -4,6 +4,8 @@ import html
 import json
 from pathlib import Path
 
+from cv_content import CV
+
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "docs"
 PROJECTS = json.loads((ROOT / "projects.json").read_text())
@@ -18,17 +20,6 @@ def save(path, data):
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(data + "\n", encoding="utf-8")
 
-
-CV = {
-"en": ("Public CV","Industrial automation · Computer vision · Robotics","Experience",[
-("FEMTO-ST · Research intern, robotic perception · 2026","Worked on eye-in-hand calibration and comparison of monocular depth against a RealSense reference for a robot arm."),
-("ASE · Equipment Engineer, manufacturing software · 2022–2025","Developed software for equipment monitoring, reporting, wafer inspection and engineering workflows. Received ASE’s 2024 Outstanding Equipment Engineer in Safety award and the Bumping Department’s Q4 2023 Outstanding Engineer Award.")],
-"Education",[("Université Marie et Louis Pasteur · Master Automatique et Robotique, ARMAC · 2025–present","Robotics, computer vision and mechatronics."),("I-Shou University · BEng, Intelligent Systems and Automation Engineering · 2018–2022","Kaohsiung, Taiwan.")],"Technical focus","Python, OpenCV, PyTorch, SQL, equipment data integration, robot-camera calibration and experimental validation.","Print / save as PDF"),
-"fr": ("CV public","Automatisation industrielle · Vision par ordinateur · Robotique","Expérience",[
-("FEMTO-ST · Stagiaire en perception robotique · 2026","Travaux de calibration caméra-robot et de comparaison d’estimations de profondeur monoculaire à des mesures RealSense."),
-("ASE · Ingénieur équipements, logiciels industriels · 2022–2025","Développement d’outils de surveillance des équipements, de reporting et d’inspection visuelle de wafers. Récompensé par ASE pour ses travaux de sécurité en 2024 et par le département Bumping au quatrième trimestre 2023.")],
-"Formation",[("Université Marie et Louis Pasteur · Master Automatique et Robotique, parcours ARMAC · depuis 2025","Robotique, vision par ordinateur et mécatronique."),("I-Shou University · Diplôme d’ingénierie en systèmes intelligents et automatisation · 2018–2022","Kaohsiung, Taïwan.")],"Compétences techniques","Python, OpenCV, PyTorch, SQL, intégration de données d’équipements, calibration caméra-robot et validation expérimentale.","Imprimer / enregistrer en PDF"),
-}
 
 FR = json.loads((ROOT / "projects.fr.json").read_text())
 LABELS = json.loads((ROOT / "diagrams.fr.json").read_text())
@@ -123,8 +114,8 @@ def render(lang):
     role = tr("Industrial software & robotic vision","Logiciels industriels et vision robotique")
     intro = tr("For three years at ASE in Taiwan, I maintained semiconductor equipment and built software for the engineers working alongside me. I earned two engineering awards for using cameras to protect silicon wafers and detect people reaching inside machines.",
                "Pendant trois ans chez ASE à Taïwan, j’ai entretenu des équipements de fabrication de semi-conducteurs et développé des logiciels pour mon équipe. Mes travaux de vision sur la manutention des plaques de silicium et la sécurité des personnes m’ont valu deux prix d’ingénierie.")
-    now = tr("I’m now completing a master’s in Automation and Robotics in France. At FEMTO-ST, I studied how a robot can judge the distance to an object before picking it up.",
-             "Je termine mon master en automatique et robotique en France. À FEMTO-ST, j’ai étudié comment un robot peut estimer la distance à un objet avant de le saisir.")
+    now = tr("I’m now in the second year of my master’s in Automation and Robotics. During my research internship at FEMTO-ST, I trained a vision model and calibrated a robot’s wrist camera to help it pick objects from a bin.",
+             "Je suis aujourd’hui en M2 Automatique, robotique. Lors de mon stage de recherche à l’Institut FEMTO-ST, j’ai entraîné un modèle de vision et étalonné la caméra au poignet d’un robot pour guider la prise d’objets en vrac.")
     camera = tr("Wrist camera and gripper on the Niryo Ned2","Caméra au poignet et pince du Niryo Ned2")
     home = f"""<section class="hero"><div>
 <p class="eyebrow">Besançon, France</p>
@@ -193,14 +184,14 @@ def render(lang):
         return f'<section><p class="eyebrow">{date}</p><h2>{heading}</h2><p>{copy}</p>' + (f'<ul>{examples}</ul>' if examples else '') + '</section>'
 
     work = entry(tr("Aug 2022 – Aug 2025 · Kaohsiung, Taiwan","Août 2022 – août 2025 · Kaohsiung, Taïwan"),
-        tr("Equipment engineering · ASE","Ingénierie des équipements · ASE"),
-        tr("I installed, set up, repaired and maintained semiconductor equipment in the cleanroom at Advanced Semiconductor Engineering. I also wrote Python applications for the team, from alarm monitoring and daily reports to camera-based inspection. When a machine failed, I knew what information I needed at the machine and what the next engineer would need in the repair record.",
-           "Chez Advanced Semiconductor Engineering, j’ai installé, réglé, dépanné et entretenu des machines en salle blanche. J’ai aussi développé des applications Python pour le suivi des alarmes, les rapports quotidiens et le contrôle par caméra. Face à une panne, je connaissais les informations utiles sur place et celles que mon collègue devait retrouver dans la fiche d’intervention."),
+        tr("Industrial Software Engineer · ASE","Ingénieur en logiciels industriels · ASE"),
+        tr("I wrote Python software for the equipment engineering team in ASE’s Bumping Department. I also installed and repaired the machines in the cleanroom. Different generations of equipment reported faults differently, so I brought their alarms into a single view and built daily reports that flagged missing files and unusual readings.",
+           "Chez ASE, j’ai développé des logiciels en Python pour l’équipe chargée des équipements du département Bumping. J’installais et dépannais aussi ces machines en salle blanche. Chaque génération de machines signalait ses défauts différemment. J’ai centralisé les alarmes et automatisé les rapports quotidiens pour faire ressortir les données manquantes et les mesures anormales."),
         ["equipment-monitoring","engineering-reporting","wafer-marking-ocr"])
     work += entry(tr("Apr – Jul 2026 · Besançon, France","Avril – juillet 2026 · Besançon, France"),
         tr("Robotics research intern · FEMTO-ST","Stage de recherche en robotique · FEMTO-ST"),
-        tr("In the AS2M department’s ROBIMSS team, I worked with a research partner on a six-axis robot that picks objects from a bin. I worked on wrist-camera calibration and compared estimated and measured distances when the robot needed to move.",
-           "Au sein de l’équipe ROBIMSS du département AS2M, j’ai travaillé en binôme sur le dévracage avec un robot six axes. J’ai participé à l’étalonnage de la caméra au poignet et comparé les distances estimées aux mesures au moment où le robot devait agir."),["monocular-robot-depth"])
+        tr("In the ROBIMSS team at AS2M, my research partner and I tested how a six-axis robot could pick markers from a bin. I trained a model to distinguish individual markers and calibrated the wrist camera. We used a depth sensor for the physical picks and tested how closely a single colour image could reproduce those measurements.",
+           "Dans l’équipe ROBIMSS du département AS2M, nous avons travaillé en binôme sur la prise de feutres en vrac avec un robot six axes. J’ai entraîné un modèle pour distinguer chaque feutre et étalonné la caméra au poignet. Nous avons guidé les prises avec un capteur de profondeur, puis comparé ses mesures aux distances estimées à partir d’une seule image couleur."),["monocular-robot-depth"])
     awards = entry("2024 · ASE","Outstanding Equipment Engineer in Safety",
         tr("Recognised for detecting machine anomalies and people entering or reaching into older equipment.","Pour la détection d’anomalies et de situations où une personne entre dans la machine ou y passe le bras."),["machine-vision-safeguard"])
     awards += entry(tr("Q4 2023 · ASE Bumping","4ᵉ trimestre 2023 · ASE Bumping"),"Outstanding Engineer Award",
@@ -232,11 +223,39 @@ def render(lang):
 <section class="section"><h2>Curriculum vitae</h2><div class="actions">
 <a class="button" lang="en" href="{tr('', '../../contact/')}cv-en/">English CV</a><a class="button" lang="fr" href="{tr('', '../../contact/')}cv-fr/">CV en français</a></div></section>"""
     page("contact/",menu["contact/"],role,contact)
-    title, focus, h1, jobs, h2, schools, h3, skills, action = CV[lang]
-    sections = "".join(f"<section><h2>{e(h)}</h2>" + "".join(f"<h3>{e(t)}</h3><p>{e(d)}</p>" for t,d in entries) + "</section>" for h, entries in [(h1,jobs),(h2,schools)])
-    dl = tr("Download PDF","Télécharger le PDF")
-    cv = f'<article class="cv"><header class="intro"><p class="eyebrow">{e(title)}</p><h1>Alfred Rojo</h1><p class="lede">{e(focus)}</p><a href="{LINKEDIN}">LinkedIn</a> · <a href="{GITHUB}">GitHub</a><div class="actions"><a class="button primary" href="Alfred_Rojo_CV_{lang.upper()}.pdf" download>{dl}</a><button type="button" class="button print" hidden>{e(action)}</button></div></header>{sections}<section><h2>{e(h3)}</h2><p>{e(skills)}</p></section></article>'
-    page(cv_path,title,focus,cv)
+    record = CV[lang]
+    title = "Curriculum vitae"
+    pdf = f"Alfred_Rojo_CV_{lang.upper()}.pdf"
+    dl = tr("Download CV (PDF)", "Télécharger le CV (PDF)")
+    cv = f"""<article class="cv"><header class="cv-header">
+<div><p class="eyebrow">Curriculum vitae · Besançon, France</p>
+<h1>Alfred Rojo</h1><p class="role">{e(record["headline"])}</p></div>
+<div class="actions"><a class="button primary" href="{pdf}" download>{dl} ↓</a>
+<a href="{LINKEDIN}">LinkedIn ↗</a><a href="{GITHUB}">GitHub ↗</a></div>
+<p class="lede">{e(record["summary"])}</p></header>"""
+    for key, heading, entries in record["sections"]:
+        rows = []
+        for row in entries:
+            parts = []
+            if "title" in row:
+                parts.append(f'<div class="cv-title"><h3>{e(row["title"])}</h3><span>{e(row["date"])}</span></div>')
+            if "place" in row:
+                parts.append(f'<p class="cv-place">{e(row["place"])}</p>')
+            if "text" in row:
+                label = f'<strong>{e(row["label"])}{tr(":", " :")}</strong> ' if "label" in row else ""
+                parts.append(f'<p>{label}{e(row["text"])}</p>')
+            if "bullets" in row:
+                parts.append("<ul>" + "".join(f"<li>{e(t)}</li>" for t in row["bullets"]) + "</ul>")
+            if "links" in row:
+                refs = []
+                for name, target in row["links"]:
+                    href = target if target.startswith("https:") else f"../../{folder}projects/{target}/"
+                    refs.append(f'<a href="{e(href)}">{e(name)} →</a>')
+                parts.append('<div class="cv-links">' + "".join(refs) + '</div>')
+            rows.append('<div class="cv-item">' + "".join(parts) + '</div>')
+        cv += f'<section id="{key}"><h2>{e(heading)}</h2><div>{"".join(rows)}</div></section>'
+    cv += '</article>'
+    page(cv_path, title, record["summary"], cv)
 
 
 if __name__ == "__main__":
