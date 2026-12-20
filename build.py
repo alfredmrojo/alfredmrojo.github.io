@@ -135,10 +135,10 @@ def render(lang):
         return f'<a href="projects/#{c}"><small>{count} {tr("projects","projets")} →</small><strong>{e(name)}</strong></a>'
 
     role = tr("Industrial automation & robotics", "Automatisation industrielle et robotique")
-    intro = tr("I’m an industrial software engineer with three years of experience in semiconductor manufacturing at ASE in Taiwan. Many of the tools I built for our engineering team grew out of problems I’d faced myself while installing and repairing equipment in the cleanroom.",
-               "Ingénieur en informatique industrielle, j’ai travaillé trois ans chez ASE à Taïwan dans la fabrication de semi-conducteurs. C’est souvent en installant ou en dépannant les machines en salle blanche que j’ai eu l’idée des outils que j’ai ensuite développés pour mon équipe.")
-    now = tr("I’m now building on that experience in the final year of my master’s in Automation and Robotics in Besançon. I specialise in computer vision and mechatronics, with a particular interest in how robots use visual feedback to handle objects.",
-             "Cette expérience de terrain nourrit aujourd’hui mon travail en M2 Automatique et robotique à Besançon. Je me spécialise en vision par ordinateur et en mécatronique. Ce qui m’intéresse particulièrement, c’est la façon dont un robot utilise les images pour saisir et manipuler des objets.")
+    intro = tr("I develop software and automation systems to make industrial equipment more reliable and easier to work with. During my three years as an industrial software engineer at ASE in Taiwan, many of the tools I built grew out of challenges I faced myself while installing and maintaining semiconductor equipment.",
+               "Je développe des logiciels et des automatismes pour rendre les équipements industriels plus fiables et faciliter le travail des équipes sur le terrain. Chez ASE à Taïwan, j’ai travaillé trois ans comme ingénieur en informatique industrielle dans le secteur des semi-conducteurs. Plusieurs de mes outils sont nés de problèmes que je rencontrais moi-même en installant et en dépannant les machines.")
+    now = tr("I’m now in the final year of my master’s in Automation and Robotics in Besançon, specialising in computer vision and mechatronics. During my research internship at FEMTO-ST, I brought that hands-on approach to robotic perception and control.",
+             "Je poursuis aujourd’hui ce parcours en M2 Automatique et robotique à Besançon, où je me spécialise en vision par ordinateur et en mécatronique. Dans le cadre de ce master, j’ai effectué un stage de recherche en robotique à l’Institut FEMTO-ST.")
     media = tr("assets/", "../assets/")
     paths = [
         ("industry", tr("Semiconductor manufacturing","Production de semi-conducteurs"), "ASE · " + tr("Taiwan","Taïwan"), "2022–2025"),
