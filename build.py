@@ -143,6 +143,13 @@ def render(lang):
     def jump_links(ids):
         return '<ul class="chapter-links">' + "".join(f'<li><a href="projects/{k}/">{e(projects[k]["title"])}</a></li>' for k in ids) + '</ul>'
 
+    def award_card(project):
+        image = f'{media}cover-{diagram(project)}'
+        return f"""<article class="card"><figure class="art"><img src="{image}" width="640" height="360" alt="" loading="lazy"></figure>
+<div class="card-inner"><p class="eyebrow">{e(project["status"])}</p>
+<h3><a href="projects/{project["id"]}/">{e(project["title"])}</a></h3>
+<p>{e(project["short"])}</p></div></article>"""
+
     home = f"""<section class="start">
 <div><p class="eyebrow">Besançon, France</p><h1>Alfred Rojo</h1>
 <p class="role">{role}</p><p class="lede">{intro}</p><p class="lede">{now}</p>
@@ -152,35 +159,35 @@ def render(lang):
 <figure class="headshot"><img src="{media}portrait.webp" alt="Alfred Rojo" width="634" height="684" fetchpriority="high"></figure>
 </section>
 <nav class="journey" aria-label="{tr('On this page','Sur cette page')}">{jump}</nav>
-<section class="chapter" id="industry">
-<div><p class="eyebrow">ASE · Kaohsiung · 2022–2025</p>
-<h2>{tr("From an alarm to a diagnosis","De l’alarme au diagnostic")}</h2>
-<p>{tr("On the wafer-bumping line, an alarm told us which machine needed attention. To diagnose a fault, we also needed to know what happened just before it. I built a monitoring service that brought readings and alarms from different generations of machines into one place.",
-"Sur la ligne de fabrication des microbilles de connexion, une alarme indiquait quelle machine vérifier. Pour diagnostiquer la panne, il fallait aussi connaître les événements précédents. J’ai développé un logiciel qui regroupe les mesures et les alarmes de plusieurs générations de machines.")}</p>
-{jump_links(["equipment-monitoring","engineering-reporting","repair-context"])}
-</div><div class="spotlight">
-<a href="projects/wafer-retraction/"><img src="{media}cover-wafer-retraction.svg" width="640" height="360" alt="">
-<h3>{tr("Did the wafer clear the machine?","Le wafer s’est-il bien retiré ?")} <span>↗</span></h3></a>
-<p>{tr("When a sensor missed a fault, my camera check helped prevent a silicon wafer from breaking. ASE’s Bumping Department recognised the work in 2023.", "Sur une machine de nettoyage, mon contrôle par caméra aidait à éviter la casse des plaques de silicium lorsque le capteur ne détectait pas le défaut. Le département Bumping a récompensé ce travail en 2023.")}</p>
-<a href="projects/machine-vision-safeguard/">{tr("2024 safety award: detecting a person reaching inside","Prix sécurité 2024 : détecter un bras dans la machine")} →</a>
-</div></section>
+<section class="factory section" id="industry">
+<p class="eyebrow">ASE · Kaohsiung · 2022–2025</p>
+<h2>{tr("Industrial software for semiconductor production","Des logiciels pour la production de semi-conducteurs")}</h2>
+<p class="lede">{tr("At Advanced Semiconductor Engineering, I installed and repaired production equipment. When the sensors on older machines missed a problem, I used cameras to give our team a second way to spot it.",
+"Chez Advanced Semiconductor Engineering, j’installais et dépannais des machines sur la ligne de production. J’ai utilisé des caméras en complément des capteurs existants pour repérer les situations dangereuses pour les opérateurs et éviter la casse des plaques de silicium.")}</p>
+<div class="recognition">{''.join(award_card(projects[k]) for k in ["machine-vision-safeguard","wafer-retraction"])}</div>
+<div class="service"><div><h3>{tr("Diagnosing a machine fault","Diagnostiquer une panne")}</h3>
+<p>{tr("An alarm told us which machine needed attention. To work out why, we needed to see what happened just before it. I built software that brought readings and alarms from different generations of equipment into a single history.",
+"Une alarme nous indiquait quelle machine vérifier. Pour trouver la cause de la panne, il fallait retracer les événements précédents. J’ai développé un logiciel qui rassemble les mesures et les alarmes de plusieurs générations de machines dans un même historique.")}</p></div>
+{jump_links(["equipment-monitoring","repair-context","engineering-reporting"])}</div></section>
 <section class="chapter" id="research">
 <div><p class="eyebrow">FEMTO-ST · {tr('Research internship','Stage de recherche')} · 2026</p>
-<h2>{tr("How far should the gripper descend?","Jusqu’où descendre la pince ?")}</h2>
+<h2>{tr("How does a robot judge the distance to an object?","Comment un robot estime-t-il la distance à un objet ?")}</h2>
 <p>{tr("My research partner and I taught a robot to pick markers from a bin. I trained a model to distinguish each marker, calibrated the wrist camera and wrote tools to test how well a single colour image could predict distance.",
 "En binôme, nous avons programmé un robot pour saisir des feutres en vrac. J’ai entraîné un modèle pour distinguer les feutres, étalonné la caméra au poignet et développé des outils pour évaluer la distance estimée à partir d’une seule image couleur.")}</p>
-<div class="actions"><a href="projects/monocular-robot-depth/">{tr("See the experiment and results","Voir l’expérience et les résultats")} →</a>
-<a href="{RESEARCH}">GitHub ↗</a></div></div>
+<div class="actions"><a href="projects/monocular-robot-depth/">{tr("See the depth measurements","Voir les mesures de profondeur")} →</a>
+<a href="{RESEARCH}">{tr("Full study on GitHub","Étude sur GitHub (en anglais)")} ↗</a></div></div>
 <figure><video controls playsinline muted preload="none" width="568" height="464" poster="{media}grasp.webp" aria-describedby="trial" aria-label="{tr('Robot grasp trial','Essai de préhension')}" src="{media}grasp.mp4"></video>
 <figcaption id="trial">{tr("Early bench test. The Niryo Ned2 aligns its jaws, grips a standing marker and lifts it. Silent video.","Premier essai sur banc. Le Niryo Ned2 aligne sa pince, saisit un feutre debout et le soulève. Vidéo sans son.")}</figcaption></figure></section>
 <section class="chapter" id="masters">
 <div><p class="eyebrow">M2 · Université Marie et Louis Pasteur</p>
-<h2>{tr("When two pens overlap","Quand deux stylos se croisent")}</h2>
+<h2>{tr("Picking out one insulin pen in a pile","Distinguer un stylo à insuline dans un tas")}</h2>
 <p>{tr("Before the robot moves, it has to know where one object ends and the next begins. A detector can count two insulin pens correctly but still assign part of one to the other. I built tools to review and correct each outline separately.",
 "Avant même de déplacer la pince, il faut distinguer les objets. Un modèle peut compter deux stylos à insuline et attribuer une partie de l’un à l’autre. J’ai développé des outils pour vérifier et corriger chaque contour séparément.")}</p>
-{jump_links(["overlapping-object-detection","wrist-camera-mount","colonyafis","erasmus-mobile-robot"])}</div>
+{jump_links(["overlapping-object-detection"])}</div>
 <figure><img src="{media}cover-pens.svg" loading="lazy" width="640" height="360" alt="{tr('Three crossing pens outlined individually','Trois stylos superposés, chacun avec son propre contour')}">
-<figcaption>{tr("A bounding box can include pieces of several pens. A segmentation mask follows one pen’s visible outline.", "Une boîte de détection peut contenir des parties de plusieurs stylos. Un masque de segmentation suit le contour visible d’un seul stylo.")}</figcaption></figure></section>
+<figcaption>{tr("A bounding box can include pieces of several pens. A segmentation mask follows one pen’s visible outline.", "Une boîte de détection peut contenir des parties de plusieurs stylos. Un masque de segmentation suit le contour visible d’un seul stylo.")}</figcaption></figure>
+<div class="other-projects"><h3>{tr("Other robotics projects","Autres projets de robotique")}</h3>
+{jump_links(["wrist-camera-mount","colonyafis","erasmus-mobile-robot"])}</div></section>
 <section class="section closing"><h2>{tr("More of my work","Pour aller plus loin")}</h2>
 <div class="fields">{''.join(section_link(c) for c in groups)}</div>
 <div class="actions"><a href="experience/">{tr("My background and awards","Mon parcours et mes distinctions")} →</a><a href="contact/">{tr("Get in touch","Me contacter")} →</a></div></section>"""
@@ -236,7 +243,7 @@ def render(lang):
 {rows}<p>{tr("223 target distances, measured when the robot planned a movement. Lower is better.","223 distances à la cible au moment de planifier un mouvement. Une erreur plus faible indique un meilleur accord.")}</p></figure>"""
 
     captions = {
-        "safeguard":tr("The camera watches both the equipment and the access zone. Concept illustration.", "La caméra observe la machine et sa zone d’accès. Schéma de principe."),
+        "safeguard":tr("The camera covers the machine opening so it can detect an arm even when the operator stays outside. Illustration.", "La caméra observe la machine et sa zone d’accès. Schéma de principe."),
         "monitor":tr("Example alarm history with fictional machines and events.", "Exemple fictif d’historique des alarmes."),
         "pens":tr("Each outline belongs to one pen, even where the pens cross. Illustration.", "Chaque contour correspond à un seul stylo, même au croisement. Illustration."),
         "mount":tr("A section through the mount shows the obstruction before and after the cut was moved.", "Une coupe du support montre le passage avant et après la modification du perçage."),
@@ -302,7 +309,7 @@ def render(lang):
         tr("I built Python tools to record the robot pose and pair each colour image with a depth measurement. This let us check where a single-image estimate was reliable and where it drifted as the gripper moved closer.",
            "J’ai développé des outils Python pour enregistrer la pose du robot et associer chaque image couleur à une mesure de profondeur. Nous avons ainsi pu vérifier à quel moment l’estimation issue d’une seule image devenait moins fiable à l’approche de la pince."),["monocular-robot-depth"])
     awards = entry("2024 · ASE","Outstanding Equipment Engineer in Safety",
-        tr("Recognised for detecting machine anomalies and people entering or reaching into older equipment.","Pour la détection d’anomalies et de situations où une personne entre dans la machine ou y passe le bras."),["machine-vision-safeguard"])
+        tr("For developing camera software that detects equipment faults and identifies when an operator enters a machine or reaches into it.","Pour la détection d’anomalies et de situations où une personne entre dans la machine ou y passe le bras."),["machine-vision-safeguard"])
     awards += entry(tr("Q4 2023 · ASE Bumping","4ᵉ trimestre 2023 · ASE Bumping"),"Outstanding Engineer Award",
         tr("Recognised for a camera check designed to prevent wafer damage during retraction on flux-cleaning machines.","Pour le contrôle par caméra du retrait des wafers sur les équipements de nettoyage des résidus de flux."),["wafer-retraction"])
     school = entry(tr("2025 – 2027 (expected) · Besançon, France","2025 – diplôme prévu en 2027 · Besançon, France"),

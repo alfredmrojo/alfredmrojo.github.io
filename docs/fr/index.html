@@ -20,32 +20,37 @@
 <figure class="headshot"><img src="../assets/portrait.webp" alt="Alfred Rojo" width="634" height="684" fetchpriority="high"></figure>
 </section>
 <nav class="journey" aria-label="Sur cette page"><a href="#industry"><strong>ASE</strong><span>Logiciels industriels · 2022–2025</span></a><a href="#research"><strong>FEMTO-ST</strong><span>Stage de recherche · 2026</span></a><a href="#masters"><strong>Master ARMAC</strong><span>Robotique et mécatronique · 2025–2027</span></a></nav>
-<section class="chapter" id="industry">
-<div><p class="eyebrow">ASE · Kaohsiung · 2022–2025</p>
-<h2>De l’alarme au diagnostic</h2>
-<p>Sur la ligne de fabrication des microbilles de connexion, une alarme indiquait quelle machine vérifier. Pour diagnostiquer la panne, il fallait aussi connaître les événements précédents. J’ai développé un logiciel qui regroupe les mesures et les alarmes de plusieurs générations de machines.</p>
-<ul class="chapter-links"><li><a href="projects/equipment-monitoring/">Centraliser les alarmes des machines</a></li><li><a href="projects/engineering-reporting/">Automatiser les rapports quotidiens</a></li><li><a href="projects/repair-context/">Rapprocher les alarmes des comptes rendus de réparation</a></li></ul>
-</div><div class="spotlight">
-<a href="projects/wafer-retraction/"><img src="../assets/cover-wafer-retraction.svg" width="640" height="360" alt="">
-<h3>Le wafer s’est-il bien retiré ? <span>↗</span></h3></a>
-<p>Sur une machine de nettoyage, mon contrôle par caméra aidait à éviter la casse des plaques de silicium lorsque le capteur ne détectait pas le défaut. Le département Bumping a récompensé ce travail en 2023.</p>
-<a href="projects/machine-vision-safeguard/">Prix sécurité 2024 : détecter un bras dans la machine →</a>
-</div></section>
+<section class="factory section" id="industry">
+<p class="eyebrow">ASE · Kaohsiung · 2022–2025</p>
+<h2>Des logiciels pour la production de semi-conducteurs</h2>
+<p class="lede">Chez Advanced Semiconductor Engineering, j’installais et dépannais des machines sur la ligne de production. J’ai utilisé des caméras en complément des capteurs existants pour repérer les situations dangereuses pour les opérateurs et éviter la casse des plaques de silicium.</p>
+<div class="recognition"><article class="card"><figure class="art"><img src="../assets/cover-safeguard.svg" width="640" height="360" alt="" loading="lazy"></figure>
+<div class="card-inner"><p class="eyebrow">Prix sécurité ASE · 2024</p>
+<h3><a href="projects/machine-vision-safeguard/">Détecter le passage d’un bras à l’intérieur d’une machine</a></h3>
+<p>Un opérateur peut rester devant la machine tout en approchant la main des pièces en mouvement. J’ai développé un logiciel de vision pour détecter ce risque.</p></div></article><article class="card"><figure class="art"><img src="../assets/cover-wafer-retraction.svg" width="640" height="360" alt="" loading="lazy"></figure>
+<div class="card-inner"><p class="eyebrow">Prix d’ingénierie ASE · 2023</p>
+<h3><a href="projects/wafer-retraction/">Éviter la casse des plaques de silicium au nettoyage</a></h3>
+<p>Les capteurs de la machine de nettoyage ne détectaient pas toujours un retrait incomplet. J’ai ajouté une caméra pour vérifier que la plaque était bien dégagée.</p></div></article></div>
+<div class="service"><div><h3>Diagnostiquer une panne</h3>
+<p>Une alarme nous indiquait quelle machine vérifier. Pour trouver la cause de la panne, il fallait retracer les événements précédents. J’ai développé un logiciel qui rassemble les mesures et les alarmes de plusieurs générations de machines dans un même historique.</p></div>
+<ul class="chapter-links"><li><a href="projects/equipment-monitoring/">Centraliser les alarmes des machines</a></li><li><a href="projects/repair-context/">Rapprocher les alarmes des comptes rendus de réparation</a></li><li><a href="projects/engineering-reporting/">Automatiser les rapports quotidiens</a></li></ul></div></section>
 <section class="chapter" id="research">
 <div><p class="eyebrow">FEMTO-ST · Stage de recherche · 2026</p>
-<h2>Jusqu’où descendre la pince ?</h2>
+<h2>Comment un robot estime-t-il la distance à un objet ?</h2>
 <p>En binôme, nous avons programmé un robot pour saisir des feutres en vrac. J’ai entraîné un modèle pour distinguer les feutres, étalonné la caméra au poignet et développé des outils pour évaluer la distance estimée à partir d’une seule image couleur.</p>
-<div class="actions"><a href="projects/monocular-robot-depth/">Voir l’expérience et les résultats →</a>
-<a href="https://github.com/alfredmrojo/vision-guided-bin-picking">GitHub ↗</a></div></div>
+<div class="actions"><a href="projects/monocular-robot-depth/">Voir les mesures de profondeur →</a>
+<a href="https://github.com/alfredmrojo/vision-guided-bin-picking">Étude sur GitHub (en anglais) ↗</a></div></div>
 <figure><video controls playsinline muted preload="none" width="568" height="464" poster="../assets/grasp.webp" aria-describedby="trial" aria-label="Essai de préhension" src="../assets/grasp.mp4"></video>
 <figcaption id="trial">Premier essai sur banc. Le Niryo Ned2 aligne sa pince, saisit un feutre debout et le soulève. Vidéo sans son.</figcaption></figure></section>
 <section class="chapter" id="masters">
 <div><p class="eyebrow">M2 · Université Marie et Louis Pasteur</p>
-<h2>Quand deux stylos se croisent</h2>
+<h2>Distinguer un stylo à insuline dans un tas</h2>
 <p>Avant même de déplacer la pince, il faut distinguer les objets. Un modèle peut compter deux stylos à insuline et attribuer une partie de l’un à l’autre. J’ai développé des outils pour vérifier et corriger chaque contour séparément.</p>
-<ul class="chapter-links"><li><a href="projects/overlapping-object-detection/">Distinguer des stylos qui se chevauchent</a></li><li><a href="projects/wrist-camera-mount/">Corriger le support de caméra du robot</a></li><li><a href="projects/colonyafis/">Relier le robot à son poste de supervision</a></li><li><a href="projects/erasmus-mobile-robot/">Du trajet prévu à la commande des roues</a></li></ul></div>
+<ul class="chapter-links"><li><a href="projects/overlapping-object-detection/">Distinguer les stylos à insuline superposés pour guider la pince</a></li></ul></div>
 <figure><img src="../assets/cover-pens.svg" loading="lazy" width="640" height="360" alt="Trois stylos superposés, chacun avec son propre contour">
-<figcaption>Une boîte de détection peut contenir des parties de plusieurs stylos. Un masque de segmentation suit le contour visible d’un seul stylo.</figcaption></figure></section>
+<figcaption>Une boîte de détection peut contenir des parties de plusieurs stylos. Un masque de segmentation suit le contour visible d’un seul stylo.</figcaption></figure>
+<div class="other-projects"><h3>Autres projets de robotique</h3>
+<ul class="chapter-links"><li><a href="projects/wrist-camera-mount/">Corriger le support de caméra du robot</a></li><li><a href="projects/colonyafis/">Relier le robot à son poste de supervision</a></li><li><a href="projects/erasmus-mobile-robot/">Guider un robot mobile à partir des mesures de ses capteurs</a></li></ul></div></section>
 <section class="section closing"><h2>Pour aller plus loin</h2>
 <div class="fields"><a href="projects/#industrial"><small>4 projets →</small><strong>Vision industrielle</strong></a><a href="projects/#robotics"><small>5 projets →</small><strong>Robotique et mécatronique</strong></a><a href="projects/#software"><small>6 projets →</small><strong>Logiciels industriels</strong></a></div>
 <div class="actions"><a href="experience/">Mon parcours et mes distinctions →</a><a href="contact/">Me contacter →</a></div></section></main>

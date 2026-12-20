@@ -21,20 +21,33 @@ h1,h2,h3{font-weight:700}
 .journey a:after{content:"↘";position:absolute;top:-.15rem;right:1.25rem;font-size:1.4rem}
 .journey strong{font-size:1.24rem;letter-spacing:-.025em;line-height:1.25}
 .journey span{font-size:.94rem;color:var(--body)}
-.journey a:hover strong,.spotlight a:hover h3{color:var(--blue);text-decoration:underline}
+.journey a:hover strong{color:var(--blue);text-decoration:underline}
 .chapter{grid-template-columns:1fr 1fr;padding-block:clamp(3rem,6vw,5rem);align-items:center}
 .chapter+.chapter{border-top:1px solid var(--line)}
 .chapter h2{margin-bottom:1.1rem;line-height:1.09}
 .chapter img,.chapter video{width:100%;display:block;border-radius:.85rem;height:auto}
-.chapter figcaption,.spotlight p,.spotlight>a:last-child{display:block;margin-top:.75rem;font-size:1rem;line-height:1.5}
+.chapter figcaption{display:block;margin-top:.75rem;font-size:1rem;line-height:1.5}
 .chapter-links{list-style:none;margin:1.4rem 0 0;padding:0}
 .chapter-links li{border-top:1px solid var(--line)}
 .chapter-links a{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:550;font-size:1rem;text-decoration:none;min-height:46px;padding:.6rem 0;line-height:1.45}
 .chapter-links a:after{content:"→"}
 .chapter-links a:hover{text-decoration:underline}
-.spotlight h3{margin-top:1.18rem;display:flex;justify-content:space-between;gap:1rem;font-size:clamp(1.3rem,2vw,1.55rem)}
-.spotlight h3 span{color:var(--blue)}
-.spotlight a:first-child{text-decoration:none}
+.factory .lede{max-width:80ch;margin:1rem 0 2rem}
+.recognition,.service,.other-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem}
+.recognition h3{font-size:clamp(1.35rem,2.1vw,1.7rem)}
+.recognition .card-inner p:last-child{margin:0}
+.service,.other-projects{border-top:1px solid var(--line);padding-top:2rem;align-items:start}
+.service{margin-top:2rem}
+.service h3{margin-bottom:.7rem}
+.service .chapter-links,.other-projects .chapter-links{margin-top:0}
+.service li:first-child,.other-projects li:first-child{border:0}
+.other-projects{grid-column:1/-1}
+.factory+.chapter{border-top:1px solid var(--line)}
+@media(max-width:780px){
+ .recognition,.service,.other-projects{grid-template-columns:1fr}
+ .recognition{gap:1.6rem}
+ .service,.other-projects{gap:.65rem}
+}
 #research figure{grid-column:1;grid-row:1}
 .closing .fields{margin-top:1.35rem}
 .closing .actions{gap:1.4rem}

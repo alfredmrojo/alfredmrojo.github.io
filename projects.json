@@ -3,23 +3,23 @@
     "id": "machine-vision-safeguard",
     "category": "Industrial automation",
     "context": "ASE · Semiconductor equipment",
-    "title": "Detecting when someone reaches inside a machine",
-    "short": "I built a camera-based check for equipment faults and people reaching inside older machines. ASE recognised the work with its 2024 safety award.",
+    "title": "Detecting when an operator reaches into a machine",
+    "short": "An operator can stay outside the machine while their hand is near moving parts. I built camera software to detect that risk.",
     "kind": "safeguard",
-    "status": "Industrial project",
+    "status": "ASE safety award · 2024",
     "feature": 1,
     "story": [
       [
-        "Why it mattered",
-        "Older equipment had detection sensors that did not always provide a dependable signal. A camera offered an independent view of the area of interest."
+        "Why a camera?",
+        "On some older machines at ASE, the sensors didn’t always give a reliable picture of what was happening inside. A camera gave our team a second way to check the equipment and the opening where operators could reach in."
       ],
       [
-        "What the camera had to see",
-        "I developed software to recognise equipment anomalies and detect people entering the machine. Looking for a whole person would miss an important case: someone standing outside and reaching in with one arm. I included that case in the detection logic."
+        "The case that mattered",
+        "An operator can stand outside a machine while their hand is already among its moving parts. A system that looks only for a person inside the machine would miss that situation. I designed the software to detect an arm crossing the opening as well as a person entering the machine."
       ],
       [
         "Recognition",
-        "This work earned me the Outstanding Equipment Engineer in Safety award at ASE’s 2024 Machine Technology and Safety Competition."
+        "The software also detected equipment faults. Its ability to spot risks to people earned me the Outstanding Equipment Engineer in Safety award at ASE’s 2024 Machine Technology and Safety Competition."
       ]
     ],
     "skills": "Machine vision · Equipment safety",
@@ -97,7 +97,7 @@
     "id": "overlapping-object-detection",
     "category": "Robotics & vision",
     "context": "Master’s project · Robotic perception",
-    "title": "Separating overlapping pens for robotic picking",
+    "title": "Separating overlapping insulin pens for robotic picking",
     "short": "When two pens cross, one detection box can contain parts of both. I built tools to check the outline of each pen before grasp planning.",
     "kind": "pens",
     "status": "Perception prototype",
@@ -127,9 +127,9 @@
     "id": "wafer-retraction",
     "category": "Industrial automation",
     "context": "ASE · Equipment engineering",
-    "title": "Checking wafer retraction during cleaning",
-    "short": "A camera check for wafer handling on cleaning equipment earned me ASE Bumping’s Q4 2023 Outstanding Engineer Award.",
-    "status": "Recognized industrial work",
+    "title": "Preventing silicon wafers from breaking during cleaning",
+    "short": "I added a camera to check that a fragile silicon wafer had moved clear when the cleaning machine’s sensors could miss a fault.",
+    "status": "ASE engineering award · 2023",
     "story": [
       [
         "The challenge",
@@ -275,7 +275,7 @@
     "id": "tool-requests",
     "category": "Industrial automation",
     "context": "ASE · Internal software",
-    "title": "Following a tool request from order to update",
+    "title": "Tracking orders for engineering tools",
     "short": "A shared history showed colleagues where a tool request stood without another round of messages.",
     "status": "Industrial project",
     "story": [

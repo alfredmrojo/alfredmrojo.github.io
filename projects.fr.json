@@ -1,22 +1,22 @@
 {
   "machine-vision-safeguard": {
-    "title": "Détecter le passage d’un bras dans une machine",
-    "short": "Sur des équipements anciens, j’ai ajouté un contrôle par caméra pour repérer les anomalies et les intrusions dans la zone de travail.",
+    "title": "Détecter le passage d’un bras à l’intérieur d’une machine",
+    "short": "Un opérateur peut rester devant la machine tout en approchant la main des pièces en mouvement. J’ai développé un logiciel de vision pour détecter ce risque.",
     "context": "ASE · Semi-conducteurs",
     "skills": "Vision industrielle · Sécurité",
-    "status": "Projet industriel",
+    "status": "Prix sécurité ASE · 2024",
     "story": [
       [
-        "Le problème",
-        "Certains capteurs ne donnaient plus une information fiable. Une caméra permettait d’observer directement la zone concernée."
+        "Pourquoi une caméra ?",
+        "Sur certaines machines anciennes d’ASE, les capteurs ne donnaient pas toujours une information fiable. La caméra permettait de surveiller à la fois le fonctionnement de la machine et la zone par laquelle un opérateur pouvait intervenir."
       ],
       [
-        "Mon travail",
-        "J’ai développé un logiciel de vision pour détecter des anomalies de fonctionnement, mais aussi l’entrée d’une personne ou le passage d’un bras à l’intérieur de la machine. L’enjeu était de donner aux ingénieurs un signal complémentaire à celui des capteurs existants."
+        "Le risque à détecter",
+        "Un opérateur peut rester devant la machine alors que sa main se trouve déjà près des pièces en mouvement. Chercher uniquement une personne à l’intérieur de la machine ne suffit donc pas. J’ai conçu le logiciel pour détecter aussi le passage d’un bras par l’ouverture."
       ],
       [
         "Distinction",
-        "Ce travail sur la sécurité des personnes m’a valu le prix « Outstanding Equipment Engineer in Safety » décerné par ASE en 2024."
+        "Le logiciel détectait également des anomalies de fonctionnement. Son apport à la sécurité des personnes m’a valu le prix « Outstanding Equipment Engineer in Safety » au concours Machine Technology and Safety d’ASE en 2024."
       ]
     ]
   },
@@ -67,7 +67,7 @@
     ]
   },
   "overlapping-object-detection": {
-    "title": "Distinguer des stylos qui se chevauchent",
+    "title": "Distinguer les stylos à insuline superposés pour guider la pince",
     "short": "Quand deux stylos se croisent, un rectangle peut contenir une partie des deux. J’ai conçu des outils pour vérifier le contour de chacun avant la prise.",
     "context": "Master · Perception robotique",
     "skills": "Segmentation d’instances · Annotation",
@@ -88,11 +88,11 @@
     ]
   },
   "wafer-retraction": {
-    "title": "Vérifier le retrait d’une plaque de silicium",
-    "short": "J’ai développé un contrôle visuel complémentaire pour limiter les risques de casse pendant le nettoyage.",
+    "title": "Éviter la casse des plaques de silicium au nettoyage",
+    "short": "Les capteurs de la machine de nettoyage ne détectaient pas toujours un retrait incomplet. J’ai ajouté une caméra pour vérifier que la plaque était bien dégagée.",
     "context": "ASE · Équipements",
     "skills": "Vision industrielle · Manutention",
-    "status": "Projet primé",
+    "status": "Prix d’ingénierie ASE · 2023",
     "story": [
       [
         "Le risque",
@@ -194,7 +194,7 @@
     ]
   },
   "tool-requests": {
-    "title": "Suivre les demandes d’outillage",
+    "title": "Suivre les commandes d’outillage",
     "short": "Un historique commun permet de connaître l’état d’une demande sans multiplier les relances.",
     "context": "ASE · Applications internes",
     "skills": "Automatisation · Notifications",
@@ -228,7 +228,7 @@
     ]
   },
   "erasmus-mobile-robot": {
-    "title": "Du trajet prévu à la commande des roues",
+    "title": "Guider un robot mobile à partir des mesures de ses capteurs",
     "short": "Notre équipe internationale a relié les mesures des capteurs aux décisions de déplacement d’un robot mobile.",
     "context": "Erasmus+ · Équipe internationale",
     "skills": "MicroPython · Planification",
