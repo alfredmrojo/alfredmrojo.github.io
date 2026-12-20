@@ -61,9 +61,17 @@ def render(lang):
     other = tr("fr/", "")
     data = [dict(p, **(FR[p["id"]] if fr else {})) for p in PROJECTS]
     groups = {
+        "software": (tr("Industrial software","Logiciels industriels"), ["equipment-monitoring","engineering-reporting","repair-context","setup-verification","tool-requests","equipment-data-history"]),
         "industrial": (tr("Industrial vision","Vision industrielle"), ["machine-vision-safeguard","wafer-retraction","wafer-marking-ocr","vision-teaching"]),
         "robotics": (tr("Robotics & mechatronics","Robotique et mécatronique"), ["monocular-robot-depth","overlapping-object-detection","wrist-camera-mount","colonyafis","erasmus-mobile-robot"]),
-        "software": (tr("Industrial software","Logiciels industriels"), ["equipment-monitoring","engineering-reporting","repair-context","setup-verification","tool-requests","equipment-data-history"]),
+    }
+    summaries = {
+        "software": tr("At ASE, I developed tools that helped equipment engineers follow a machine from initial setup through daily operation, troubleshooting and repair.",
+                       "Chez ASE, j’ai développé des outils pour suivre les machines tout au long de leur utilisation, des premiers réglages au diagnostic des pannes et aux interventions de maintenance."),
+        "industrial": tr("On the semiconductor line, I used cameras to check the identity and position of parts and to detect when an operator reached into machinery.",
+                         "Sur la ligne de production de semi-conducteurs, j’ai utilisé des caméras pour vérifier l’identité et la position des pièces et pour détecter le passage d’un bras dans une machine."),
+        "robotics": tr("My research at FEMTO-ST and my master’s projects explore how robots use sensor data to handle objects and navigate their surroundings.",
+                       "Mon stage à FEMTO-ST et mes projets de master portent sur la façon dont les robots exploitent les données de leurs capteurs pour saisir des objets et se déplacer."),
     }
     selected = [key for _, ids in groups.values() for key in ids]
     buckets = {k:g for g, (_, ids) in groups.items() for k in ids}
@@ -126,16 +134,16 @@ def render(lang):
         count = len(ids)
         return f'<a href="projects/#{c}"><small>{count} {tr("projects","projets")} →</small><strong>{e(name)}</strong></a>'
 
-    role = tr("Industrial software, robotics & computer vision", "Logiciels industriels, robotique et vision par ordinateur")
-    intro = tr("For three years at ASE in Taiwan, I maintained semiconductor equipment and developed software for the production line. Two of my camera systems earned engineering awards: one helped prevent broken wafers, the other detected when operators reached into machinery.",
-               "Pendant trois ans chez ASE à Taïwan, j’ai assuré la maintenance de machines de production de semi-conducteurs et développé des logiciels pour la ligne. ASE a récompensé deux de mes projets de vision industrielle : l’un pour réduire la casse des plaques de silicium, l’autre pour détecter le passage d’un bras dans une machine.")
-    now = tr("Now in the second year of my master’s in Automation and Robotics, I specialise in computer vision and mechatronics. During my research internship at FEMTO-ST, I calibrated a wrist camera to guide a six-axis robot picking objects from a bin.",
-             "En M2 Automatique et robotique à Besançon, je me spécialise en vision par ordinateur et en mécatronique. Lors de mon stage à FEMTO-ST, j’ai travaillé sur la saisie d’objets en vrac par un robot à six axes.")
+    role = tr("Industrial automation & robotics", "Automatisation industrielle et robotique")
+    intro = tr("I’m an industrial software engineer with three years of experience in semiconductor manufacturing at ASE in Taiwan. Many of the tools I built for our engineering team grew out of problems I’d faced myself while installing and repairing equipment in the cleanroom.",
+               "Ingénieur en informatique industrielle, j’ai travaillé trois ans chez ASE à Taïwan dans la fabrication de semi-conducteurs. C’est souvent en installant ou en dépannant les machines en salle blanche que j’ai eu l’idée des outils que j’ai ensuite développés pour mon équipe.")
+    now = tr("I’m now building on that experience in the final year of my master’s in Automation and Robotics in Besançon. I specialise in computer vision and mechatronics, with a particular interest in how robots use visual feedback to handle objects.",
+             "Cette expérience de terrain nourrit aujourd’hui mon travail en M2 Automatique et robotique à Besançon. Je me spécialise en vision par ordinateur et en mécatronique. Ce qui m’intéresse particulièrement, c’est la façon dont un robot utilise les images pour saisir et manipuler des objets.")
     media = tr("assets/", "../assets/")
     paths = [
-        ("industry", "ASE", tr("Industrial software", "Logiciels industriels"), "2022–2025"),
-        ("research", "FEMTO-ST", tr("Research internship", "Stage de recherche"), "2026"),
-        ("masters", "Master ARMAC", tr("Robotics & mechatronics", "Robotique et mécatronique"), "2025–2027"),
+        ("industry", tr("Semiconductor manufacturing","Production de semi-conducteurs"), "ASE · " + tr("Taiwan","Taïwan"), "2022–2025"),
+        ("research", tr("Robotics research internship","Stage de recherche en robotique"), "FEMTO-ST", "2026"),
+        ("masters", tr("Computer vision & mechatronics","Vision et mécatronique"), tr("Master’s · Besançon","Master · Besançon"), "2025–2027"),
     ]
     jump = "".join(f'<a href="#{k}"><strong>{label}</strong><span>{detail} · {year}</span></a>' for k,label,detail,year in paths)
     def jump_links(ids):
@@ -159,33 +167,42 @@ def render(lang):
 <nav class="journey" aria-label="{tr('On this page','Sur cette page')}">{jump}</nav>
 <section class="factory section" id="industry">
 <p class="eyebrow">ASE · Kaohsiung · 2022–2025</p>
-<h2>{tr("Industrial software for semiconductor production","Des logiciels pour la production de semi-conducteurs")}</h2>
-<p class="lede">{tr("At Advanced Semiconductor Engineering, I installed, adjusted and repaired machines in the cleanroom. When the sensors on older equipment couldn’t reliably tell us what was happening, I used cameras to check the movement directly.",
-"Chez Advanced Semiconductor Engineering, j’installais, réglais et dépannais les équipements en salle blanche. Deux situations m’ont amené à compléter les capteurs des machines par des caméras : surveiller l’accès aux pièces mobiles et vérifier le retrait des plaques de silicium.")}</p>
-<div class="recognition">{''.join(award_card(projects[k]) for k in ["machine-vision-safeguard","wafer-retraction"])}</div>
-<div class="service"><div><h3>{tr("Diagnosing a machine fault","Diagnostiquer une panne")}</h3>
-<p>{tr("An alarm told us which machine needed attention. To work out why, we needed to see what happened just before it. I built software that brought readings and alarms from different generations of equipment into a single history.",
-"Une alarme nous indiquait quelle machine vérifier. Pour trouver la cause de la panne, il fallait retracer les événements précédents. J’ai développé un logiciel qui rassemble les mesures et les alarmes de plusieurs générations de machines dans un même historique.")}</p></div>
-{jump_links(["equipment-monitoring","repair-context","engineering-reporting"])}</div></section>
+<h2>{tr("Software for semiconductor production","Des logiciels conçus à partir du travail en salle blanche")}</h2>
+<p class="lede">{tr("When a machine stopped at Advanced Semiconductor Engineering, our first question was often what had changed just before the fault. The answer might be in a sensor reading, an alarm or a note from the last repair. My job was to make that information easier to find and use.",
+"Chez Advanced Semiconductor Engineering, lorsqu’une machine s’arrêtait, nous cherchions d’abord ce qui avait changé juste avant la panne. L’indice pouvait se trouver dans une mesure, une alarme ou le compte rendu de la dernière intervention. Mon rôle était de rendre ces informations plus faciles à retrouver et à exploiter.")}</p>
+<div class="service"><div><h3>{tr("A shared view of the production line","Une vue commune de la ligne de production")}</h3>
+<p>{tr("Each generation of machines had its own interface. I brought their measurements and alarms together so an engineer could trace a fault from one screen. I also automated daily reports and linked repair notes to recent alarms so the next engineer could pick up the investigation.",
+"Chaque génération de machines avait sa propre interface. J’ai regroupé les mesures et les alarmes pour que l’équipe puisse remonter le fil d’une panne depuis un seul écran. J’ai aussi automatisé les rapports quotidiens et facilité la transmission des comptes rendus d’intervention.")}</p></div>
+{jump_links(["equipment-monitoring","repair-context","engineering-reporting"])}</div>
+<div class="service"><div><h3>{tr("Computer vision on the production floor","La vision industrielle sur la ligne")}</h3>
+<p>{tr("Some checks depended on seeing the part itself. On machines that handle individual chips, I used cameras to verify the identity of a silicon wafer and automated part of the setup that teaches the machine to recognise a chip.",
+"Certains contrôles nécessitaient d’observer directement la pièce. Sur les machines de placement de puces, j’ai utilisé la vision pour vérifier l’identité des plaques de silicium et automatisé une partie du réglage qui permet à la machine de reconnaître les puces.")}</p></div>
+{jump_links(["wafer-marking-ocr","vision-teaching"])}</div>
+<h3 class="award-heading">{tr("Two projects recognised by ASE","Deux projets récompensés par ASE")}</h3>
+<div class="recognition">{''.join(award_card(projects[k]) for k in ["machine-vision-safeguard","wafer-retraction"])}</div></section>
 <section class="chapter" id="research">
 <div><p class="eyebrow">FEMTO-ST · {tr('Research internship','Stage de recherche')} · 2026</p>
-<h2>{tr("Can a robot pick a pen from a bin?","Comment saisir un stylo parmi d’autres en vrac ?")}</h2>
-<p>{tr("To study how robots could sort used injection pens for recycling, we ran trials with whiteboard markers. I trained a model to identify each marker and calibrated the camera on the robot’s wrist. We then tested a separate question: could a single colour image tell us how far to lower the gripper?",
-"Pour étudier le tri de stylos injecteurs usagés en vue de leur recyclage, nous avons réalisé des essais avec des feutres. J’ai entraîné un modèle pour isoler chaque feutre et étalonné la caméra au poignet du robot. Nous avons ensuite cherché à savoir si une seule image couleur suffisait pour déterminer jusqu’où descendre la pince.")}</p>
-<div class="actions"><a href="projects/monocular-robot-depth/">{tr("See the depth measurements","Voir les mesures de profondeur")} →</a>
+<h2>{tr("From inspecting parts to guiding a robot","Du contrôle des pièces au guidage d’un robot")}</h2>
+<p>{tr("At ASE, a camera could confirm that a part had moved. During my research internship at FEMTO-ST, we used images to decide how a robot should move next.",
+"Chez ASE, une caméra permettait de vérifier qu’une pièce s’était bien déplacée. Lors de mon stage de recherche à FEMTO-ST, nous avons utilisé les images pour déterminer le prochain mouvement du robot.")}</p>
+<p>{tr("My research partner and I studied how a robot could sort used injection pens for recycling. We used whiteboard markers in our trials. I trained a model to distinguish each marker and calibrated the camera on the robot’s wrist. Together, we tested how accurately the robot could judge the distance to its target.",
+"En binôme, nous avons étudié le tri de stylos injecteurs usagés en vue de leur recyclage. Pour les essais, nous avons utilisé des feutres qu’un bras à six axes devait saisir un à un dans un bac. J’ai entraîné un modèle à distinguer chaque feutre et étalonné la caméra au poignet du robot. Nous avons ensuite mesuré la précision avec laquelle le robot estimait la distance jusqu’au feutre.")}</p>
+<div class="actions"><a href="projects/monocular-robot-depth/">{tr("Explore the experiment","Découvrir l’expérience")} →</a>
 <a href="{RESEARCH}">{tr("Full study on GitHub","Étude sur GitHub (en anglais)")} ↗</a></div></div>
 <figure><video controls playsinline muted preload="none" width="568" height="464" poster="{media}grasp.webp" aria-describedby="trial" aria-label="{tr('Robot grasp trial','Essai de préhension')}" src="{media}grasp.mp4"></video>
 <figcaption id="trial">{tr("Early bench test. The Niryo Ned2 aligns its jaws, grips a standing marker and lifts it. Silent video.","Premier essai sur banc. Le Niryo Ned2 aligne sa pince, saisit un feutre debout et le soulève. Vidéo sans son.")}</figcaption></figure></section>
 <section class="chapter" id="masters">
 <div><p class="eyebrow">M2 · Université Marie et Louis Pasteur</p>
-<h2>{tr("When two insulin pens cross","Quand deux stylos à insuline se croisent")}</h2>
-<p>{tr("In my second-year project, I focused on the part of the task that comes before motion. If a model treats two crossing pens as one shape, the gripper could aim between them. I built image review tools to check which pixels belong to each pen.",
-"Pour mon projet de M2, je me suis concentré sur l’étape qui précède le mouvement. Si le modèle confond deux stylos qui se croisent, la pince risque de viser entre les deux. J’ai développé des outils pour vérifier sur les images quels pixels appartiennent à chaque stylo.")}</p>
-{jump_links(["overlapping-object-detection"])}</div>
+<h2>{tr("Vision and mechanics in robotic grasping","Vision et mécanique de la préhension")}</h2>
+<p>{tr("The robot relies on knowing exactly where its camera sits relative to the gripper. When I redesigned part of the wrist mount, keeping the camera in the same position mattered as much as making the screws fit.",
+"Pour guider la pince, le robot doit connaître la position exacte de la caméra par rapport à celle-ci. En modifiant le support au poignet, je devais dégager le passage des vis tout en conservant la position de la caméra utilisée lors de l’étalonnage.")}</p>
+<p>{tr("For my final-year master’s project, I returned to the sorting problem with images of insulin pens. Where two pens cross, the software can count both correctly and still confuse their outlines. I developed tools to inspect and correct those boundaries before planning a grasp.",
+"Pour mon projet de M2, j’ai repris le problème du tri avec des images de stylos à insuline. Lorsque deux stylos se croisent, le modèle peut en compter deux tout en confondant leurs contours. J’ai développé des outils pour vérifier et corriger ces contours avant de préparer la prise.")}</p>
+{jump_links(["wrist-camera-mount","overlapping-object-detection"])}</div>
 <figure><img src="{media}cover-pens.svg" loading="lazy" width="640" height="360" alt="{tr('Three crossing pens outlined individually','Trois stylos superposés, chacun avec son propre contour')}">
 <figcaption>{tr("A bounding box can include pieces of several pens. A segmentation mask follows one pen’s visible outline.", "Une boîte de détection peut contenir des parties de plusieurs stylos. Un masque de segmentation suit le contour visible d’un seul stylo.")}</figcaption></figure>
 <div class="other-projects"><h3>{tr("Other robotics projects","Autres projets de robotique")}</h3>
-{jump_links(["wrist-camera-mount","colonyafis","erasmus-mobile-robot"])}</div></section>
+{jump_links(["colonyafis","erasmus-mobile-robot"])}</div></section>
 <section class="section closing"><h2>{tr("More of my work","Pour aller plus loin")}</h2>
 <div class="fields">{''.join(section_link(c) for c in groups)}</div>
 <div class="actions"><a href="experience/">{tr("My background and awards","Mon parcours et mes distinctions")} →</a><a href="contact/">{tr("Get in touch","Me contacter")} →</a></div></section>"""
@@ -196,7 +213,7 @@ def render(lang):
     grids = ""
     for key, (label, ids) in groups.items():
         cards = "".join(card(projects[i], "../") for i in ids)
-        grids += f'<section class="category section" id="{key}" data-group="{key}"><h2>{e(label)}</h2><div class="index-grid">{cards}</div></section>'
+        grids += f'<section class="category section" id="{key}" data-group="{key}"><h2>{e(label)}</h2><p class="group-summary">{e(summaries[key])}</p><div class="index-grid">{cards}</div></section>'
     index = f"""<section class="intro"><p class="eyebrow">{role}</p><h1>{menu["projects/"]}</h1></section>
 <div class="finder" hidden><label for="query" class="sr">{search}</label><input type="search" id="query" placeholder="{tr('Try ASE, camera or Webots','Ex. : ASE, caméra ou Webots')}">
 <div class="filters" role="group" aria-label="{menu["projects/"]}"><button type="button" data-filter="all" aria-pressed="true">{tr("All","Tous")}</button>{filters}</div>
@@ -294,14 +311,14 @@ def render(lang):
         return f'<section><p class="eyebrow">{date}</p><h2>{heading}</h2><p>{copy}</p>' + (f'<ul>{examples}</ul>' if examples else '') + '</section>'
 
     work = entry(tr("Aug 2022 – Aug 2025 · Kaohsiung, Taiwan","Août 2022 – août 2025 · Kaohsiung, Taïwan"),
-        tr("Industrial Software Engineer at ASE","Ingénieur logiciel industriel chez ASE"),
-        tr("For three years I worked in Equipment Engineering in the Bumping Department at Advanced Semiconductor Engineering. We worked on the production step that adds tiny electrical contacts to silicon wafers. I installed, set up and maintained equipment in the cleanroom, including machines that remove flux residue and handle individual chips.",
-           "Pendant trois ans, j’ai travaillé dans l’équipe chargée des équipements du département Bumping chez Advanced Semiconductor Engineering. Cette étape de fabrication consiste à former de minuscules contacts électriques sur les plaques de silicium. En salle blanche, j’installais, réglais et entretenais les machines de nettoyage des résidus de flux et de placement de puces."))
-    work += entry(tr("Software and production data","Logiciels et données de production"),
-        tr("What happens after an alarm?","Que se passe-t-il après une alarme ?"),
-        tr("I fixed electrical and mechanical faults, so I knew how much it mattered to see the events leading up to a failure. I built monitoring software, automated the team’s daily reports and wrote desktop and web applications in Python. Those tools helped engineers review a machine’s history, document repairs and track tooling requests.",
-           "En dépannant des machines, j’ai appris à remonter la suite des événements qui précèdent une panne électrique ou mécanique. J’ai développé un logiciel de supervision, automatisé les rapports quotidiens et créé des applications web et de bureau en Python pour consulter les historiques, documenter les interventions et suivre les commandes d’outillage."),
-        ["equipment-monitoring","engineering-reporting","setup-verification","repair-context","tool-requests"])
+        tr("Industrial software and equipment engineering at ASE","Informatique industrielle et maintenance des équipements chez ASE"),
+        tr("My team at Advanced Semiconductor Engineering supported the stage of chip production where tiny electrical contacts are formed on silicon wafers. In the cleanroom, I installed and set up machines, carried out preventive maintenance and diagnosed electrical and mechanical faults. This included equipment for removing flux residue and for picking and placing individual chips.",
+           "Chez Advanced Semiconductor Engineering, mon équipe intervenait à l’étape de fabrication où l’on forme de minuscules contacts électriques sur les plaques de silicium. En salle blanche, j’assurais l’installation, le réglage, la maintenance préventive et le dépannage électrique et mécanique des équipements, notamment les machines de nettoyage des résidus de flux et de placement de puces."))
+    work += entry(tr("Industrial software","Informatique industrielle"),
+        tr("Monitoring equipment and automating daily work","Superviser les équipements et automatiser les tâches quotidiennes"),
+        tr("The monitoring software I developed gave engineers a common history of measurements and alarms across generations of equipment. I also wrote Python applications for the web and desktop. They took repetitive work out of preparing daily reports, checking machine setups and tracking orders for tools.",
+           "Le logiciel de supervision que j’ai développé regroupait les mesures et les alarmes de plusieurs générations de machines. Mes applications web et de bureau en Python ont aussi permis d’automatiser une partie du travail quotidien, de la préparation des rapports au suivi des commandes d’outillage en passant par la vérification des réglages."),
+        ["equipment-monitoring","engineering-reporting","setup-verification","repair-context","tool-requests","equipment-data-history"])
     work += entry(tr("Computer vision in production","Vision industrielle"),
         tr("Identifying wafers and locating individual chips","Identifier les plaques de silicium et localiser les puces"),
         tr("Before a pick-and-place machine handles a chip, two checks matter. Does the wafer ID match the production record? Can the machine recognise the individual chip? I integrated optical character recognition for the first check and automated parts of the machine’s existing vision setup for the second.",
@@ -309,8 +326,8 @@ def render(lang):
         ["wafer-marking-ocr","vision-teaching"])
     research = entry(tr("Apr – Jul 2026 · Besançon, France","Avril – juillet 2026 · Besançon, France"),
         tr("Robotics and computer vision at FEMTO-ST","Robotique et vision à l’Institut FEMTO-ST"),
-        tr("During my research internship with the ROBIMSS team in the AS2M department, I worked with Sara El Oumami on robotic sorting. I trained a YOLO model to separate objects, calibrated the wrist camera and helped turn detections into motion commands for the Niryo Ned2.",
-           "Lors de mon stage de recherche dans l’équipe ROBIMSS du département AS2M, j’ai travaillé en binôme avec Sara El Oumami sur le tri robotisé. J’ai entraîné un modèle YOLO pour distinguer les objets, étalonné la caméra au poignet et participé à la conversion des détections en commandes de mouvement pour le Niryo Ned2."))
+        tr("Sara El Oumami and I studied robotic sorting of used injection pens with the ROBIMSS team in the AS2M department. For our trials with whiteboard markers, I trained a YOLOv8 model to isolate each object and calibrated the wrist camera. We used the position and orientation of each marker to guide the Niryo Ned2 gripper.",
+           "Avec Sara El Oumami, j’ai étudié le tri robotisé de stylos injecteurs usagés au sein de l’équipe ROBIMSS du département AS2M. Pour nos essais avec des feutres, j’ai entraîné un modèle YOLOv8 à isoler chaque objet et étalonné la caméra au poignet du robot. La position et l’orientation du feutre nous permettaient de guider la pince du Niryo Ned2."))
     research += entry(tr("Experimental validation","Validation expérimentale"),
         tr("Measuring depth error during grasp planning","Mesurer l’erreur de profondeur avant la prise"),
         tr("I paired each colour image with the robot pose and the depth sensor reading in Python. Across 223 target measurements in three test sessions, our correction reduced the mean absolute error of the image-based estimate from 9.82 cm to 1.10 cm relative to the sensor.",
@@ -321,10 +338,10 @@ def render(lang):
         tr("Recognised for a camera check designed to prevent wafer damage during retraction on flux-cleaning machines.","Pour le contrôle par caméra du retrait des wafers sur les équipements de nettoyage des résidus de flux."),["wafer-retraction"])
     school = entry(tr("2025 – 2027 (expected) · Besançon, France","2025 – diplôme prévu en 2027 · Besançon, France"),
         tr("Master’s in Automation and Robotics · ARMAC","Master Automatique, robotique · parcours ARMAC"),
-        tr("At Université Marie et Louis Pasteur, I’m in my second year (M2), specialising in computer vision and mechatronics with a focus on microtechnologies. My work ranges from checking how a network separates overlapping insulin pens to designing a camera mount that holds its position relative to the gripper.",
-           "À l’Université Marie et Louis Pasteur, je suis en deuxième année de master (M2), spécialisation vision par ordinateur et mécatronique, avec une orientation vers les microtechnologies. Mes projets vont de la segmentation de stylos à insuline superposés à la conception d’un support qui maintient la caméra en position par rapport à la pince."),["overlapping-object-detection","wrist-camera-mount"])
+        tr("At Université Marie et Louis Pasteur in Besançon, I specialise in computer vision and mechatronics with a focus on microtechnologies. My second-year project investigates how to distinguish individual insulin pens in a pile so a robot can target one pen at a time.",
+           "À l’Université Marie et Louis Pasteur de Besançon, je me spécialise en vision par ordinateur et en mécatronique, avec une orientation vers les microtechnologies. Mon projet de M2 porte sur la segmentation de stylos à insuline en vrac afin de permettre au robot de les saisir un à un."),["overlapping-object-detection"])
     school += entry(tr("ROBAFIS and Erasmus+ · 2026","ROBAFIS et Erasmus+ · 2026"),
-        tr("Building robots in a team","Construire un robot en équipe"),
+        tr("Mobile robotics in international and university teams","Robotique mobile en équipe"),
         tr("For the ROBAFIS competition, I drew the arena and proposed how to connect the sensors, controller and operator console. In a separate Erasmus+ robotics programme, I helped assemble and program an autonomous mobile robot in MicroPython with an international team.",
            "Pour le concours ROBAFIS, j’ai dessiné l’arène et proposé une interface entre les capteurs, le contrôleur et le poste de commande. Lors d’une formation Erasmus+ en robotique, j’ai aussi participé au montage et à la programmation en MicroPython d’un robot mobile autonome au sein d’une équipe internationale."),["colonyafis","erasmus-mobile-robot"])
     school += entry(tr("2018 – 2022 · Kaohsiung, Taiwan","2018 – 2022 · Kaohsiung, Taïwan"),"I-Shou University",
@@ -358,7 +375,7 @@ def render(lang):
     page("experience/",menu["experience/"],role,experience)
 
     contact = f"""<section class="intro"><p class="eyebrow">Besançon, France</p><h1>{menu["contact/"]}</h1>
-<p class="lede">{tr("To discuss an industrial software, machine vision or robotics project, message me on LinkedIn in English or French.","Pour échanger sur un projet de logiciel industriel, de vision ou de robotique, écrivez-moi sur LinkedIn en français ou en anglais.")}</p>
+<p class="lede">{tr("Have a question about my work or a role you’d like to discuss? You can reach me on LinkedIn in English or French.","Vous souhaitez échanger sur un projet ou me proposer un poste ? Vous pouvez m’écrire sur LinkedIn en français ou en anglais.")}</p>
 <div class="actions"><a class="button primary" href="{LINKEDIN}">LinkedIn ↗</a><a class="button" href="{GITHUB}">GitHub ↗</a></div></section>
 <section class="section"><h2>Curriculum vitae</h2><div class="actions">
 <a class="button" lang="en" href="{tr('', '../../contact/')}cv-en/">English CV</a><a class="button" lang="fr" href="{tr('', '../../contact/')}cv-fr/">CV en français</a></div></section>"""

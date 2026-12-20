@@ -3,8 +3,8 @@
     "id": "machine-vision-safeguard",
     "category": "Industrial automation",
     "context": "ASE · Semiconductor equipment",
-    "title": "Detecting an operator’s arm inside a semiconductor machine",
-    "short": "An operator can reach moving parts while standing outside the machine. The camera had to detect the arm crossing the opening, even when the operator’s body stayed clear.",
+    "title": "Detecting when an operator reaches into a machine",
+    "short": "An operator’s hand can be near moving parts while their body stays outside. I developed camera software to detect that situation on semiconductor production equipment.",
     "kind": "safeguard",
     "status": "ASE safety award · 2024",
     "feature": 1,
@@ -29,8 +29,8 @@
     "id": "monocular-robot-depth",
     "category": "Robotics & vision",
     "context": "FEMTO-ST · Research internship",
-    "title": "Estimating grasp depth from a single colour image",
-    "short": "A robot can centre its gripper over a marker and still stop too high or hit it. We tested how accurately a camera image alone could tell the robot how far to descend.",
+    "title": "Vision-guided robotic picking",
+    "short": "We taught a six-axis robot to pick markers from a bin and tested how closely a single colour image could match a depth sensor when planning a grasp.",
     "kind": "depth",
     "status": "Two-person study · April–July 2026",
     "feature": 2,
@@ -41,11 +41,11 @@
       ],
       [
         "From a camera image to a wrist rotation",
-        "I trained a YOLOv8 segmentation model to isolate each marker and calibrated the wrist camera against the robot arm using a checkerboard. We used the centre and long axis of the visible marker to position and orient the gripper. The remaining question was depth."
+        "I trained a YOLOv8 segmentation model to isolate each marker and calibrated the wrist camera against the robot arm using a checkerboard. We used the centre and long axis of the visible marker to position and orient the gripper. To close the jaws at the right height, we also needed the distance to the marker."
       ],
       [
         "Comparing the same object in the same frame",
-        "I wrote Python tools to record the robot pose, colour image and aligned RealSense D435 depth map together. We compared median depth within the selected marker against the estimate from MoGe-2, a model that uses only colour. We fitted a ridge regression on earlier recordings using 18 features including apparent size, image position and robot geometry, then held it fixed across three new sessions."
+        "We wanted to know how much depth information we could recover from the colour image alone. I wrote Python tools to record the robot pose, colour image and aligned RealSense D435 depth map together. We compared median depth within the selected marker against the estimate from MoGe-2, a model that uses only colour. We fitted a ridge regression on earlier recordings using 18 features including apparent size, image position and robot geometry, then held it fixed across three new sessions."
       ],
       [
         "What actually guided the robot",
@@ -63,8 +63,8 @@
     "id": "equipment-monitoring",
     "category": "Industrial automation",
     "context": "ASE · Industrial software",
-    "title": "Tracing an alarm back to the first abnormal reading",
-    "short": "Production machines from different generations each had their own interface. I brought their readings and alarms into one timeline so engineers could investigate a fault before going to the line.",
+    "title": "Centralised monitoring for semiconductor equipment",
+    "short": "Engineers could trace the events leading up to a fault on one screen. I combined readings and alarms from machines that previously had to be checked separately.",
     "kind": "monitor",
     "status": "Equipment monitoring",
     "feature": 3,
@@ -89,8 +89,8 @@
     "id": "overlapping-object-detection",
     "category": "Robotics & vision",
     "context": "Master’s project · Robotic perception",
-    "title": "Isolating overlapping insulin pens in a camera image",
-    "short": "A model can count two pens correctly and still assign part of one to the other. That error changes the shape a robot would use to plan a grasp.",
+    "title": "Separating overlapping insulin pens in an image",
+    "short": "When two pens cross, a model can count both but mix up their outlines. My review tools let me correct the boundary of one pen without changing the other.",
     "kind": "pens",
     "status": "Perception prototype",
     "feature": 4,
@@ -115,8 +115,8 @@
     "id": "wafer-retraction",
     "category": "Industrial automation",
     "context": "ASE · Equipment engineering",
-    "title": "Preventing wafer breakage in a cleaning machine",
-    "short": "On older equipment, a sensor could miss a silicon wafer that had not fully withdrawn. A camera check helped catch these faults and reduced breakage.",
+    "title": "Preventing wafer breakage during cleaning",
+    "short": "On older cleaning machines, a sensor could miss a silicon wafer that had not fully withdrawn. I added a camera check that helped reduce breakage.",
     "status": "ASE engineering award · 2023",
     "story": [
       [
@@ -139,8 +139,8 @@
     "id": "wafer-marking-ocr",
     "category": "Industrial automation",
     "context": "ASE · Industrial inspection",
-    "title": "Matching wafer IDs to production records",
-    "short": "Reading the marking on a silicon wafer is only half the check. The ID also has to match the production record for the job on the machine.",
+    "title": "Verifying wafer identity on the production line",
+    "short": "The machine reads the marking on a wafer and checks it against the production record. Automating the related settings reduced the amount engineers had to enter by hand.",
     "status": "Production traceability",
     "story": [
       [
@@ -163,8 +163,8 @@
     "id": "vision-teaching",
     "category": "Industrial automation",
     "context": "ASE · Die pick-and-place",
-    "title": "Automating vision setup for chip placement",
-    "short": "Before a machine can pick up a chip, an engineer has to show its camera what to look for and check that it can find the chip again.",
+    "title": "Setting up machine vision for chip placement",
+    "short": "I automated repeated steps in the way engineers teach a machine to recognise a chip and check that it can locate it again.",
     "status": "Machine setup",
     "story": [
       [
@@ -187,8 +187,8 @@
     "id": "engineering-reporting",
     "category": "Industrial automation",
     "context": "ASE · Engineering productivity",
-    "title": "Flagging missing data in daily inspection reports",
-    "short": "An empty report could mean that an inspection found no faults or that its file never arrived. Engineers needed to know which.",
+    "title": "Automating daily inspection reports in Python",
+    "short": "A missing file could look like a clean inspection. My Python workflow flags missing data separately from faults found during inspection.",
     "status": "Scheduled Python reports",
     "story": [
       [
@@ -211,8 +211,8 @@
     "id": "setup-verification",
     "category": "Industrial automation",
     "context": "ASE · Workflow software",
-    "title": "Checking machine settings before sign-off",
-    "short": "Engineers needed to know which checks were still outstanding while they were setting up a machine, before sending the record for review.",
+    "title": "Guided checks for machine setup",
+    "short": "The application shows engineers which checks are still pending and generates an editable record for final review.",
     "status": "Equipment setup",
     "story": [
       [
@@ -235,8 +235,8 @@
     "id": "repair-context",
     "category": "Industrial automation",
     "context": "ASE · Workflow software",
-    "title": "Connecting repair notes to machine alarms",
-    "short": "A repair note records what changed. The alarm sequence helps the next engineer understand why that repair was attempted.",
+    "title": "Repair records with alarm history",
+    "short": "I helped bring recent alarms into the repair form so the next engineer could see both the sequence of events and the team’s diagnosis.",
     "status": "Maintenance records",
     "story": [
       [
@@ -259,8 +259,8 @@
     "id": "tool-requests",
     "category": "Industrial automation",
     "context": "ASE · Internal software",
-    "title": "Tracking tooling requests from the production team",
-    "short": "When order updates were scattered across messages, the person waiting for a tool had to ask colleagues for the latest status.",
+    "title": "Tracking engineering tool orders",
+    "short": "Instead of searching through messages, colleagues could follow each request in a shared application and receive automatic updates when its status changed.",
     "status": "Internal application",
     "story": [
       [
@@ -283,8 +283,8 @@
     "id": "equipment-data-history",
     "category": "Industrial automation",
     "context": "ASE · Data preparation",
-    "title": "Tracing recurring faults in equipment records",
-    "short": "When an alarm returned, the maintenance team needed to compare earlier occurrences with inspection findings on the same machine.",
+    "title": "Investigating recurring equipment faults",
+    "short": "I organised equipment logs and inspection records by machine so the maintenance team could compare repeated faults and look for trends.",
     "status": "Historical analysis",
     "story": [
       [
@@ -307,8 +307,8 @@
     "id": "erasmus-mobile-robot",
     "category": "Robotics & vision",
     "context": "Erasmus+ · International team",
-    "title": "Turning sensor readings into mobile robot movements",
-    "short": "In an Erasmus+ team, we assembled a mobile robot and programmed it to follow a planned route using feedback from its sensors.",
+    "title": "Programming an autonomous mobile robot",
+    "short": "In an international team, I helped assemble a mobile robot and write the MicroPython code that connected sensor readings to motor commands.",
     "status": "International team · 2026",
     "story": [
       [
@@ -332,7 +332,7 @@
     "category": "Robotics & vision",
     "context": "ROBAFIS · Student competition team",
     "title": "Supervising an autonomous competition robot",
-    "short": "A stop command tells the operator what was requested. It takes a message back from the robot to know whether it stopped. That distinction shaped my proposal for the ROBAFIS console.",
+    "short": "For the ROBAFIS competition, I proposed a communication protocol that distinguishes a command sent by the operator from the state reported by the robot.",
     "status": "Team project · Simulation and integration",
     "story": [
       [
@@ -436,8 +436,8 @@
     "id": "wrist-camera-mount",
     "category": "Mechatronics & experiments",
     "context": "Robotic tooling · CAD and print preparation",
-    "title": "Fixing a blocked screw hole in a robot camera mount",
-    "short": "The wrist camera’s position relative to the gripper was part of the robot’s calibration. Repairing the mounting hole meant preserving that alignment.",
+    "title": "A wrist camera mount for the Niryo Ned2",
+    "short": "I fixed a blocked screw hole in the 3D model while preserving the camera position used to calibrate the robot. I checked the result in the file prepared for printing.",
     "kind": "mount",
     "status": "CAD and exported-mesh checks",
     "story": [

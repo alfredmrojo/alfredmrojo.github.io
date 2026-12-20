@@ -1,7 +1,7 @@
 {
   "machine-vision-safeguard": {
-    "title": "Détecter le passage d’un bras dans une machine de production",
-    "short": "Un opérateur peut rester à l’extérieur de la machine et atteindre des pièces en mouvement. La caméra devait repérer le bras dès qu’il franchissait l’ouverture.",
+    "title": "Détecter le passage d’un bras dans une machine",
+    "short": "Même en restant à l’extérieur de la machine, un opérateur peut atteindre des pièces en mouvement. J’ai développé un logiciel de vision pour détecter cette situation.",
     "context": "ASE · Semi-conducteurs",
     "skills": "Vision industrielle · Sécurité",
     "status": "Prix sécurité ASE · 2024",
@@ -17,8 +17,8 @@
     ]
   },
   "monocular-robot-depth": {
-    "title": "Estimer la profondeur de saisie à partir d’une image couleur",
-    "short": "Même bien centrée au-dessus d’un feutre, la pince peut s’arrêter trop haut ou heurter l’objet. Nous avons évalué la précision avec laquelle une seule image couleur permettait d’estimer la distance à parcourir.",
+    "title": "Préhension robotisée guidée par la vision",
+    "short": "En binôme, nous avons programmé un robot à six axes pour saisir des feutres en vrac, puis comparé la profondeur estimée sur une image couleur à celle mesurée par un capteur.",
     "context": "FEMTO-ST · Stage de recherche",
     "skills": "YOLO · Étalonnage main-œil · MoGe-2 · RealSense · Niryo Ned2",
     "status": "Étude en binôme · Avril à juillet 2026",
@@ -33,7 +33,7 @@
       ],
       [
         "Comparer le même objet au même instant",
-        "Mes outils Python enregistraient simultanément la pose du robot, l’image couleur et la carte de profondeur recalée de la RealSense D435. Nous avons comparé la profondeur médiane du feutre ciblé à celle estimée par MoGe-2 à partir de l’image couleur. Nous avons ajusté une régression ridge sur des essais antérieurs à partir de 18 variables, dont la taille apparente, la position dans l’image et la géométrie du robot. Les coefficients sont restés fixes pendant trois nouvelles séances."
+        "Une seule image couleur permettait-elle d’estimer cette distance avec précision ? Mes outils Python enregistraient simultanément la pose du robot, l’image couleur et la carte de profondeur recalée de la RealSense D435. Nous avons comparé la profondeur médiane du feutre ciblé à celle estimée par MoGe-2 à partir de l’image couleur. Nous avons ajusté une régression ridge sur des essais antérieurs à partir de 18 variables, dont la taille apparente, la position dans l’image et la géométrie du robot. Les coefficients sont restés fixes pendant trois nouvelles séances."
       ],
       [
         "Quelle mesure guidait le robot ?",
@@ -42,8 +42,8 @@
     ]
   },
   "equipment-monitoring": {
-    "title": "Remonter d’une alarme à la première mesure anormale",
-    "short": "Chaque génération de machines avait sa propre interface. J’ai regroupé mesures et alarmes dans un historique commun pour préparer le diagnostic avant de se rendre sur la ligne.",
+    "title": "Supervision centralisée des machines de production",
+    "short": "J’ai réuni les mesures et les alarmes de plusieurs générations de machines. Les ingénieurs pouvaient ainsi reconstituer les événements précédant une panne depuis un seul écran.",
     "context": "ASE · Logiciels industriels",
     "skills": "Intégration de données · Alertes",
     "status": "Supervision industrielle",
@@ -59,8 +59,8 @@
     ]
   },
   "overlapping-object-detection": {
-    "title": "Isoler chaque stylo à insuline dans une image",
-    "short": "Un modèle peut compter correctement deux stylos et attribuer une partie de l’un à l’autre. Cette erreur déforme le contour qui servirait à préparer la prise.",
+    "title": "Distinguer des stylos à insuline qui se chevauchent",
+    "short": "Un modèle peut compter deux stylos et confondre leurs contours. Mes outils permettent de corriger le contour de l’un sans modifier celui de l’autre.",
     "context": "Master · Perception robotique",
     "skills": "Segmentation d’instances · Annotation",
     "status": "Prototype de vision",
@@ -76,8 +76,8 @@
     ]
   },
   "wafer-retraction": {
-    "title": "Éviter la casse des plaques de silicium au nettoyage",
-    "short": "Sur les anciennes machines, les capteurs ne signalaient pas toujours le retrait incomplet d’une plaque de silicium. Un contrôle par caméra a permis de repérer ces défauts et de réduire la casse.",
+    "title": "Réduire la casse des plaques de silicium au nettoyage",
+    "short": "J’ai ajouté un contrôle par caméra pour repérer les plaques qui restaient dans la zone de manutention après l’ordre de retrait.",
     "context": "ASE · Équipements",
     "skills": "Vision industrielle · Manutention",
     "status": "Prix d’ingénierie ASE · 2023",
@@ -93,8 +93,8 @@
     ]
   },
   "wafer-marking-ocr": {
-    "title": "Vérifier l’identité des plaques de silicium avant la prise des puces",
-    "short": "Même si la caméra lit correctement le marquage d’une plaque de silicium, il reste à vérifier que l’identifiant correspond à l’ordre de fabrication.",
+    "title": "Vérifier l’identité des plaques de silicium en production",
+    "short": "Le système lit le marquage de la plaque et le compare au dossier de production. L’automatisation des réglages associés a réduit les saisies manuelles.",
     "context": "ASE · Inspection industrielle",
     "skills": "OCR · Vision industrielle",
     "status": "Traçabilité en production",
@@ -110,8 +110,8 @@
     ]
   },
   "vision-teaching": {
-    "title": "Automatiser le réglage de la vision pour la prise de puces",
-    "short": "Avant de saisir une puce, la machine doit apprendre à la repérer. L’ingénieur règle le système de vision puis vérifie que la machine retrouve la puce.",
+    "title": "Régler la vision des machines de placement de puces",
+    "short": "J’ai automatisé les étapes répétitives du réglage qui permet à la machine de reconnaître une puce, puis de vérifier qu’elle sait la retrouver.",
     "context": "ASE · Prise et dépose de puces",
     "skills": "Vision industrielle · Automatisation",
     "status": "Réglage des machines",
@@ -127,8 +127,8 @@
     ]
   },
   "engineering-reporting": {
-    "title": "Repérer les données manquantes dans les rapports d’inspection",
-    "short": "Un rapport vide pouvait indiquer une inspection sans anomalie ou un fichier jamais reçu. L’équipe devait pouvoir faire la différence.",
+    "title": "Automatiser les rapports d’inspection en Python",
+    "short": "Mes rapports distinguent un fichier absent d’une inspection sans anomalie. L’équipe sait ainsi quand vérifier la collecte des données et quand examiner la machine.",
     "context": "ASE · Logiciels industriels",
     "skills": "Traitement de données · Rapports",
     "status": "Rapports automatisés en Python",
@@ -144,8 +144,8 @@
     ]
   },
   "setup-verification": {
-    "title": "Vérifier les réglages d’une machine avant validation",
-    "short": "Pendant le réglage d’une machine, les ingénieurs devaient savoir quels contrôles restaient à faire avant de transmettre le dossier.",
+    "title": "Guider la vérification des réglages",
+    "short": "L’application indique les contrôles restant à effectuer et produit un compte rendu que l’ingénieur peut compléter avant validation.",
     "context": "ASE · Logiciels industriels",
     "skills": "Automatisation · Vérification",
     "status": "Préparation des équipements",
@@ -161,8 +161,8 @@
     ]
   },
   "repair-context": {
-    "title": "Relier les alarmes aux interventions de maintenance",
-    "short": "Le compte rendu indique ce qui a été réparé. La chronologie des alarmes aide le collègue qui reprend le dossier à comprendre ce qui a motivé l’intervention.",
+    "title": "L’historique des alarmes dans les fiches d’intervention",
+    "short": "J’ai contribué à intégrer les dernières alarmes à la fiche d’intervention. Le collègue qui reprend le dossier retrouve ainsi la chronologie des événements et le diagnostic de l’équipe.",
     "context": "ASE · Maintenance",
     "skills": "Historique · Diagnostic",
     "status": "Suivi des interventions",
@@ -179,7 +179,7 @@
   },
   "tool-requests": {
     "title": "Suivre les commandes d’outillage",
-    "short": "Lorsque les échanges sur une commande étaient dispersés, la personne qui attendait l’outil devait interroger ses collègues pour savoir où en était la demande.",
+    "short": "Mon application regroupe les demandes d’outillage et prévient les personnes concernées à chaque changement de statut. Plus besoin de retrouver le dernier message pour savoir où en est la commande.",
     "context": "ASE · Applications internes",
     "skills": "Automatisation · Notifications",
     "status": "Application interne",
@@ -195,8 +195,8 @@
     ]
   },
   "equipment-data-history": {
-    "title": "Retrouver les pannes récurrentes dans les historiques",
-    "short": "Lorsqu’une alarme se répétait, l’équipe de maintenance devait pouvoir rapprocher les épisodes précédents des inspections de la même machine.",
+    "title": "Analyser les pannes récurrentes",
+    "short": "J’ai rapproché les journaux et les comptes rendus d’inspection de chaque machine pour que l’équipe de maintenance puisse repérer les pannes récurrentes et étudier leur évolution.",
     "context": "ASE · Données industrielles",
     "skills": "Préparation de données · Journaux machine",
     "status": "Analyse des historiques",
@@ -212,8 +212,8 @@
     ]
   },
   "erasmus-mobile-robot": {
-    "title": "Commander un robot mobile à partir de ses capteurs",
-    "short": "En équipe internationale dans le cadre d’Erasmus+, nous avons assemblé un robot mobile et programmé ses déplacements à partir d’un parcours et des mesures de ses capteurs.",
+    "title": "Programmer un robot mobile autonome",
+    "short": "Au sein d’une équipe internationale, j’ai participé au montage d’un robot mobile et à sa programmation en MicroPython pour commander les moteurs à partir des mesures des capteurs.",
     "context": "Erasmus+ · Équipe internationale",
     "skills": "MicroPython · Planification",
     "status": "Équipe internationale · 2026",
@@ -230,7 +230,7 @@
   },
   "colonyafis": {
     "title": "Superviser un robot autonome de compétition",
-    "short": "Envoyer une commande d’arrêt ne suffit pas pour savoir si le robot s’est arrêté. J’ai donc proposé de distinguer sur la console ROBAFIS l’ordre envoyé et l’état renvoyé par le robot.",
+    "short": "Pour le concours ROBAFIS, j’ai proposé un protocole de communication qui distingue l’ordre envoyé par l’opérateur de l’état renvoyé par le robot.",
     "context": "ROBAFIS · ColonyAFIS",
     "skills": "Webots · MegaPi · Interfaces",
     "status": "Projet en équipe · Simulation",
@@ -309,8 +309,8 @@
     ]
   },
   "wrist-camera-mount": {
-    "title": "Dégager un passage de vis sur le support de caméra du robot",
-    "short": "La position de la caméra par rapport à la pince intervient dans l’étalonnage du robot. Il fallait dégager le passage de vis sans déplacer la caméra.",
+    "title": "Un support de caméra au poignet du Niryo Ned2",
+    "short": "J’ai dégagé un passage de vis dans le modèle 3D sans déplacer la caméra par rapport à la pince, puis vérifié le résultat dans le fichier destiné à l’impression.",
     "context": "Outillage robotique · Conception mécanique",
     "skills": "CAO · Impression 3D · Niryo Ned2",
     "status": "Vérification du maillage",

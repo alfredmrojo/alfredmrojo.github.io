@@ -33,6 +33,11 @@ h1,h2,h3{font-weight:700}
 .chapter-links a:after{content:"→"}
 .chapter-links a:hover{text-decoration:underline}
 .factory .lede{max-width:80ch;margin:1rem 0 2rem}
+.award-heading{margin:2rem 0 1.25rem;padding-top:2rem;border-top:1px solid var(--line)}
+.chapter p+p{margin-top:1rem}
+.category h2{margin-bottom:.7rem}
+.group-summary{max-width:72ch;margin-bottom:1.65rem}
+.journey strong,.chapter h2,.factory h2{text-wrap:balance}
 .recognition,.service,.other-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem}
 .recognition h3{font-size:clamp(1.35rem,2.1vw,1.7rem)}
 .recognition .card-inner p:last-child{margin:0}
