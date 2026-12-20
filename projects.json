@@ -3,23 +3,19 @@
     "id": "machine-vision-safeguard",
     "category": "Industrial automation",
     "context": "ASE · Semiconductor equipment",
-    "title": "Detecting when an operator reaches into a machine",
-    "short": "An operator can stay outside the machine while their hand is near moving parts. I built camera software to detect that risk.",
+    "title": "Detecting an operator’s arm inside a semiconductor machine",
+    "short": "An operator can reach moving parts while standing outside the machine. The camera had to detect the arm crossing the opening, even when the operator’s body stayed clear.",
     "kind": "safeguard",
     "status": "ASE safety award · 2024",
     "feature": 1,
     "story": [
       [
-        "Why a camera?",
-        "On some older machines at ASE, the sensors didn’t always give a reliable picture of what was happening inside. A camera gave our team a second way to check the equipment and the opening where operators could reach in."
+        "What the machine’s sensors missed",
+        "On older equipment at ASE, sensor readings alone could leave us unsure about a fault. I developed software to monitor the equipment by camera. The same view also showed where operators could reach into the machine."
       ],
       [
-        "The case that mattered",
-        "An operator can stand outside a machine while their hand is already among its moving parts. A system that looks only for a person inside the machine would miss that situation. I designed the software to detect an arm crossing the opening as well as a person entering the machine."
-      ],
-      [
-        "Recognition",
-        "The software also detected equipment faults. Its ability to spot risks to people earned me the Outstanding Equipment Engineer in Safety award at ASE’s 2024 Machine Technology and Safety Competition."
+        "Two ways to enter the danger zone",
+        "Looking for a person inside the machine would cover only one case. I designed the software to recognise both a person entering the machine and an arm reaching through the opening. That distinction earned me the Outstanding Equipment Engineer in Safety award at ASE’s 2024 Machine Technology and Safety Competition."
       ]
     ],
     "skills": "Machine vision · Equipment safety",
@@ -33,27 +29,27 @@
     "id": "monocular-robot-depth",
     "category": "Robotics & vision",
     "context": "FEMTO-ST · Research internship",
-    "title": "How far should the gripper descend?",
-    "short": "At FEMTO-ST, we compared two ways to measure the distance to a marker: a neural network working from a colour image and a depth camera on the robot’s wrist.",
+    "title": "Estimating grasp depth from a single colour image",
+    "short": "A robot can centre its gripper over a marker and still stop too high or hit it. We tested how accurately a camera image alone could tell the robot how far to descend.",
     "kind": "depth",
-    "status": "Team research · Bench evaluation",
+    "status": "Two-person study · April–July 2026",
     "feature": 2,
     "story": [
       [
-        "Why start with markers?",
-        "We wanted to explore how a robot could sort used injection pens for recycling. Whiteboard markers gave us a repeatable way to test the same problems: long, narrow objects that roll, cross and hide each other."
+        "Why we used whiteboard markers",
+        "Our goal at FEMTO-ST was to study robotic sorting of used injection pens for recycling. Whiteboard markers let us repeat the same picking task with objects that roll, overlap and partly hide one another."
       ],
       [
-        "From pixels to a grasp",
-        "I trained a YOLO model to trace each marker, calibrated the wrist camera relative to the arm and worked on the motion commands. The marker’s centre tells the robot where to move. Its long axis tells the wrist how to turn the jaws."
+        "From a camera image to a wrist rotation",
+        "I trained a YOLOv8 segmentation model to isolate each marker and calibrated the wrist camera against the robot arm using a checkerboard. We used the centre and long axis of the visible marker to position and orient the gripper. The remaining question was depth."
       ],
       [
-        "How reliable was a single image?",
-        "I wrote Python tools to pair each colour image with the robot pose and a RealSense depth measurement. We corrected MoGe-2’s single-image estimates using the marker’s apparent size, location and the robot’s geometry. We fitted the correction on earlier recordings and kept it fixed for three test sessions."
+        "Comparing the same object in the same frame",
+        "I wrote Python tools to record the robot pose, colour image and aligned RealSense D435 depth map together. We compared median depth within the selected marker against the estimate from MoGe-2, a model that uses only colour. We fitted a ridge regression on earlier recordings using 18 features including apparent size, image position and robot geometry, then held it fixed across three new sessions."
       ],
       [
-        "What guided the robot",
-        "The arm used RealSense depth for the physical trials. It completed 100 pick-and-place cycles in 178 attempts. With a tilted marker, the closest point can be much nearer than its centre. Before using colour images alone, I’d check the clearance at that closest point."
+        "What actually guided the robot",
+        "The physical trials used RealSense depth. The robot completed 100 of 178 pick-and-place attempts. The smaller error above measures agreement with the sensor, not picking success. A tilted marker illustrates the remaining problem: one end can be nearer the gripper than the median depth suggests."
       ]
     ],
     "skills": "YOLO · Hand-eye calibration · MoGe-2 · RealSense · Niryo Ned2",
@@ -67,23 +63,19 @@
     "id": "equipment-monitoring",
     "category": "Industrial automation",
     "context": "ASE · Industrial software",
-    "title": "Tracking equipment alarms across a factory",
-    "short": "I helped engineers trace alarms across different generations of equipment without checking each machine in turn.",
+    "title": "Tracing an alarm back to the first abnormal reading",
+    "short": "Production machines from different generations each had their own interface. I brought their readings and alarms into one timeline so engineers could investigate a fault before going to the line.",
     "kind": "monitor",
-    "status": "Industrial project",
+    "status": "Equipment monitoring",
     "feature": 3,
     "story": [
       [
-        "The problem",
-        "Engineers had to follow machines with different interfaces and generations of software. Knowing what had happened on a machine often meant checking several sources."
+        "Two ways to flag a fault",
+        "Some changes only become apparent when a reading is compared with its operating limits. My service checked those values on a schedule. When a machine raised its own alarm, the service could send a notification immediately, without waiting for the next check."
       ],
       [
-        "One view for the team",
-        "I built a service that collected readings and alarm histories from different generations of equipment. A scheduled check could flag an out-of-range reading. An alarm could also trigger a notification as soon as the machine reported it."
-      ],
-      [
-        "What changed for engineers",
-        "Instead of opening every machine’s interface, the engineer could identify which one needed attention and inspect its recent events before going to the line."
+        "Where to start investigating",
+        "In the example, machine B raises an alarm at 09:16. Its reading had already started climbing at 09:14. Seeing those events together tells the engineer when to start looking for a change in the process."
       ]
     ],
     "skills": "Data integration · Alerts",
@@ -97,23 +89,19 @@
     "id": "overlapping-object-detection",
     "category": "Robotics & vision",
     "context": "Master’s project · Robotic perception",
-    "title": "Separating overlapping insulin pens for robotic picking",
-    "short": "When two pens cross, one detection box can contain parts of both. I built tools to check the outline of each pen before grasp planning.",
+    "title": "Isolating overlapping insulin pens in a camera image",
+    "short": "A model can count two pens correctly and still assign part of one to the other. That error changes the shape a robot would use to plan a grasp.",
     "kind": "pens",
     "status": "Perception prototype",
     "feature": 4,
     "story": [
       [
-        "The problem",
-        "A bounding box can cover more than one pen when the objects overlap. To get a useful target for a gripper, the system needs to distinguish each visible object from the ones around it."
+        "Two errors that need different corrections",
+        "A detection box locates a pen, but may include a second one crossing it. A segmentation mask identifies the pixels belonging to one pen. A missing box means an object was missed. A mask that spills onto a neighbouring pen means the boundary was misplaced."
       ],
       [
-        "What I worked on",
-        "I built review tools for correcting boxes and masks and used them to prepare and inspect training data. The workflow separates object detection from outline review, so a missed object and a poor outline can be corrected independently. I compared model outputs and looked at examples where objects touch or are partly hidden."
-      ],
-      [
-        "What is demonstrated",
-        "Reviewing outlines exposed a difference that a count alone could hide: a model can find both pens yet assign part of one pen to the other. My evaluation focused on the visible outlines before grasp planning."
+        "Reviewing the training images",
+        "I built tools to edit boxes and masks independently. When comparing model outputs, I focused on crossings and partial occlusions, where a correct object count could hide a bad outline. This stage of the project evaluated perception before any robot motion."
       ]
     ],
     "skills": "Instance segmentation · Data annotation",
@@ -127,21 +115,17 @@
     "id": "wafer-retraction",
     "category": "Industrial automation",
     "context": "ASE · Equipment engineering",
-    "title": "Preventing silicon wafers from breaking during cleaning",
-    "short": "I added a camera to check that a fragile silicon wafer had moved clear when the cleaning machine’s sensors could miss a fault.",
+    "title": "Preventing wafer breakage in a cleaning machine",
+    "short": "On older equipment, a sensor could miss a silicon wafer that had not fully withdrawn. A camera check helped catch these faults and reduced breakage.",
     "status": "ASE engineering award · 2023",
     "story": [
       [
-        "The challenge",
-        "A wafer is a thin disc on which chips are made. Sending a command to move it back is different from confirming that it has cleared the handling area."
+        "Why the wafer’s position mattered",
+        "The machine removes flux residue from thin silicon discs called wafers. If a wafer remains in the handling area after the machine commands it to retract, the next movement can damage it."
       ],
       [
-        "What I worked on",
-        "I developed a second check using a camera on older flux-cleaning equipment. It helped engineers spot retraction problems and contributed to fewer broken wafers."
-      ],
-      [
-        "Recognition",
-        "ASE’s Bumping Department recognised the wafer-retraction work with its Q4 2023 Outstanding Engineer Award."
+        "An independent check on the movement",
+        "I developed the vision check to verify that the wafer had physically cleared the area, supplementing the existing sensors. ASE’s Bumping Department recognised this work with its Q4 2023 Outstanding Engineer Award."
       ]
     ],
     "skills": "Machine vision · Wafer handling",
@@ -156,16 +140,16 @@
     "category": "Industrial automation",
     "context": "ASE · Industrial inspection",
     "title": "Matching wafer IDs to production records",
-    "short": "I used optical character recognition to compare each wafer’s marking with the ID in the production system.",
-    "status": "Industrial project",
+    "short": "Reading the marking on a silicon wafer is only half the check. The ID also has to match the production record for the job on the machine.",
+    "status": "Production traceability",
     "story": [
       [
-        "The challenge",
-        "A camera can read every character correctly and still be looking at the wrong wafer. The inspection has to answer two questions: what does the marking say, and is that the identifier the system expects?"
+        "Matching the physical wafer to the job",
+        "On machines that pick and place individual chips, I used optical character recognition (OCR) to read the wafer markings and compare them with the identifier expected by the production system."
       ],
       [
-        "Reducing manual input",
-        "I integrated the identity check into work on die pick-and-place machines and automated updates to the machine settings, known as recipes. This reduced the amount of information engineers had to enter by hand."
+        "Reducing manual setup",
+        "The machine also needs a set of operating parameters, called a recipe. I automated recipe updates so engineers had fewer settings to enter by hand."
       ]
     ],
     "skills": "OCR · Machine vision",
@@ -179,17 +163,17 @@
     "id": "vision-teaching",
     "category": "Industrial automation",
     "context": "ASE · Die pick-and-place",
-    "title": "Teaching a machine where to find a chip",
-    "short": "Helping engineers set up the camera checks a machine uses to locate and move individual chips.",
-    "status": "Industrial project",
+    "title": "Automating vision setup for chip placement",
+    "short": "Before a machine can pick up a chip, an engineer has to show its camera what to look for and check that it can find the chip again.",
+    "status": "Machine setup",
     "story": [
       [
-        "The challenge",
-        "Before a machine can pick up a die, or individual chip, its vision system needs a reference for what to look for. Engineers teach that reference and then check that the machine recognises it."
+        "How a chip becomes a reference",
+        "After a wafer is cut into individual chips, called dies, the machine uses its built-in vision system to locate them. During setup, engineers define a reference for that system. This step is known as teaching."
       ],
       [
         "What I automated",
-        "I automated parts of the teaching and verification sequence around the machine’s built-in vision checks. That reduced the number of routine steps engineers had to run by hand."
+        "I automated repetitive steps in the teaching sequence and the checks that followed it. The machine still performed the recognition. Engineers had fewer manual steps to repeat when setting up a job."
       ]
     ],
     "skills": "Machine vision · Workflow automation",
@@ -203,17 +187,17 @@
     "id": "engineering-reporting",
     "category": "Industrial automation",
     "context": "ASE · Engineering productivity",
-    "title": "Automating daily engineering reports",
-    "short": "I automated daily reports in Python so engineers could review exceptions instead of gathering files.",
-    "status": "Industrial project",
+    "title": "Flagging missing data in daily inspection reports",
+    "short": "An empty report could mean that an inspection found no faults or that its file never arrived. Engineers needed to know which.",
+    "status": "Scheduled Python reports",
     "story": [
       [
-        "The challenge",
-        "A missing file and a clean inspection can both leave an empty space in a report. A useful report needs to distinguish the two so an engineer knows where to investigate."
+        "From source files to a daily report",
+        "I wrote a scheduled Python workflow to collect files, read their contents and prepare an editable report. It flagged missing inputs separately from exceptions found in the available data."
       ],
       [
-        "What I built",
-        "I automated recurring data collection, parsing and report preparation. The reports made missing evidence and exceptions visible, so the engineer’s time went into checking the results instead of gathering and reformatting files."
+        "Two different follow-ups",
+        "For a missing file, the team could check the source. For an abnormal result, it could investigate the equipment. Engineers could focus their review on those cases instead of assembling the report by hand."
       ]
     ],
     "skills": "Data processing · Reporting",
@@ -227,17 +211,17 @@
     "id": "setup-verification",
     "category": "Industrial automation",
     "context": "ASE · Workflow software",
-    "title": "Checking equipment setup before sign-off",
-    "short": "A guided setup tool showed engineers what was missing before they completed the record.",
-    "status": "Industrial project",
+    "title": "Checking machine settings before sign-off",
+    "short": "Engineers needed to know which checks were still outstanding while they were setting up a machine, before sending the record for review.",
+    "status": "Equipment setup",
     "story": [
       [
-        "The challenge",
-        "A completed form can hide an incomplete setup. Engineers need to see which prerequisites are satisfied while they are still working through the checks."
+        "Keeping instructions beside the checks",
+        "I brought setup information and verification steps into one interface. Engineers could look up the relevant information as they worked and see which prerequisites were still missing."
       ],
       [
-        "What I built",
-        "I developed an interface that combined setup information and checks into a guided workflow. It surfaced missing prerequisites and produced an editable setup record for engineers."
+        "A record for the reviewer",
+        "The tool exported an editable record of the setup. Engineers could correct or complete it before sign-off, without copying the results into a separate form."
       ]
     ],
     "skills": "Workflow automation · Verification",
@@ -252,16 +236,16 @@
     "category": "Industrial automation",
     "context": "ASE · Workflow software",
     "title": "Connecting repair notes to machine alarms",
-    "short": "Engineers could review the alarms leading up to a repair while writing their notes.",
-    "status": "Industrial project",
+    "short": "A repair note records what changed. The alarm sequence helps the next engineer understand why that repair was attempted.",
+    "status": "Maintenance records",
     "story": [
       [
-        "The challenge",
-        "A note tells the next engineer what was fixed. The sequence of alarms leading up to the repair can also explain why that particular part was checked."
+        "Reconstructing the fault",
+        "I helped develop a tool that displayed recent alarms for the machine alongside the repair form. Engineers could review the order of events while the work was still fresh in their minds."
       ],
       [
-        "What I built",
-        "I worked on a tool that displays recent relevant machine events and helps engineers assemble a consistent repair record. The tool gathers context; diagnosis remains the engineer’s responsibility."
+        "Keeping observations separate from diagnosis",
+        "The equipment supplied the event history. Editable remarks let engineers add what they found and how they responded, without treating an alarm code as proof of the cause."
       ]
     ],
     "skills": "Event history · Troubleshooting",
@@ -275,17 +259,17 @@
     "id": "tool-requests",
     "category": "Industrial automation",
     "context": "ASE · Internal software",
-    "title": "Tracking orders for engineering tools",
-    "short": "A shared history showed colleagues where a tool request stood without another round of messages.",
-    "status": "Industrial project",
+    "title": "Tracking tooling requests from the production team",
+    "short": "When order updates were scattered across messages, the person waiting for a tool had to ask colleagues for the latest status.",
+    "status": "Internal application",
     "story": [
       [
-        "The challenge",
-        "When a request and its updates live in separate messages, the person waiting for a tool has to reconstruct the latest status. A shared record makes that history available to everyone involved."
+        "One record per request",
+        "I developed an internal application that kept the original request and its status changes together. Colleagues could check the current stage or trace how the order got there."
       ],
       [
-        "What I built",
-        "I built an internal workflow for engineering tool requests, status changes and notifications. The useful change was that colleagues could see where an order stood and what had happened to it."
+        "Updates without chasing a reply",
+        "Automated notifications told colleagues when a request changed. The shared record remained available for anyone who needed the full sequence later."
       ]
     ],
     "skills": "Workflow automation · Notifications",
@@ -299,17 +283,17 @@
     "id": "equipment-data-history",
     "category": "Industrial automation",
     "context": "ASE · Data preparation",
-    "title": "Reconstructing a machine’s history",
-    "short": "Organising logs and inspection records so engineers could trace recurring faults.",
-    "status": "Industrial project",
+    "title": "Tracing recurring faults in equipment records",
+    "short": "When an alarm returned, the maintenance team needed to compare earlier occurrences with inspection findings on the same machine.",
+    "status": "Historical analysis",
     "story": [
       [
-        "The challenge",
-        "A single alarm describes one moment. To investigate a recurring fault, an engineer needs to see whether similar events appeared earlier and how they relate to inspection records."
+        "Making records comparable",
+        "I extracted and cleaned historical equipment logs and inspection records, organising them by machine so engineers could examine how faults recurred over time."
       ],
       [
-        "What I contributed",
-        "I extracted historical records and organised them for trend analysis. That gave engineers a common set of observations for investigating failures and preparing data for predictive analysis."
+        "What the history could establish",
+        "These records supported trend analysis and preparation for a planned maintenance management system. Predicting the next failure would require a separate model and validation."
       ]
     ],
     "skills": "Data preparation · Equipment logs",
@@ -323,17 +307,17 @@
     "id": "erasmus-mobile-robot",
     "category": "Robotics & vision",
     "context": "Erasmus+ · International team",
-    "title": "Guiding a mobile robot with sensor feedback",
-    "short": "Our international team connected a mobile robot’s sensor readings to its route and motor commands.",
-    "status": "Team project",
+    "title": "Turning sensor readings into mobile robot movements",
+    "short": "In an Erasmus+ team, we assembled a mobile robot and programmed it to follow a planned route using feedback from its sensors.",
+    "status": "International team · 2026",
     "story": [
       [
-        "The challenge",
-        "A route on paper assumes the robot knows where it is. On the floor, each movement has to depend on what the sensors can observe. We used the mobile platform to explore that connection."
+        "From assembly to control",
+        "I helped connect the sensors and actuators and program the controller in MicroPython. That put both ends of the control problem in the same exercise: reading what the robot could sense and translating a decision into motor commands."
       ],
       [
-        "What I contributed",
-        "In an international team I helped assemble and program a mobile robot for task execution and path-planning exercises. We had to connect the route decisions to the data the robot could actually obtain from its sensors."
+        "What the route left open",
+        "A path specifies where to go next. Our navigation exercises focused on the information the robot needed to decide when to make that move on the floor."
       ]
     ],
     "skills": "MicroPython · Sensors · Path planning",
@@ -347,21 +331,21 @@
     "id": "colonyafis",
     "category": "Robotics & vision",
     "context": "ROBAFIS · Student competition team",
-    "title": "Connecting a competition robot to its operator",
-    "short": "For ROBAFIS, I worked on the interfaces between the sensors, the MegaPi controller and the operator console.",
+    "title": "Supervising an autonomous competition robot",
+    "short": "A stop command tells the operator what was requested. It takes a message back from the robot to know whether it stopped. That distinction shaped my proposal for the ROBAFIS console.",
     "status": "Team project · Simulation and integration",
     "story": [
       [
-        "The mission",
-        "ColonyAFIS must collect resources and deliver them to construction zones in a shared arena. The robot navigates autonomously while an operator supervises the mission."
+        "The ColonyAFIS mission",
+        "Our robot must collect resources and deliver them to construction zones in a shared arena. I drew the arena layout so the team could refer to the same locations when planning the mission."
       ],
       [
-        "My contribution",
-        "Alongside the arena drawing, I worked on a proposed MegaPi port map and Bluetooth message format. The hardware and software teams needed a shared definition of which sensor went where, what command to send and which state to expect back."
+        "Agreeing on the wiring and messages",
+        "I proposed a port assignment for the MegaPi controller and a Bluetooth message format for the console. The first identifies where each sensor connects. The second defines which commands the console sends and which states the robot reports."
       ],
       [
-        "A test case",
-        "If the operator requests a stop, what should the console display? Which command lets the robot resume? The team’s Webots environment lets us rehearse this sequence before checking the physical link."
+        "Rehearsing a stop and restart",
+        "The team’s Webots simulation provides a way to rehearse the stop, status update and resume sequence. Checking the Bluetooth link on the physical robot is a separate integration test."
       ]
     ],
     "skills": "Webots · MegaPi · Interfaces",
@@ -375,34 +359,38 @@
     "id": "scara-characterization",
     "category": "Robotics & vision",
     "context": "Master ARMAC · Team laboratory",
-    "title": "How air pressure moves a SCARA arm",
-    "short": "We measured whether a robot joint returned to the same angle as air pressure rose and fell.",
+    "title": "How pressure history affects a pneumatic robot joint",
+    "short": "Raising and lowering the air pressure in a SCARA robot produced different joint angles at the same pressure. We measured that difference with a camera.",
     "status": "Team experiment",
     "story": [
       [
-        "The challenge",
+        "Testing repeatability",
         "Compressed air drives the joint. If pressure alone determines its angle, reaching the same pressure from either direction should give the same pose."
       ],
       [
-        "What we tested",
+        "Two pressure curves",
         "We used camera-based pose measurement to study joint rotation and displacement at varying pressure. Rising and falling pressure followed different curves, so a single nominal angle per pressure would hide part of the behavior."
       ],
       [
-        "My contribution",
+        "Calibrating the scale",
         "I calibrated the camera, collected joint measurements and documented the experiment. The calibration board used 10 mm squares. A wrong square size would have scaled the estimated displacement incorrectly."
       ],
       [
-        "Choosing the measurement",
+        "Why we also used a ruler",
         "The camera measured rotation more consistently than changes in depth. We used the camera for angle and separate ruler readings to approximate axial travel."
       ]
     ],
-    "skills": "Pneumatics · Motion tracking"
+    "skills": "Pneumatics · Motion tracking",
+    "related": [
+      "piezo-unimorph",
+      "shape-memory-wire"
+    ]
   },
   {
     "id": "emio-soft-robot",
     "category": "Robotics & vision",
     "context": "Master ARMAC · Team laboratory",
-    "title": "Which model captures a bending robot leg?",
+    "title": "Comparing three models of a flexible robot leg",
     "short": "A model can predict the tip of a flexible leg correctly and still miss its shape in the middle.",
     "status": "Team experiment",
     "story": [
@@ -411,55 +399,55 @@
         "A flexible robot bends along its length. We tracked markers at several points on a physical Emio leg so we could compare the full curve, rather than just its endpoint."
       ],
       [
-        "What we compared",
+        "Mesurer la courbure de la patte",
         "We compared beam, Cosserat-rod and solid finite-element models against measurements on flexible legs. Changing a model parameter could improve near-tip agreement while worsening the middle of the leg. We saw this when we increased the beam model’s stiffness for the blue leg across three matched angles."
       ],
       [
-        "My contribution",
+        "L’effet d’une rigidité plus élevée",
         "I contributed to interpreting and documenting the comparisons. The results describe the recorded poses and configurations, not a universal ranking of the models."
       ]
     ],
-    "skills": "Soft robotics · Finite elements"
+    "skills": "Soft robotics · Finite elements",
+    "related": [
+      "soft-manipulator",
+      "topology-optimization"
+    ]
   },
   {
     "id": "soft-manipulator",
     "category": "Robotics & vision",
     "context": "Master ARMAC · Individual report",
     "title": "Planning a path for a flexible robot arm",
-    "short": "Mapping the space a flexible arm can reach before choosing a path for its tip.",
+    "short": "A flexible arm can reach two points without being able to follow a straight line between them. I used simulation to check the intermediate positions.",
     "status": "Course modelling project",
     "story": [
       [
-        "The challenge",
-        "Two reachable endpoints do not guarantee that a straight line between them stays within reach. I used the arm’s model to study the space between those points."
-      ],
-      [
-        "What I worked on",
+        "From arm shape to tip position",
         "I modelled how the shape of the arm determines its tip position, mapped the reachable positions and used that workspace to generate trajectories in simulation."
       ]
     ],
-    "skills": "Kinematics · Trajectory planning"
+    "skills": "Kinematics · Trajectory planning",
+    "related": [
+      "emio-soft-robot",
+      "erasmus-mobile-robot"
+    ]
   },
   {
     "id": "wrist-camera-mount",
     "category": "Mechatronics & experiments",
     "context": "Robotic tooling · CAD and print preparation",
-    "title": "Repairing a robot wrist-camera mount",
-    "short": "A screw hole looked clear in CAD but was blocked in the printable part. I fixed it without moving the camera.",
+    "title": "Fixing a blocked screw hole in a robot camera mount",
+    "short": "The wrist camera’s position relative to the gripper was part of the robot’s calibration. Repairing the mounting hole meant preserving that alignment.",
     "kind": "mount",
     "status": "CAD and exported-mesh checks",
     "story": [
       [
-        "The mistake",
-        "An earlier CAD revision joined two bodies after the screw hole had been modelled. The final union filled part of the passage, so the exported print would not accept the screw."
+        "Why the hole disappeared",
+        "The hole was present in one CAD body. A later operation joined it to a second body that filled part of the hole. The obstruction was still there in the mesh sent for printing."
       ],
       [
-        "What I changed",
-        "I moved the cut after the final union and rechecked the exported mesh, rather than only the editable model. The correction preserved the camera datum and cleared the passage in the mesh checks."
-      ],
-      [
-        "Where verification ends",
-        "The final revision passed geometry checks. Fitting the real screw, routing the cable and confirming clearance on the installed mount are separate bench checks."
+        "Checking the file the printer uses",
+        "I moved the cut after the final join and checked the full screw passage in the exported mesh. The camera reference position stayed unchanged. Fitting the screw and routing the cable still require a physical assembly check."
       ]
     ],
     "skills": "CAD · 3D printing · Niryo Ned2",
@@ -473,62 +461,74 @@
     "id": "printed-gears",
     "category": "Mechatronics & experiments",
     "context": "Master ARMAC · Mechatronics",
-    "title": "Designing a printable gear train",
-    "short": "I designed and printed two reductions: a 2:1 gear pair and a 9:1 compound train.",
+    "title": "Designing two 3D-printed gear reductions",
+    "short": "One gear pair halves the rotation speed. Adding an intermediate shaft makes a 9:1 reduction possible with two identical 3:1 stages.",
     "status": "Course prototypes",
     "story": [
       [
-        "One pair of gears",
+        "A single 2:1 stage",
         "A 16-tooth pinion drives a 32-tooth wheel. Two turns of the pinion produce one turn in the opposite direction."
       ],
       [
-        "Two stages, three shafts",
+        "Two stages on three shafts",
         "Each stage pairs 18 teeth with 54. The first large wheel shares a shaft with the second small pinion, so the reductions multiply. Nine turns in give one turn out."
       ],
       [
-        "From model to part",
+        "Checking rotation before printing",
         "I checked the ratios by animating the assemblies in Fusion 360, then prepared them for printing on a Raise3D Pro2. Layer height and orientation affect how closely the printed teeth follow the designed profile."
       ]
     ],
-    "skills": "Fusion 360 · 3D printing"
+    "skills": "Fusion 360 · 3D printing",
+    "related": [
+      "wrist-camera-mount",
+      "topology-optimization"
+    ]
   },
   {
     "id": "topology-optimization",
     "category": "Mechatronics & experiments",
     "context": "Master ARMAC · MATLAB study",
-    "title": "Finding load paths in a cantilever",
-    "short": "Given a limited amount of material, which parts of a beam should stay?",
+    "title": "Where a cantilever beam needs material",
+    "short": "I compared computer-generated beam shapes to see how a limited amount of material could carry a load back to a fixed support.",
     "status": "Numerical study",
     "story": [
       [
-        "The challenge",
+        "Weight versus stiffness",
         "A cantilever is fixed at one end and free at the other. Removing material saves weight, but where it is removed changes how much the beam bends under load."
       ],
       [
-        "What I studied",
+        "Changing the design constraints in MATLAB",
         "I compared material distributions in a MATLAB finite-element optimization study. I examined where the design carried load and how changing constraints changed the suggested geometry. The results are numerical, not physical load tests."
       ]
     ],
-    "skills": "MATLAB · Finite elements"
+    "skills": "MATLAB · Finite elements",
+    "related": [
+      "emio-soft-robot",
+      "printed-gears"
+    ]
   },
   {
     "id": "shape-memory-wire",
     "category": "Mechatronics & experiments",
     "context": "Master ARMAC · Bench characterization",
-    "title": "How fast can a shape-memory wire move?",
+    "title": "Measuring the stroke of a shape-memory wire",
     "short": "I compared wire movement, temperature and resistance as the heating cycles became faster.",
     "status": "Bench experiment",
     "story": [
       [
-        "The challenge",
+        "Why cooling limits movement",
         "A shape-memory wire contracts when heated and needs time to cool between cycles. Under a load, the useful movement is the distance it can travel repeatedly at the chosen cycle speed."
       ],
       [
-        "What I analyzed",
+        "Comparing cycles under load",
         "I analyzed the response of a loaded shape-memory alloy wire during electrical heating. I compared the measured displacement with electrical and thermal readings and examined how the observed stroke changed across the measured frequency sweep."
       ]
     ],
-    "skills": "Actuators · Thermal response"
+    "skills": "Actuators · Thermal response",
+    "related": [
+      "piezo-unimorph",
+      "scara-characterization"
+    ]
   },
   {
     "id": "piezo-unimorph",
@@ -539,15 +539,19 @@
     "status": "Bench experiment",
     "story": [
       [
-        "The challenge",
+        "How voltage bends the beam",
         "A piezoelectric layer changes length under voltage. Bonding it to a passive layer turns that change into bending. Tracking the free end reveals how the beam responds when the voltage reverses."
       ],
       [
-        "What I analyzed",
+        "Reversing voltage partway through a cycle",
         "I worked on measurements and interpretation for a piezoelectric unimorph. I drew out the difference between the overall displacement response and the smaller loops that appear when the excitation changes direction before a full sweep."
       ]
     ],
-    "skills": "Actuators · Hysteresis"
+    "skills": "Actuators · Hysteresis",
+    "related": [
+      "shape-memory-wire",
+      "scara-characterization"
+    ]
   },
   {
     "id": "travel-history",
@@ -559,19 +563,23 @@
     "status": "Beta implementation",
     "story": [
       [
-        "The challenge",
+        "What two photos can establish",
         "A photo in one city on Monday and another elsewhere on Thursday leave a gap. The app needs to show what is known without inventing a departure date."
       ],
       [
-        "What I built",
+        "Building the timeline on the phone",
         "Travel History reads available Photos metadata and groups observations into places and trips. Location resolution is designed to work offline, and derived data is stored locally. The app does not need the photo pixels to reconstruct the timeline."
       ],
       [
-        "What I designed for",
+        "Showing uncertain dates",
         "The timeline distinguishes dates supported by photos from inferred travel intervals. A person reviewing the trip can tell where the evidence ends."
       ]
     ],
-    "skills": "SwiftUI · PhotoKit"
+    "skills": "SwiftUI · PhotoKit",
+    "related": [
+      "smart-intake",
+      "equipment-data-history"
+    ]
   },
   {
     "id": "smart-intake",
@@ -583,18 +591,22 @@
     "status": "Prototype implementation",
     "story": [
       [
-        "The challenge",
+        "Why portion size is hard to infer",
         "A photo may show what is on a plate but leave the portion size ambiguous. I designed the review step around information the person eating the meal knows better than the model."
       ],
       [
-        "What I built",
-        "I built an iOS prototype that accepts a meal description or photo and presents estimated calories and macronutrients for review. The default design runs the estimate on-device. Users can edit the result before saving it."
+        "Estimating a meal on the phone",
+        "I built a SwiftUI prototype that estimates calories, protein, carbohydrates and fat from a photo or a meal description. By default the model runs on the phone."
       ],
       [
-        "Why this design",
+        "Correcting an estimate before saving",
         "Review sits between estimation and saving. Someone who knows the portion was smaller can change the estimate directly instead of rewriting the description or taking another photo."
       ]
     ],
-    "skills": "SwiftUI · On-device inference"
+    "skills": "SwiftUI · On-device inference",
+    "related": [
+      "travel-history",
+      "setup-verification"
+    ]
   }
 ]

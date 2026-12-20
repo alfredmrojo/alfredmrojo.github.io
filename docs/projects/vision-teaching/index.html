@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Teaching a machine where to find a chip | Alfred Rojo</title><meta name="description" content="Helping engineers set up the camera checks a machine uses to locate and move individual chips.">
-<meta property="og:title" content="Teaching a machine where to find a chip | Alfred Rojo"><meta property="og:description" content="Helping engineers set up the camera checks a machine uses to locate and move individual chips.">
+<title>Automating vision setup for chip placement | Alfred Rojo</title><meta name="description" content="Before a machine can pick up a chip, an engineer has to show its camera what to look for and check that it can find the chip again.">
+<meta property="og:title" content="Automating vision setup for chip placement | Alfred Rojo"><meta property="og:description" content="Before a machine can pick up a chip, an engineer has to show its camera what to look for and check that it can find the chip again.">
 <meta property="og:image" content="https://alfredmrojo.github.io/assets/ned2.webp">
 <link rel="canonical" href="https://alfredmrojo.github.io/projects/vision-teaching/"><link rel="alternate" hreflang="en" href="https://alfredmrojo.github.io/projects/vision-teaching/"><link rel="alternate" hreflang="fr" href="https://alfredmrojo.github.io/fr/projects/vision-teaching/">
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
@@ -12,10 +12,10 @@
 <nav aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../projects/" aria-current="page">Projects</a><a href="../../experience/">Experience</a><a href="../../contact/">CV &amp; contact</a></nav>
 <a class="language" hreflang="fr" lang="fr" href="../../fr/projects/vision-teaching/">Français</a></header>
 <main id="main" class="wrap"><article class="case"><header class="intro"><a class="back" href="../">← All projects</a>
-<p class="eyebrow">ASE · Die pick-and-place</p><h1>Teaching a machine where to find a chip</h1><p class="lede">Helping engineers set up the camera checks a machine uses to locate and move individual chips.</p>
-<span class="status">Industrial project</span><span class="skills">Machine vision · Workflow automation</span></header>
-<div class="study"><figure class="art"><img src="../../assets/vision-teaching.svg" alt="Helping engineers set up the camera checks a machine uses to locate and move individual chips." width="640" height="360"><figcaption>Concept sketch</figcaption></figure><div class="narrative"><section><h2>The challenge</h2><p>Before a machine can pick up a die, or individual chip, its vision system needs a reference for what to look for. Engineers teach that reference and then check that the machine recognises it.</p></section><section><h2>What I automated</h2><p>I automated parts of the teaching and verification sequence around the machine’s built-in vision checks. That reduced the number of routine steps engineers had to run by hand.</p></section></div></div>
-<section class="section"><h2 class="eyebrow">Related work</h2><ul class="related"><li><a href="../wafer-marking-ocr/">Matching wafer IDs to production records</a></li><li><a href="../setup-verification/">Checking equipment setup before sign-off</a></li></ul></section></article></main>
+<p class="eyebrow">ASE · Die pick-and-place</p><h1>Automating vision setup for chip placement</h1><p class="lede">Before a machine can pick up a chip, an engineer has to show its camera what to look for and check that it can find the chip again.</p>
+<span class="status">Machine setup</span><span class="skills">Machine vision · Workflow automation</span></header>
+<div class="study"><figure class="art"><img src="../../assets/vision-teaching.svg" alt="" width="640" height="360"><figcaption>The machine compares the chip with the reference set during setup.</figcaption></figure><div class="narrative"><section><h2>How a chip becomes a reference</h2><p>After a wafer is cut into individual chips, called dies, the machine uses its built-in vision system to locate them. During setup, engineers define a reference for that system. This step is known as teaching.</p></section><section><h2>What I automated</h2><p>I automated repetitive steps in the teaching sequence and the checks that followed it. The machine still performed the recognition. Engineers had fewer manual steps to repeat when setting up a job.</p></section></div></div>
+<section class="section"><h2 class="eyebrow">Related work</h2><ul class="related"><li><a href="../wafer-marking-ocr/">Matching wafer IDs to production records</a></li><li><a href="../setup-verification/">Checking machine settings before sign-off</a></li></ul></section></article></main>
 <footer class="wrap footer"><div><strong>Alfred Rojo</strong><br>Besançon, France</div>
 <div><a href="../../contact/">CV & contact</a><a href="https://www.linkedin.com/in/alfredmrojo/">LinkedIn</a><a href="https://github.com/alfredmrojo">GitHub</a></div></footer>
 </body></html>
