@@ -3,7 +3,7 @@
     "id": "machine-vision-safeguard",
     "category": "Industrial automation",
     "context": "ASE · Semiconductor equipment",
-    "title": "Detecting risks around semiconductor equipment",
+    "title": "Detecting when someone reaches inside a machine",
     "short": "I built a camera-based check for equipment faults and people reaching inside older machines. ASE recognised the work with its 2024 safety award.",
     "kind": "safeguard",
     "status": "Industrial project",
@@ -14,15 +14,20 @@
         "Older equipment had detection sensors that did not always provide a dependable signal. A camera offered an independent view of the area of interest."
       ],
       [
-        "What I contributed",
-        "I developed vision software that could detect equipment anomalies and recognize when someone entered or reached into the machine. A person did not have to step inside for the situation to matter. A single arm crossing into the machine was also a condition the software needed to recognise."
+        "What the camera had to see",
+        "I developed software to recognise equipment anomalies and detect people entering the machine. Looking for a whole person would miss an important case: someone standing outside and reaching in with one arm. I included that case in the detection logic."
       ],
       [
-        "What was recognized",
-        "ASE recognised this work with the 2024 Outstanding Equipment Engineer in Safety award. The camera supplemented the existing sensors."
+        "Recognition",
+        "This work earned me the Outstanding Equipment Engineer in Safety award at ASE’s 2024 Machine Technology and Safety Competition."
       ]
     ],
-    "skills": "Machine vision · Equipment safety"
+    "skills": "Machine vision · Equipment safety",
+    "related": [
+      "wafer-retraction",
+      "vision-teaching"
+    ],
+    "keywords": "people detection personnel bras intrusion sécurité sécurité industrielle"
   },
   {
     "id": "monocular-robot-depth",
@@ -35,23 +40,28 @@
     "feature": 2,
     "story": [
       [
-        "From recycling to robot picking",
-        "We were studying how a robot could sort returned medical devices. Whiteboard markers gave us repeatable, pen-shaped targets. Could one colour image tell the gripper how far to descend?"
+        "Why start with markers?",
+        "We wanted to explore how a robot could sort used injection pens for recycling. Whiteboard markers gave us a repeatable way to test the same problems: long, narrow objects that roll, cross and hide each other."
       ],
       [
-        "My contribution",
-        "I worked on camera-to-robot calibration, depth evaluation and the link between perception and motion. We compared the median depth inside each marker’s outline from two sources: a MoGe-2 estimate from the colour image and a RealSense measurement from the same view."
+        "From pixels to a grasp",
+        "I trained a YOLO model to trace each marker, calibrated the wrist camera relative to the arm and worked on the motion commands. The marker’s centre tells the robot where to move. Its long axis tells the wrist how to turn the jaws."
       ],
       [
-        "Testing at the moment of a pick",
-        "We fitted a correction using earlier recordings, combining image features with known camera and robot geometry. We then kept it fixed for three later sessions. We checked the 223 moments when the robot needed a distance to its chosen marker. Compared with RealSense, the average absolute error fell from 9.82 cm before correction to 1.10 cm afterwards."
+        "How reliable was a single image?",
+        "I wrote Python tools to pair each colour image with the robot pose and a RealSense depth measurement. We corrected MoGe-2’s single-image estimates using the marker’s apparent size, location and the robot’s geometry. We fitted the correction on earlier recordings and kept it fixed for three test sessions."
       ],
       [
-        "What guided the arm",
-        "The physical trials used RealSense depth. The robot completed 100 pick-and-place cycles out of 178 trials started. Before relying on colour images alone, I’d test whether the nearest surface leaves enough clearance for the jaws."
+        "What guided the robot",
+        "The arm used RealSense depth for the physical trials. It completed 100 pick-and-place cycles in 178 attempts. With a tilted marker, the closest point can be much nearer than its centre. Before using colour images alone, I’d check the clearance at that closest point."
       ]
     ],
-    "skills": "Calibration · MoGe-2 · RealSense · Niryo Ned2"
+    "skills": "YOLO · Hand-eye calibration · MoGe-2 · RealSense · Niryo Ned2",
+    "related": [
+      "overlapping-object-detection",
+      "wrist-camera-mount"
+    ],
+    "keywords": "Niryo Jetson Python MoGe-2 MoGe2 robotic picking YOLOv8 robot depth perception vision bin picking dévracage stage internship master PyTorch CUDA NumPy pandas SQLite"
   },
   {
     "id": "equipment-monitoring",
@@ -68,15 +78,20 @@
         "Engineers had to follow machines with different interfaces and generations of software. Knowing what had happened on a machine often meant checking several sources."
       ],
       [
-        "What I built",
-        "I helped bring machine readings and alarm histories into one service. Scheduled checks and event-triggered notifications flagged values outside their operating range and equipment alarms. Engineers could start with the event and work back through the machine’s recent history."
+        "One view for the team",
+        "I built a service that collected readings and alarm histories from different generations of equipment. A scheduled check could flag an out-of-range reading. An alarm could also trigger a notification as soon as the machine reported it."
       ],
       [
-        "What it changed",
-        "Engineers could start with the same event history and see which machine needed attention before opening its individual interface."
+        "What changed for engineers",
+        "Instead of opening every machine’s interface, the engineer could identify which one needed attention and inspect its recent events before going to the line."
       ]
     ],
-    "skills": "Data integration · Alerts"
+    "skills": "Data integration · Alerts",
+    "related": [
+      "repair-context",
+      "equipment-data-history"
+    ],
+    "keywords": "monitoring notifications alarmes equipment maintenance"
   },
   {
     "id": "overlapping-object-detection",
@@ -101,7 +116,12 @@
         "Reviewing outlines exposed a difference that a count alone could hide: a model can find both pens yet assign part of one pen to the other. My evaluation focused on the visible outlines before grasp planning."
       ]
     ],
-    "skills": "Instance segmentation · Data annotation"
+    "skills": "Instance segmentation · Data annotation",
+    "related": [
+      "monocular-robot-depth",
+      "wrist-camera-mount"
+    ],
+    "keywords": "insulin insuline annotation masks segmentation"
   },
   {
     "id": "wafer-retraction",
@@ -124,14 +144,19 @@
         "ASE’s Bumping Department recognised the wafer-retraction work with its Q4 2023 Outstanding Engineer Award."
       ]
     ],
-    "skills": "Machine vision · Wafer handling"
+    "skills": "Machine vision · Wafer handling",
+    "related": [
+      "machine-vision-safeguard",
+      "wafer-marking-ocr"
+    ],
+    "keywords": "silicon silicium capteur retraction nettoyage"
   },
   {
     "id": "wafer-marking-ocr",
     "category": "Industrial automation",
     "context": "ASE · Industrial inspection",
     "title": "Matching wafer IDs to production records",
-    "short": "Does the code on the wafer match the one in the production record?",
+    "short": "I used optical character recognition to compare each wafer’s marking with the ID in the production system.",
     "status": "Industrial project",
     "story": [
       [
@@ -139,11 +164,16 @@
         "A camera can read every character correctly and still be looking at the wrong wafer. The inspection has to answer two questions: what does the marking say, and is that the identifier the system expects?"
       ],
       [
-        "What I built",
-        "I used optical character recognition to compare the marking read by a camera with the identifier expected by the production system. The check was about agreement between the physical item and its record, not just extracting text from an image."
+        "Reducing manual input",
+        "I integrated the identity check into work on die pick-and-place machines and automated updates to the machine settings, known as recipes. This reduced the amount of information engineers had to enter by hand."
       ]
     ],
-    "skills": "OCR · Machine vision"
+    "skills": "OCR · Machine vision",
+    "related": [
+      "vision-teaching",
+      "wafer-retraction"
+    ],
+    "keywords": "optical character recognition recipe identification lecture marquage"
   },
   {
     "id": "vision-teaching",
@@ -162,14 +192,19 @@
         "I automated parts of the teaching and verification sequence around the machine’s built-in vision checks. That reduced the number of routine steps engineers had to run by hand."
       ]
     ],
-    "skills": "Machine vision · Workflow automation"
+    "skills": "Machine vision · Workflow automation",
+    "related": [
+      "wafer-marking-ocr",
+      "setup-verification"
+    ],
+    "keywords": "dies puces réglage vision"
   },
   {
     "id": "engineering-reporting",
     "category": "Industrial automation",
     "context": "ASE · Engineering productivity",
     "title": "Automating daily engineering reports",
-    "short": "A scheduled workflow collected machine files and flagged gaps for engineers to review.",
+    "short": "I automated daily reports in Python so engineers could review exceptions instead of gathering files.",
     "status": "Industrial project",
     "story": [
       [
@@ -181,7 +216,12 @@
         "I automated recurring data collection, parsing and report preparation. The reports made missing evidence and exceptions visible, so the engineer’s time went into checking the results instead of gathering and reformatting files."
       ]
     ],
-    "skills": "Data processing · Reporting"
+    "skills": "Data processing · Reporting",
+    "related": [
+      "equipment-monitoring",
+      "equipment-data-history"
+    ],
+    "keywords": "Python data collection Excel collecte données"
   },
   {
     "id": "setup-verification",
@@ -200,7 +240,12 @@
         "I developed an interface that combined setup information and checks into a guided workflow. It surfaced missing prerequisites and produced an editable setup record for engineers."
       ]
     ],
-    "skills": "Workflow automation · Verification"
+    "skills": "Workflow automation · Verification",
+    "related": [
+      "vision-teaching",
+      "repair-context"
+    ],
+    "keywords": "configurations vérification setup checklist"
   },
   {
     "id": "repair-context",
@@ -219,7 +264,12 @@
         "I worked on a tool that displays recent relevant machine events and helps engineers assemble a consistent repair record. The tool gathers context; diagnosis remains the engineer’s responsibility."
       ]
     ],
-    "skills": "Event history · Troubleshooting"
+    "skills": "Event history · Troubleshooting",
+    "related": [
+      "equipment-monitoring",
+      "setup-verification"
+    ],
+    "keywords": "maintenance repair logs journal pannes"
   },
   {
     "id": "tool-requests",
@@ -238,7 +288,12 @@
         "I built an internal workflow for engineering tool requests, status changes and notifications. The useful change was that colleagues could see where an order stood and what had happened to it."
       ]
     ],
-    "skills": "Workflow automation · Notifications"
+    "skills": "Workflow automation · Notifications",
+    "related": [
+      "setup-verification",
+      "engineering-reporting"
+    ],
+    "keywords": "outillage ordering"
   },
   {
     "id": "equipment-data-history",
@@ -257,13 +312,18 @@
         "I extracted historical records and organised them for trend analysis. That gave engineers a common set of observations for investigating failures and preparing data for predictive analysis."
       ]
     ],
-    "skills": "Data preparation · Equipment logs"
+    "skills": "Data preparation · Equipment logs",
+    "related": [
+      "equipment-monitoring",
+      "engineering-reporting"
+    ],
+    "keywords": "analysis données trends logs"
   },
   {
     "id": "erasmus-mobile-robot",
     "category": "Robotics & vision",
     "context": "Erasmus+ · International team",
-    "title": "From a planned route to wheel motion",
+    "title": "Guiding a mobile robot with sensor feedback",
     "short": "Our international team connected a mobile robot’s sensor readings to its route and motor commands.",
     "status": "Team project",
     "story": [
@@ -276,7 +336,12 @@
         "In an international team I helped assemble and program a mobile robot for task execution and path-planning exercises. We had to connect the route decisions to the data the robot could actually obtain from its sensors."
       ]
     ],
-    "skills": "MicroPython · Path planning"
+    "skills": "MicroPython · Sensors · Path planning",
+    "related": [
+      "colonyafis",
+      "monocular-robot-depth"
+    ],
+    "keywords": "embedded system sensors motor embarqué capteurs"
   },
   {
     "id": "colonyafis",
@@ -299,7 +364,12 @@
         "If the operator requests a stop, what should the console display? Which command lets the robot resume? The team’s Webots environment lets us rehearse this sequence before checking the physical link."
       ]
     ],
-    "skills": "Webots · MegaPi · Interfaces"
+    "skills": "Webots · MegaPi · Interfaces",
+    "related": [
+      "erasmus-mobile-robot",
+      "wrist-camera-mount"
+    ],
+    "keywords": "simulation Bluetooth superviseur"
   },
   {
     "id": "scara-characterization",
@@ -392,7 +462,12 @@
         "The final revision passed geometry checks. Fitting the real screw, routing the cable and confirming clearance on the installed mount are separate bench checks."
       ]
     ],
-    "skills": "CAD · 3D printing · Niryo Ned2"
+    "skills": "CAD · 3D printing · Niryo Ned2",
+    "related": [
+      "monocular-robot-depth",
+      "overlapping-object-detection"
+    ],
+    "keywords": "CAD CAO camera bracket mount 3D printing impression 3D"
   },
   {
     "id": "printed-gears",

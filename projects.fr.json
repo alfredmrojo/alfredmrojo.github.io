@@ -1,6 +1,6 @@
 {
   "machine-vision-safeguard": {
-    "title": "Détecter les situations à risque sur les machines",
+    "title": "Détecter le passage d’un bras dans une machine",
     "short": "Sur des équipements anciens, j’ai ajouté un contrôle par caméra pour repérer les anomalies et les intrusions dans la zone de travail.",
     "context": "ASE · Semi-conducteurs",
     "skills": "Vision industrielle · Sécurité",
@@ -24,30 +24,30 @@
     "title": "À quelle distance se trouve l’objet à saisir ?",
     "short": "À FEMTO-ST, nous avons comparé deux méthodes de mesure de la distance à un feutre : un réseau de neurones exploitant une image couleur et une caméra de profondeur au poignet du robot.",
     "context": "FEMTO-ST · Stage de recherche",
-    "skills": "Étalonnage · MoGe-2 · RealSense · Niryo Ned2",
+    "skills": "YOLO · Étalonnage main-œil · MoGe-2 · RealSense · Niryo Ned2",
     "status": "Recherche en binôme · Essais sur banc",
     "story": [
       [
-        "Du tri au geste du robot",
-        "Pour étudier le tri de dispositifs médicaux usagés, nous avons utilisé des feutres comme objets de géométrie comparable. Plus la pince s’approche, plus une erreur de distance risque de compromettre la prise. Pouvait-on estimer cette distance à partir d’une seule image couleur ?"
+        "Pourquoi des feutres ?",
+        "Nous cherchions à étudier le tri robotisé de stylos injecteurs usagés en vue de leur recyclage. Avec des feutres, nous pouvions reproduire les difficultés de la prise en vrac : des objets allongés qui roulent, se croisent et se masquent."
       ],
       [
-        "Ma contribution",
-        "J’ai travaillé sur l’étalonnage entre la caméra et le robot, l’évaluation des distances et le lien entre perception et mouvement. Nous avons comparé, sur les mêmes images, la profondeur médiane estimée par MoGe-2 dans le contour de chaque feutre et celle mesurée par RealSense."
+        "De l’image à la prise",
+        "J’ai entraîné un modèle YOLO pour délimiter chaque feutre, étalonné la caméra par rapport au bras et participé à la génération des commandes de mouvement. Le centre du feutre indique où déplacer la pince. Son axe longitudinal permet d’orienter les mors."
       ],
       [
-        "Une mesure au moment de la décision",
-        "Nous avons ajusté une correction sur des enregistrements antérieurs à partir des caractéristiques de l’image et de la géométrie du robot. Nous l’avons ensuite figée pour trois séances d’essais. Nous avons isolé les 223 instants où le robot avait besoin de connaître la distance au feutre choisi. Par rapport à la mesure RealSense, l’erreur absolue moyenne est passée de 9,82 cm avant correction à 1,10 cm après correction."
+        "Quelle précision avec une seule image ?",
+        "J’ai développé des outils en Python pour associer chaque image couleur à la pose du robot et à une mesure de profondeur RealSense. Nous avons corrigé les estimations de MoGe-2 à partir de la taille apparente du feutre, de sa position dans l’image et de la géométrie du robot. Nous avons ajusté cette correction sur des données antérieures, puis nous l’avons gardée fixe pendant trois séances d’essais."
       ],
       [
-        "Les essais physiques",
-        "La caméra RealSense guidait la descente. Sur 178 essais lancés, le robot a effectué 100 cycles complets de prise et de dépose. Pour tester un guidage par image couleur seule, il faudrait encore vérifier que la pince peut descendre sans heurter les objets voisins."
+        "Le guidage du robot",
+        "La RealSense a fourni la profondeur pour les essais physiques. Sur 178 tentatives, le robot a réalisé 100 cycles complets de prise et de dépose. Lorsqu’un feutre est incliné, son extrémité peut être bien plus proche que son centre. Avant de guider la descente avec une image couleur seule, je vérifierais la marge disponible à cet endroit."
       ]
     ]
   },
   "equipment-monitoring": {
     "title": "Centraliser les alarmes des machines",
-    "short": "J’ai contribué à réunir dans une même interface les événements d’équipements de générations différentes.",
+    "short": "J’ai centralisé les mesures et les alarmes de plusieurs générations de machines pour repérer plus vite les équipements à vérifier.",
     "context": "ASE · Logiciels industriels",
     "skills": "Intégration de données · Alertes",
     "status": "Projet industriel",
@@ -58,7 +58,7 @@
       ],
       [
         "Mon travail",
-        "J’ai participé à la collecte des données et à la centralisation des alarmes. Des notifications programmées ou déclenchées par un événement signalaient les alarmes et les valeurs de fonctionnement hors plage."
+        "J’ai développé un service de collecte des mesures et des alarmes de plusieurs générations de machines. Un contrôle programmé signalait les dépassements de seuils. Une alarme pouvait aussi déclencher une notification dès son émission par la machine."
       ],
       [
         "En pratique",
@@ -110,7 +110,7 @@
   },
   "wafer-marking-ocr": {
     "title": "Contrôler le marquage des wafers",
-    "short": "L’identifiant gravé sur la plaque correspond-il à celui du dossier de production ?",
+    "short": "J’ai utilisé la reconnaissance optique de caractères pour comparer le marquage de chaque wafer à l’identifiant attendu en production.",
     "context": "ASE · Inspection industrielle",
     "skills": "OCR · Vision industrielle",
     "status": "Projet industriel",
@@ -120,8 +120,8 @@
         "Une caméra peut lire tous les caractères correctement alors que la plaque n’est pas celle attendue."
       ],
       [
-        "Mon travail",
-        "J’ai utilisé la reconnaissance optique de caractères pour lire le marquage et le comparer à l’identifiant du système de production. Le contrôle portait donc sur la correspondance entre la pièce physique et son dossier."
+        "Réduire la saisie manuelle",
+        "Sur les machines de placement de puces, j’ai intégré la vérification des identifiants et automatisé la mise à jour des paramètres de production, appelés recettes. Les ingénieurs avaient ainsi moins de données à saisir."
       ]
     ]
   },
@@ -144,7 +144,7 @@
   },
   "engineering-reporting": {
     "title": "Automatiser les rapports quotidiens",
-    "short": "Un traitement programmé rassemble les fichiers des machines et signale les données manquantes avant la revue.",
+    "short": "J’ai automatisé les rapports quotidiens en Python pour que les ingénieurs puissent examiner les anomalies sans avoir à réunir les fichiers à la main.",
     "context": "ASE · Logiciels industriels",
     "skills": "Traitement de données · Rapports",
     "status": "Projet industriel",

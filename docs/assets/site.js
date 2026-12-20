@@ -8,7 +8,7 @@ if (finder) {
   const query = finder.querySelector("input");
   const normalize = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const cards = [...document.querySelectorAll(".card")].map(card =>
-    [card, normalize(card.closest(".category").querySelector("h2").textContent + " " + card.textContent)]);
+    [card, normalize(card.closest(".category").querySelector("h2").textContent + " " + card.textContent + " " + card.dataset.keywords)]);
   query.value = new URLSearchParams(location.search).get("q") || "";
   function show() {
     const state = (query.value ? "?q=" + encodeURIComponent(query.value) : "") + location.hash;

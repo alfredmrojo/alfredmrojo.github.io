@@ -240,3 +240,24 @@ cover("engineering-reporting",navy,grid("#1b3150")+
     "".join(box(x,y,143,187,white,blue,6)+path(f"M{x+23} {y+35}h78m-78 25h90m-90 25h64",ice,5) for x,y in [(62,58),(93,89),(124,120)])+
     path("M292 179h49l-14 -14m14 14l-14 14",white,4)+box(369,60,206,238,ice,white,9)+
     "".join(box(394,y,18,18,blue,c,2)+path(f"M435 {y+9}h98",navy,6) for y,c in [(103,ice),(147,ice),(191,amber),(235,ice)]))
+
+cover("vision-teaching",blue,grid("#3269d2")+
+      "".join(box(x,y,58,58,ice,navy,3) for x in range(138,512,78) for y in (72,150,228))+
+      corners(201,135,88,88,amber)+path("M245 108V250M174 179H316",white,3))
+cover("erasmus-mobile-robot",navy,grid("#1b3150")+
+      '<g transform="translate(-174 50) scale(.7)">'+rover()+'</g>'+
+      path("M218 180H310V80H518V236",cyan,5,dash="9 10")+
+      box(369,142,72,125,white,blue,4)+circle(518,245,21,amber)+circle(518,245,7,amber,amber))
+cover("setup-verification",ice,grid("#cfe0fd")+
+      box(184,54,272,258,navy,white,9)+box(248,39,144,28,navy,blue,7)+
+      "".join(box(219,y,30,30,blue,white,4)+path(f"M278 {y+15}h135",navy,6) for y in [97,164,231])+
+      path("M224 109l11 10 22 -29M224 177l11 10 22 -29",blue,5)+circle(234,246,6,amber,amber))
+cover("equipment-data-history",navy,grid("#1b3150")+
+      "".join(path(f"M84 {y}h93l24 -17 28 21 18 -4 30 -66 17 87 28 -21h61l22 -11 26 13 21 -2 29 -65 20 82 22 -17h44",c,5) for y,c in [(151,cyan),(263,white)])+
+      corners(255,57,52,246,amber)+corners(459,57,54,246,amber))
+cover("tool-requests",blue,grid("#3269d2")+path("M104 180H538",white,4)+
+      "".join(circle(x,180,56,white,navy) for x in (130,320,510))+
+      path("M107 180h46m-23 -23v46M295 180l18 14 33 -35M486 162h48v36h-48ZM486 162l24 21 24 -21",white,5))
+cover("repair-context",ice,grid("#cfe0fd")+box(96,53,448,255,navy,white)+
+      path("M136 141h70l21 -45 23 73 23 -55 32 27h188",blue,5)+
+      path("M136 200h349M136 228h308M136 256h205",navy,5)+circle(250,169,9,navy,amber))

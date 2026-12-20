@@ -48,7 +48,7 @@ assert len(pages) == 2 * (len(projects) + 5)
 for lang in ["en","fr"]:
     directory = site / ("fr" if lang == "fr" else "")
     index = (directory / "projects/index.html").read_text()
-    assert index.count('class="card"') == 9
+    assert index.count('class="card"') == 15
     for project in projects:
         path = directory / "projects" / project["id"] / "index.html"
         assert pages[path].lang == lang
